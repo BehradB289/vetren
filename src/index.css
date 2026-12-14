@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-sans: 'Vazirmatn', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #000000;
+    color: #f4f4f5;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #000000;
+    color: #f4f4f5;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+}
+
+@keyframes vitrine-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vitrine-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes vitrine-beam-breathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(6px, 4px, 0) scale(1.03);
+  }
+}
+
+@keyframes vitrine-vortex-spin {
+  0% {
+    transform: rotate(0deg) scale(0.15);
+    opacity: 0;
+  }
+  22% {
+    transform: rotate(120deg) scale(1.22);
+    opacity: 1;
+  }
+  74% {
+    transform: rotate(420deg) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(560deg) scale(0);
+    opacity: 0;
+  }
+}
+
+.animate-orbit-slow {
+  animation: vitrine-orbit-cw 14s linear infinite;
+}
+
+.animate-orbit-medium {
+  animation: vitrine-orbit-ccw 9.5s linear infinite;
+}
+
+.animate-orbit-fast {
+  animation: vitrine-orbit-cw 6s linear infinite;
+}
+
+.animate-beam-breathe {
+  animation: vitrine-beam-breathe 4.5s ease-in-out infinite;
+}
+
+.animate-vortex-spin {
+  animation: vitrine-vortex-spin 1.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes mitrax-orb-breathe {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes mitrax-eq-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes mitrax-aurora-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-mitrax-orb {
+  animation: mitrax-orb-breathe 3.4s ease-in-out infinite;
+}
+
+.animate-mitrax-eq {
+  animation: mitrax-eq-bar 0.82s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-mitrax-aurora {
+  background-size: 200% 100%;
+  animation: mitrax-aurora-shift 4.2s ease-in-out infinite;
+}
+
+/* Sleek Obsidian-Aurora Custom Scrollbar (Page & Modal) */
+html,
+.vitrine-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(129, 140, 248, 0.35) transparent;
+}
+
+html::-webkit-scrollbar,
+.vitrine-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+html::-webkit-scrollbar-track,
+.vitrine-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+html::-webkit-scrollbar-thumb,
+.vitrine-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(148, 163, 184, 0.28);
+  transition: background-color 0.2s ease;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+.vitrine-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(56, 206, 248, 0.68);
+}
+
+html::-webkit-scrollbar-corner,
+.vitrine-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Desktop / Laptop Fine-Pointer Custom Cursor Support (never affects touch or narrow mobile devices) */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role='button'],
+  html.has-custom-cursor [role='tab'] {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea {
+    cursor: text !important;
+  }
+
+  html.has-custom-cursor video,
+  html.has-custom-cursor iframe {
+    cursor: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-slow,
+  .animate-orbit-medium,
+  .animate-orbit-fast,
+  .animate-beam-breathe,
+  .animate-mitrax-orb,
+  .animate-mitrax-eq,
+  .animate-mitrax-aurora {
+    animation: none;
+  }
+}
