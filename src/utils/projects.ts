@@ -1,4 +1,9 @@
-import type { BentoSpan, CategoryId, ProjectItem } from '../types/project';
+import type {
+  BentoSpan,
+  CategoryId,
+  GradeFilterId,
+  ProjectItem,
+} from '../types/project';
 
 export const BENTO_SPAN_CLASSES: Record<BentoSpan, string> = {
   '1x1': 'col-span-1 row-span-1',
@@ -29,10 +34,18 @@ export function filterProjects(
   projects: readonly ProjectItem[],
   selectedCategory: CategoryId,
   searchQuery: string,
+  selectedGrade: GradeFilterId = 'all',
 ): ProjectItem[] {
   const normalizedQuery = normalizeSearchText(searchQuery);
 
   return projects.filter((project) => {
+    const matchesGrade =
+      selectedGrade === 'all' || project.gradeLevel === selectedGrade;
+
+    if (!matchesGrade) {
+      return false;
+    }
+
     const matchesCategory =
       selectedCategory === 'all' || project.category === selectedCategory;
 
@@ -44,6 +57,11 @@ export function filterProjects(
       return true;
     }
 
+    const gradeKeyword =
+      project.gradeLevel === 'secondary'
+        ? 'متوسطه دبیرستان راهنمایی'
+        : 'کودکستان ابتدایی پیش دبستانی';
+
     const searchableHaystack = [
       project.title,
       project.subtitle,
@@ -51,6 +69,7 @@ export function filterProjects(
       project.categoryLabel,
       project.author,
       project.detailHeading,
+      gradeKeyword,
       ...project.tags,
       ...project.capabilities,
     ]

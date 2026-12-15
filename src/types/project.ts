@@ -11,9 +11,18 @@ export type CategoryId =
   | 'science-research'
   | 'art-design';
 
+export type GradeLevel = 'kindergarten-elementary' | 'secondary';
+
+export type GradeFilterId = 'all' | GradeLevel;
+
 export type MediaTabId = 'preview' | 'video' | 'gallery' | 'presentation';
 
 export type BentoSpan = '1x1' | '2x1' | '1x2' | '2x2';
+
+export interface GradeDefinition {
+  id: GradeFilterId;
+  label: Record<Locale, string>;
+}
 
 export interface CategoryDefinition {
   id: CategoryId;
@@ -67,6 +76,7 @@ export interface ProjectItem {
   subtitle: string;
   category: Exclude<CategoryId, 'all'>;
   categoryLabel: string;
+  gradeLevel: GradeLevel;
   badgeLabel?: string;
   span: BentoSpan;
   author: string;

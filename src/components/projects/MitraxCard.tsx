@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpLeft } from 'lucide-react';
 import type { ProjectItem } from '../../types/project';
+import { useTouchHoldPreview } from '../../hooks/useTouchHoldPreview';
 
 interface MitraxCardProps {
   project: ProjectItem;
@@ -22,7 +23,14 @@ const WAVEFORM_BARS = [
  * 100% isolated from the main exhibition site's Light/Dark & seasonal theme switcher.
  */
 export function MitraxCard({ project, onOpen }: MitraxCardProps) {
-  const [isHovered, setIsHovered] = useState(false);
+  const [pointerHovered, setPointerHovered] = useState(false);
+  const { isTouchHolding, consumeLongPress, touchHandlers } = useTouchHoldPreview();
+  const isHovered = pointerHovered || isTouchHolding;
+
+  const handleClick = () => {
+    if (consumeLongPress()) return;
+    onOpen(project);
+  };
 
   return (
     <motion.button
@@ -31,17 +39,18 @@ export function MitraxCard({ project, onOpen }: MitraxCardProps) {
       data-project-theme={project.theme?.id ?? 'mitrax-obsidian-blue'}
       data-cursor-accent={project.theme?.primaryHex ?? '#38BDF8'}
       data-cursor-surface="dark"
-      onClick={() => onOpen(project)}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onFocus={() => setIsHovered(true)}
-      onBlur={() => setIsHovered(false)}
+      onClick={handleClick}
+      onMouseEnter={() => setPointerHovered(true)}
+      onMouseLeave={() => setPointerHovered(false)}
+      onFocus={() => setPointerHovered(true)}
+      onBlur={() => setPointerHovered(false)}
+      {...touchHandlers}
       aria-label={`مشاهده جزئیات پروژه ${project.title}`}
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       whileTap={{ scale: 0.992 }}
-      className="group relative flex h-full min-h-[330px] sm:min-h-[290px] lg:min-h-0 w-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-800/90 bg-gradient-to-b from-[#0E1422] via-[#090D16] to-[#06080E] p-5 sm:p-7 text-start shadow-[0_18px_48px_rgba(2,6,23,0.22)] transition-all duration-300 hover:border-cyan-400/50 hover:shadow-[0_20px_54px_rgba(2,6,23,0.34),0_0_38px_rgba(56,189,248,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/75 cursor-pointer"
+      className="group relative flex h-full min-h-[330px] sm:min-h-[290px] lg:min-h-0 w-full select-none touch-manipulation flex-col justify-between overflow-hidden rounded-3xl border border-slate-800/90 bg-gradient-to-b from-[#0E1422] via-[#090D16] to-[#06080E] p-5 sm:p-7 text-start shadow-[0_18px_48px_rgba(2,6,23,0.22)] transition-all duration-300 hover:border-cyan-400/50 hover:shadow-[0_20px_54px_rgba(2,6,23,0.34),0_0_38px_rgba(56,189,248,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/75 cursor-pointer"
     >
       {/* Subtle Cyan/Blue Dot-Matrix Surface Texture */}
       <div

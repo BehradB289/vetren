@@ -8,6 +8,7 @@ export interface Translations {
   searchPlaceholder: string;
   searchAriaLabel: string;
   clearSearchAriaLabel: string;
+  gradeFilterAriaLabel: string;
   categoryFilterAriaLabel: string;
   languageSwitchAriaLabel: string;
   switchToDarkAriaLabel: string;
@@ -25,6 +26,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     searchPlaceholder: 'جستجو در پروژه‌ها...',
     searchAriaLabel: 'جستجو در پروژه‌ها',
     clearSearchAriaLabel: 'پاک کردن جستجو',
+    gradeFilterAriaLabel: 'تفکیک مقاطع تحصیلی پروژه‌ها',
     categoryFilterAriaLabel: 'فیلتر دسته‌بندی پروژه‌ها',
     languageSwitchAriaLabel: 'تغییر زبان نمایش',
     switchToDarkAriaLabel: 'تغییر به تم تاریک',
@@ -40,6 +42,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     searchPlaceholder: 'Search projects...',
     searchAriaLabel: 'Search projects',
     clearSearchAriaLabel: 'Clear search',
+    gradeFilterAriaLabel: 'Filter projects by grade level',
     categoryFilterAriaLabel: 'Filter projects by category',
     languageSwitchAriaLabel: 'Switch display language',
     switchToDarkAriaLabel: 'Switch to dark theme',

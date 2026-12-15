@@ -1,10 +1,18 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: 'Estedad';
+  src: url('./assets/fonts/Estedad-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     color-scheme: light;
-    --font-sans: 'Vazirmatn', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Estedad', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --accent-orange: #f97316;
     --accent-orange-deep: #ea580c;
     --accent-amber: #f59e0b;

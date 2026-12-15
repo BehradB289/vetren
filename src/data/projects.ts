@@ -13,6 +13,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'هوش مصنوعی‌ای که می‌بیند، می‌شنود و به‌جای شما عمل می‌کند',
     category: 'ai',
     categoryLabel: 'هوش مصنوعی',
+    gradeLevel: 'secondary',
     badgeLabel: 'نسل جدید',
     span: '2x2',
     author: 'بهراد بشارتی',

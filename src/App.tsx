@@ -3,7 +3,12 @@ import { flushSync } from 'react-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { PROJECTS } from './data/projects';
 import { TRANSLATIONS } from './data/translations';
-import type { CategoryId, Locale, ProjectItem } from './types/project';
+import type {
+  CategoryId,
+  GradeFilterId,
+  Locale,
+  ProjectItem,
+} from './types/project';
 import { filterProjects } from './utils/projects';
 import {
   persistTheme,
@@ -11,7 +16,13 @@ import {
   runCircularThemeTransition,
   type ThemeMode,
 } from './utils/theme';
+import {
+  dismissAndroidTip,
+  isAndroidTipDismissed,
+  shouldShowAndroidTouchTip,
+} from './utils/device';
 import { LoadingScreen } from './components/LoadingScreen';
+import { AndroidTouchTipBanner } from './components/AndroidTouchTipBanner';
 import { Navbar } from './components/Navbar';
 import { HeroHeader } from './components/HeroHeader';
 import { FilterBar } from './components/FilterBar';
@@ -30,9 +41,24 @@ export default function App() {
   const [isLoading, setIsLoading] = useState<boolean>(() => !shouldSkipPreloader());
   const [theme, setTheme] = useState<ThemeMode>(() => readStoredTheme());
   const [locale, setLocale] = useState<Locale>('fa');
+  const [selectedGrade, setSelectedGrade] = useState<GradeFilterId>('all');
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [showAndroidTip, setShowAndroidTip] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof navigator === 'undefined') {
+      return false;
+    }
+    return (
+      shouldShowAndroidTouchTip(navigator.userAgent, window.location.search) &&
+      !isAndroidTipDismissed()
+    );
+  });
+
+  const handleDismissAndroidTip = useCallback(() => {
+    dismissAndroidTip();
+    setShowAndroidTip(false);
+  }, []);
 
   const t = TRANSLATIONS[locale];
 
@@ -67,8 +93,9 @@ export default function App() {
   );
 
   const filteredProjects = useMemo(
-    () => filterProjects(PROJECTS, selectedCategory, searchQuery),
-    [selectedCategory, searchQuery],
+    () =>
+      filterProjects(PROJECTS, selectedCategory, searchQuery, selectedGrade),
+    [selectedCategory, searchQuery, selectedGrade],
   );
 
   return (
@@ -123,6 +150,12 @@ export default function App() {
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-10 flex min-h-dvh flex-col"
         >
+          <AndroidTouchTipBanner
+            visible={showAndroidTip && !isLoading}
+            locale={locale}
+            onDismiss={handleDismissAndroidTip}
+          />
+
           <Navbar
             locale={locale}
             t={t}
@@ -136,6 +169,8 @@ export default function App() {
             <FilterBar
               locale={locale}
               t={t}
+              selectedGrade={selectedGrade}
+              onSelectGrade={setSelectedGrade}
               selectedCategory={selectedCategory}
               onSelectCategory={setSelectedCategory}
               searchQuery={searchQuery}
