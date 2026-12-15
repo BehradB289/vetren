@@ -12,7 +12,7 @@ function BrandLogo({ id }: { id: ProjectContactLink['id'] }) {
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="h-6 w-6 text-zinc-100"
+        className="h-6 w-6 text-slate-100"
         aria-hidden="true"
       >
         <path
@@ -68,15 +68,19 @@ function BrandLogo({ id }: { id: ProjectContactLink['id'] }) {
 
 const BRAND_HOVER_STYLES: Record<ProjectContactLink['id'], string> = {
   github:
-    'hover:border-violet-300/45 hover:bg-white/[0.06] hover:shadow-[0_0_28px_rgba(226,232,240,0.16),0_0_18px_rgba(139,92,246,0.18)]',
+    'hover:border-cyan-400/50 hover:bg-cyan-500/[0.08] hover:shadow-[0_0_26px_rgba(56,189,248,0.2)]',
   linkedin:
-    'hover:border-[#0A66C2]/65 hover:bg-[#0A66C2]/[0.1] hover:shadow-[0_0_28px_rgba(10,102,194,0.28)]',
+    'hover:border-[#0A66C2]/65 hover:bg-[#0A66C2]/[0.12] hover:shadow-[0_0_28px_rgba(10,102,194,0.28)]',
   telegram:
-    'hover:border-[#26A5E4]/65 hover:bg-[#26A5E4]/[0.1] hover:shadow-[0_0_28px_rgba(38,165,228,0.28)]',
+    'hover:border-[#26A5E4]/65 hover:bg-[#26A5E4]/[0.12] hover:shadow-[0_0_28px_rgba(38,165,228,0.28)]',
   phone:
-    'hover:border-emerald-400/55 hover:bg-emerald-500/[0.09] hover:shadow-[0_0_28px_rgba(16,185,129,0.24)]',
+    'hover:border-emerald-400/55 hover:bg-emerald-500/[0.1] hover:shadow-[0_0_28px_rgba(16,185,129,0.24)]',
 };
 
+/**
+ * Self-themed Contact & Links Row inside the Project Detail Modal.
+ * Completely independent of the main site's Light/Dark theme.
+ */
 export function ContactLinksRow({ links }: ContactLinksRowProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -111,7 +115,6 @@ export function ContactLinksRow({ links }: ContactLinksRowProps) {
         setCopiedId(null);
       }, 2000);
     } catch {
-      // Fallback confirmation if clipboard permission is restricted in headless sandbox
       setCopiedId(id);
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
@@ -124,11 +127,11 @@ export function ContactLinksRow({ links }: ContactLinksRowProps) {
 
   return (
     <section className="space-y-3.5 border-t border-white/[0.08] pt-6">
-      <h3 className="text-sm sm:text-base font-bold text-zinc-100">
+      <h3 className="text-sm sm:text-base font-bold text-slate-100">
         راه‌های ارتباطی و لینک‌های پروژه
       </h3>
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
         {links.map((item) => {
           const isExternal = item.href.startsWith('http');
           const isCopied = copiedId === item.id;
@@ -136,41 +139,40 @@ export function ContactLinksRow({ links }: ContactLinksRowProps) {
           return (
             <div
               key={item.id}
-              className={`group relative flex flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#0A0D16]/90 transition-all duration-200 ${BRAND_HOVER_STYLES[item.id]}`}
+              className={`group relative flex flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#0B101D]/90 transition-all duration-200 ${BRAND_HOVER_STYLES[item.id]}`}
             >
               <a
                 href={item.href}
                 target={isExternal ? '_blank' : undefined}
                 rel={isExternal ? 'noopener noreferrer' : undefined}
-                className="flex h-full flex-col items-start gap-3 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/75 rounded-2xl"
+                className="flex h-full flex-col items-start gap-2.5 sm:gap-3 p-3 sm:p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/75 rounded-2xl"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-black/50 transition-transform duration-200 group-hover:scale-105">
+                <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-black/50 transition-transform duration-200 group-hover:scale-105">
                   <BrandLogo id={item.id} />
                 </div>
 
                 <div className="min-w-0 w-full space-y-0.5">
-                  <div className="text-sm font-bold text-white whitespace-nowrap">
+                  <div className="text-[13px] sm:text-sm font-bold text-white whitespace-nowrap">
                     {item.label}
                   </div>
                   <div
                     dir="ltr"
-                    className="truncate text-left font-mono text-xs text-zinc-400 transition-colors group-hover:text-zinc-200"
+                    className="text-left font-mono text-[clamp(10px,2.65vw,12px)] text-slate-400 transition-colors group-hover:text-slate-200 whitespace-nowrap"
                   >
                     {item.subLabel}
                   </div>
                 </div>
               </a>
 
-              {/* Compact Copy Button for Direct Phone Contact */}
               {item.copyValue && (
                 <button
                   type="button"
                   onClick={() => handleCopy(item.id, item.copyValue!)}
                   aria-label="کپی شماره تماس"
-                  className={`absolute top-3 left-3 inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-[11px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/75 ${
+                  className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-3 inline-flex h-7 sm:h-8 items-center gap-1 rounded-lg border px-2 text-[10.5px] sm:text-[11px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/75 whitespace-nowrap ${
                     isCopied
-                      ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200 shadow-[0_0_16px_rgba(16,185,129,0.28)]'
-                      : 'border-white/[0.1] bg-black/60 text-zinc-300 hover:border-emerald-400/40 hover:bg-emerald-500/15 hover:text-emerald-200'
+                      ? 'border-emerald-400/55 bg-emerald-500/20 text-emerald-200 shadow-[0_0_16px_rgba(16,185,129,0.22)]'
+                      : 'border-white/[0.1] bg-black/60 text-slate-300 hover:border-emerald-400/40 hover:bg-emerald-500/15 hover:text-emerald-200'
                   }`}
                 >
                   {isCopied ? (

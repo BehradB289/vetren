@@ -8,6 +8,7 @@ import {
   normalizeSearchText,
 } from './projects';
 import { buildProjectMediaManifest, getProjectMediaUrl } from './media';
+import { computeTransitionRadius, getInitialTheme } from './theme';
 
 test('PROJECTS registry contains Mitrax flagship project under ai category with zero secret leaks', () => {
   assert.equal(PROJECTS.length, 1);
@@ -18,6 +19,7 @@ test('PROJECTS registry contains Mitrax flagship project under ai category with 
   assert.equal(mitrax.creator.fullName, 'بهراد بشارتی');
   assert.equal(mitrax.creator.gradeAndMajor, '۱۱ تجربی');
   assert.deepEqual(mitrax.mediaTabs, ['preview', 'video']);
+  assert.equal(mitrax.theme?.id, 'mitrax-obsidian-blue');
 
   const serialized = JSON.stringify(mitrax);
   const forbidden = [
@@ -107,4 +109,16 @@ test('getBentoSpanClass maps responsive 2x2 featured card correctly', () => {
   assert.match(featured, /sm:col-span-2/);
   assert.match(featured, /lg:col-span-2/);
   assert.match(featured, /lg:row-span-2/);
+});
+
+test('getInitialTheme defaults strictly to light mode unless dark is explicitly stored', () => {
+  assert.equal(getInitialTheme(null), 'light');
+  assert.equal(getInitialTheme(undefined), 'light');
+  assert.equal(getInitialTheme('light'), 'light');
+  assert.equal(getInitialTheme('dark'), 'dark');
+});
+
+test('computeTransitionRadius covers the farthest corner of the viewport', () => {
+  assert.equal(computeTransitionRadius(0, 0, 300, 400), 500);
+  assert.equal(computeTransitionRadius(720, 450, 1440, 900), Math.ceil(Math.hypot(720, 450)));
 });

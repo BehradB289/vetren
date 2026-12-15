@@ -4,12 +4,16 @@ import { VitrineLogo } from './VitrineLogo';
 
 interface LoadingScreenProps {
   durationMs?: number;
+  brandName: string;
+  seasonBadge: string;
   ariaLabel: string;
   onComplete: () => void;
 }
 
 export function LoadingScreen({
-  durationMs = 2500,
+  durationMs = 2200,
+  brandName,
+  seasonBadge,
   ariaLabel,
   onComplete,
 }: LoadingScreenProps) {
@@ -19,13 +23,12 @@ export function LoadingScreen({
     let rafId = 0;
     let completionTimer: ReturnType<typeof setTimeout> | null = null;
     const startTime = performance.now();
-    const fillDuration = Math.max(durationMs - 140, 800);
+    const fillDuration = Math.max(durationMs - 140, 700);
 
     const tick = (now: number) => {
       const elapsed = now - startTime;
       const linear = Math.min(elapsed / fillDuration, 1);
-      // Smooth ease-out curve so progress glides cleanly toward 100%
-      const eased = 1 - Math.pow(1 - linear, 2.4);
+      const eased = 1 - Math.pow(1 - linear, 2.3);
       setProgress(Math.round(eased * 100));
 
       if (linear < 1) {
@@ -57,175 +60,158 @@ export function LoadingScreen({
       initial={{ opacity: 1, scale: 1 }}
       exit={{
         opacity: 0,
-        scale: 1.04,
-        transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+        scale: 1.03,
+        transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#FAF9F7] dark:bg-[#050507] select-none"
     >
-      {/* Top-Left Cinematic Volumetric Ambient Light Beam */}
+      {/* Lightweight Pure Radial Ambient Light Beam (Zero Heavy Blur Filters) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        {/* Corner origin luminous bloom */}
         <div
-          className="animate-beam-breathe absolute -top-32 -left-32 h-[540px] w-[540px] rounded-full blur-3xl"
+          className="animate-beam-breathe absolute -top-28 -left-28 h-[560px] w-[560px] rounded-full opacity-90 dark:opacity-100"
           style={{
             background:
-              'radial-gradient(circle at 25% 25%, rgba(165, 243, 252, 0.28) 0%, rgba(59, 130, 246, 0.16) 36%, rgba(139, 92, 246, 0.08) 64%, transparent 78%)',
+              'radial-gradient(circle at 28% 28%, rgba(249, 115, 22, 0.2) 0%, rgba(251, 146, 60, 0.1) 38%, rgba(245, 158, 11, 0.04) 62%, transparent 76%)',
           }}
         />
-        {/* Primary diagonal volumetric light shaft */}
         <div
-          className="animate-beam-breathe absolute -top-24 -left-20 h-[125vh] w-[62vw] origin-top-left -rotate-[28deg] blur-2xl"
+          className="absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{
             background:
-              'linear-gradient(180deg, rgba(224, 242, 254, 0.16) 0%, rgba(34, 211, 238, 0.1) 24%, rgba(59, 130, 246, 0.05) 52%, transparent 82%)',
-          }}
-        />
-        {/* Secondary softer prism shaft */}
-        <div
-          className="absolute -top-16 -left-10 h-[110vh] w-[28vw] origin-top-left -rotate-[42deg] blur-xl"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(139, 92, 246, 0.08) 38%, transparent 76%)',
-          }}
-        />
-        {/* Subtle center atmospheric haze behind the emblem */}
-        <div
-          className="absolute top-1/2 left-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(34, 211, 238, 0.11) 0%, rgba(139, 92, 246, 0.07) 45%, transparent 72%)',
+              'radial-gradient(circle, rgba(249, 115, 22, 0.14) 0%, rgba(251, 146, 60, 0.05) 48%, transparent 72%)',
           }}
         />
       </div>
 
-      {/* Top Corner Minimalist Glowing Logo Mark */}
+      {/* Top Corner School Logo Mark (Pure Transparent Emblem, Zero Background Box) */}
       <motion.div
-        initial={{ opacity: 0, y: -10 }}
+        initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute top-7 right-7 sm:top-9 sm:right-9 flex items-center gap-3"
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute top-6 right-6 sm:top-8 sm:right-8 flex items-center"
       >
-        <div className="relative flex items-center justify-center rounded-xl p-1 shadow-[0_0_24px_rgba(34,211,238,0.22)]">
-          <VitrineLogo size={34} />
-        </div>
+        <VitrineLogo
+          size={52}
+          className="h-11 w-11 sm:h-13 sm:w-13 drop-shadow-[0_0_12px_rgba(249,115,22,0.22)]"
+        />
       </motion.div>
 
-      {/* Centerpiece Circular Glowing Emblem + Rotating Orbital Rings */}
+      {/* Centerpiece Circular Glowing Emblem + Rotating Warm-Orange Orbital Rings */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.92 }}
+        initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="relative flex h-64 w-64 sm:h-72 sm:w-72 items-center justify-center"
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="relative flex h-[312px] w-[312px] sm:h-[388px] sm:w-[388px] items-center justify-center"
       >
         {/* Outer slow orbital arc */}
         <svg
           className="animate-orbit-slow pointer-events-none absolute inset-0 h-full w-full"
-          viewBox="0 0 280 280"
+          viewBox="0 0 300 300"
           fill="none"
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="orbitOuterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.95" />
-              <stop offset="50%" stopColor="#3B82F6" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0" />
+            <linearGradient id="expoOrbitOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#F97316" stopOpacity="0.95" />
+              <stop offset="55%" stopColor="#FB923C" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
             </linearGradient>
           </defs>
           <circle
-            cx="140"
-            cy="140"
-            r="132"
-            stroke="rgba(255,255,255,0.06)"
+            cx="150"
+            cy="150"
+            r="142"
+            className="stroke-orange-950/[0.08] dark:stroke-white/[0.07]"
             strokeWidth="1"
           />
           <circle
-            cx="140"
-            cy="140"
-            r="132"
-            stroke="url(#orbitOuterGrad)"
-            strokeWidth="1.75"
+            cx="150"
+            cy="150"
+            r="142"
+            stroke="url(#expoOrbitOuter)"
+            strokeWidth="1.8"
             strokeLinecap="round"
-            strokeDasharray="190 640"
+            strokeDasharray="210 680"
           />
-          <circle cx="140" cy="8" r="2.8" fill="#67E8F9" />
+          <circle cx="150" cy="8" r="3" fill="#F97316" />
         </svg>
 
         {/* Middle counter-rotating orbital arcs */}
         <svg
-          className="animate-orbit-medium pointer-events-none absolute inset-5 h-[calc(100%-2.5rem)] w-[calc(100%-2.5rem)]"
-          viewBox="0 0 240 240"
+          className="animate-orbit-medium pointer-events-none absolute inset-4 sm:inset-5 h-[calc(100%-2rem)] w-[calc(100%-2rem)] sm:h-[calc(100%-2.5rem)] sm:w-[calc(100%-2.5rem)]"
+          viewBox="0 0 250 250"
           fill="none"
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="orbitMidGrad" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#A78BFA" stopOpacity="0.9" />
-              <stop offset="60%" stopColor="#22D3EE" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
+            <linearGradient id="expoOrbitMid" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#EA580C" stopOpacity="0.9" />
+              <stop offset="60%" stopColor="#F59E0B" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#FB923C" stopOpacity="0" />
             </linearGradient>
           </defs>
           <circle
-            cx="120"
-            cy="120"
-            r="112"
-            stroke="rgba(255,255,255,0.05)"
+            cx="125"
+            cy="125"
+            r="116"
+            className="stroke-orange-950/[0.07] dark:stroke-white/[0.06]"
             strokeWidth="1"
             strokeDasharray="4 8"
           />
           <circle
-            cx="120"
-            cy="120"
-            r="112"
-            stroke="url(#orbitMidGrad)"
+            cx="125"
+            cy="125"
+            r="116"
+            stroke="url(#expoOrbitMid)"
             strokeWidth="1.6"
             strokeLinecap="round"
-            strokeDasharray="145 210 70 280"
+            strokeDasharray="150 220 75 280"
           />
-          <circle cx="232" cy="120" r="2.2" fill="#A78BFA" />
+          <circle cx="241" cy="125" r="2.4" fill="#FB923C" />
         </svg>
 
         {/* Inner brisk precision arc */}
         <svg
-          className="animate-orbit-fast pointer-events-none absolute inset-11 h-[calc(100%-5.5rem)] w-[calc(100%-5.5rem)]"
-          viewBox="0 0 180 180"
+          className="animate-orbit-fast pointer-events-none absolute inset-8 sm:inset-10 h-[calc(100%-4rem)] w-[calc(100%-4rem)] sm:h-[calc(100%-5rem)] sm:w-[calc(100%-5rem)]"
+          viewBox="0 0 190 190"
           fill="none"
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="orbitInnerGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#10B981" stopOpacity="0.85" />
-              <stop offset="55%" stopColor="#22D3EE" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="#22D3EE" stopOpacity="0" />
+            <linearGradient id="expoOrbitInner" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.9" />
+              <stop offset="55%" stopColor="#F97316" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="#F97316" stopOpacity="0" />
             </linearGradient>
           </defs>
           <circle
-            cx="90"
-            cy="90"
-            r="84"
-            stroke="url(#orbitInnerGrad)"
+            cx="95"
+            cy="95"
+            r="88"
+            stroke="url(#expoOrbitInner)"
             strokeWidth="1.4"
             strokeLinecap="round"
-            strokeDasharray="92 440"
+            strokeDasharray="96 460"
           />
         </svg>
 
-        {/* Central Circular Glowing Emblem */}
-        <div className="relative flex h-36 w-36 sm:h-40 sm:w-40 items-center justify-center rounded-full border border-white/[0.12] bg-[#050508]/90 shadow-[0_0_50px_rgba(34,211,238,0.16),inset_0_0_28px_rgba(255,255,255,0.04)] backdrop-blur-md">
+        {/* Central Circular Emblem — Generously Sized for Clean Single-Line Title */}
+        <div className="relative flex h-[230px] w-[230px] sm:h-[278px] sm:w-[278px] flex-col items-center justify-center gap-2.5 rounded-full border border-orange-500/25 bg-white/95 dark:border-orange-400/20 dark:bg-[#0A0807]/95 px-4 text-center shadow-[0_14px_45px_rgba(249,115,22,0.14)] dark:shadow-[0_0_50px_rgba(249,115,22,0.18)]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-1.5 rounded-full border border-cyan-400/15"
+            className="pointer-events-none absolute inset-1.5 rounded-full border border-orange-500/15"
           />
           <span
-            className="relative text-3xl sm:text-[2.15rem] font-extrabold tracking-tight text-white"
-            style={{
-              textShadow:
-                '0 0 24px rgba(103, 232, 249, 0.45), 0 0 8px rgba(255, 255, 255, 0.28)',
-            }}
+            data-testid="loading-brand-title"
+            className="relative whitespace-nowrap text-[14.5px] sm:text-[18px] font-black leading-none tracking-tight text-zinc-950 dark:text-white"
           >
-            ویترین
+            {brandName}
+          </span>
+          <span className="relative inline-flex items-center whitespace-nowrap rounded-lg border border-orange-500/60 bg-orange-500/12 px-2.5 py-0.5 text-xs font-bold text-orange-600 dark:border-orange-400/60 dark:bg-orange-500/18 dark:text-orange-300 shadow-[0_0_16px_rgba(249,115,22,0.22)]">
+            {seasonBadge}
           </span>
         </div>
       </motion.div>
@@ -233,18 +219,20 @@ export function LoadingScreen({
       {/* Bottom-Left Minimalist Horizontal Progress Bar */}
       <motion.div
         dir="ltr"
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
         className="absolute bottom-7 left-7 sm:bottom-9 sm:left-9 w-52 sm:w-64"
       >
-        <div className="mb-2.5 flex items-center justify-between text-xs font-medium tracking-wider text-zinc-400">
+        <div className="mb-2.5 flex items-center justify-between text-xs font-medium tracking-wider text-zinc-500 dark:text-zinc-400">
           <span>Loading...</span>
-          <span className="tabular-nums text-zinc-500">{progress}%</span>
+          <span className="tabular-nums text-orange-600 dark:text-orange-400">
+            {progress}%
+          </span>
         </div>
-        <div className="relative h-[3px] w-full overflow-hidden rounded-full bg-white/[0.08]">
+        <div className="relative h-[3px] w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-white/[0.08]">
           <div
-            className="h-full origin-left rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 shadow-[0_0_14px_rgba(34,211,238,0.75)] transition-transform duration-75 ease-out will-change-transform"
+            className="h-full origin-left rounded-full bg-gradient-to-r from-orange-600 via-orange-500 to-amber-400 shadow-[0_0_14px_rgba(249,115,22,0.75)] transition-transform duration-75 ease-out will-change-transform"
             style={{ transform: `scaleX(${progress / 100})` }}
           />
         </div>

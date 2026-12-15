@@ -107,5 +107,15 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     mediaTabs: ['preview', 'video'],
+    theme: {
+      id: 'mitrax-obsidian-blue',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #06B6D4 24%, #38BDF8 50%, #3B82F6 76%, transparent 96%)',
+      primaryHex: '#38BDF8',
+      secondaryHex: '#3B82F6',
+      modalSurfaceClass:
+        'border-cyan-400/20 bg-[#070A12]/97 shadow-[0_32px_95px_rgba(0,0,0,0.88),0_0_56px_rgba(56,189,248,0.16)]',
+      scrollbarClass: 'project-scroll-blue',
+    },
   },
 ];

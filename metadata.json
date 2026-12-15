@@ -1,6 +1,6 @@
 {
-  "name": "ویترین — Vitrine",
-  "description": "ویترین آنلاین آثار و پروژه‌های جشنواره دانش‌آموزی با طراحی مدرن و تاریک",
+  "name": "نمایشگاه دانش‌آموزی فصلی — پاییز",
+  "description": "نمایشگاه آنلاین آثار و پروژه‌های دانش‌آموزی فصلی با تم روشن و تاریک و طراحی مدرن",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

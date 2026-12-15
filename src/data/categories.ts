@@ -7,8 +7,10 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
       fa: 'همه',
       en: 'All',
     },
-    accentClass: 'from-cyan-400/25 via-blue-500/20 to-violet-500/25 border-cyan-400/40',
-    glowClass: 'shadow-[0_0_24px_rgba(34,211,238,0.22)]',
+    accentClass:
+      'from-orange-500 via-orange-500 to-amber-500 border-orange-500/80 dark:from-orange-500/30 dark:via-amber-500/22 dark:to-orange-600/28 dark:border-orange-400/55',
+    glowClass:
+      'shadow-[0_6px_20px_rgba(249,115,22,0.28)] dark:shadow-[0_0_22px_rgba(249,115,22,0.3)]',
   },
   {
     id: 'medical-bio',
@@ -16,8 +18,10 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
       fa: 'پزشکی و زیست',
       en: 'Medical & Bio',
     },
-    accentClass: 'from-emerald-400/25 via-teal-500/20 to-cyan-500/20 border-emerald-400/40',
-    glowClass: 'shadow-[0_0_24px_rgba(16,185,129,0.22)]',
+    accentClass:
+      'from-orange-500 via-orange-500 to-amber-500 border-orange-500/80 dark:from-orange-500/28 dark:via-amber-500/20 dark:to-orange-600/25 dark:border-orange-400/50',
+    glowClass:
+      'shadow-[0_6px_20px_rgba(249,115,22,0.26)] dark:shadow-[0_0_22px_rgba(249,115,22,0.28)]',
   },
   {
     id: 'ai',
@@ -25,8 +29,10 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
       fa: 'هوش مصنوعی',
       en: 'Artificial Intelligence',
     },
-    accentClass: 'from-indigo-400/25 via-cyan-400/20 to-emerald-400/20 border-cyan-400/45',
-    glowClass: 'shadow-[0_0_24px_rgba(56,206,248,0.26)]',
+    accentClass:
+      'from-orange-600 via-orange-500 to-amber-500 border-orange-500/85 dark:from-orange-500/32 dark:via-amber-500/24 dark:to-orange-400/25 dark:border-orange-400/60',
+    glowClass:
+      'shadow-[0_6px_22px_rgba(234,88,12,0.3)] dark:shadow-[0_0_24px_rgba(249,115,22,0.32)]',
   },
   {
     id: 'coding',
@@ -34,8 +40,10 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
       fa: 'کدنویسی',
       en: 'Coding',
     },
-    accentClass: 'from-sky-400/25 via-blue-500/20 to-indigo-500/25 border-sky-400/45',
-    glowClass: 'shadow-[0_0_24px_rgba(56,189,248,0.24)]',
+    accentClass:
+      'from-orange-500 via-amber-500 to-orange-600 border-orange-500/80 dark:from-amber-500/28 dark:via-orange-500/22 dark:to-orange-600/25 dark:border-amber-400/55',
+    glowClass:
+      'shadow-[0_6px_20px_rgba(249,115,22,0.26)] dark:shadow-[0_0_22px_rgba(245,158,11,0.28)]',
   },
   {
     id: 'engineering',
@@ -43,8 +51,10 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
       fa: 'فنی و مهندسی',
       en: 'Engineering',
     },
-    accentClass: 'from-blue-500/25 via-indigo-500/20 to-cyan-500/20 border-blue-400/40',
-    glowClass: 'shadow-[0_0_24px_rgba(59,130,246,0.24)]',
+    accentClass:
+      'from-orange-500 via-orange-500 to-amber-500 border-orange-500/80 dark:from-orange-500/28 dark:via-amber-500/20 dark:to-orange-600/25 dark:border-orange-400/50',
+    glowClass:
+      'shadow-[0_6px_20px_rgba(249,115,22,0.26)] dark:shadow-[0_0_22px_rgba(249,115,22,0.28)]',
   },
   {
     id: 'science-research',
@@ -52,8 +62,10 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
       fa: 'علمی و پژوهشی',
       en: 'Science & Research',
     },
-    accentClass: 'from-violet-500/25 via-purple-500/20 to-blue-500/20 border-violet-400/40',
-    glowClass: 'shadow-[0_0_24px_rgba(139,92,246,0.24)]',
+    accentClass:
+      'from-orange-500 via-orange-500 to-amber-500 border-orange-500/80 dark:from-orange-500/28 dark:via-amber-500/20 dark:to-orange-600/25 dark:border-orange-400/50',
+    glowClass:
+      'shadow-[0_6px_20px_rgba(249,115,22,0.26)] dark:shadow-[0_0_22px_rgba(249,115,22,0.28)]',
   },
   {
     id: 'art-design',
@@ -61,7 +73,9 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
       fa: 'هنر و طراحی',
       en: 'Art & Design',
     },
-    accentClass: 'from-fuchsia-500/25 via-violet-500/20 to-cyan-400/20 border-violet-400/40',
-    glowClass: 'shadow-[0_0_24px_rgba(167,139,250,0.24)]',
+    accentClass:
+      'from-orange-500 via-amber-500 to-orange-500 border-orange-500/80 dark:from-orange-500/28 dark:via-amber-500/22 dark:to-orange-500/25 dark:border-orange-400/50',
+    glowClass:
+      'shadow-[0_6px_20px_rgba(249,115,22,0.26)] dark:shadow-[0_0_22px_rgba(249,115,22,0.28)]',
   },
 ] as const;

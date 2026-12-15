@@ -46,6 +46,10 @@ const ALL_MEDIA_TABS: Record<
 
 const DEFAULT_TABS: MediaTabId[] = ['video', 'gallery', 'presentation'];
 
+/**
+ * Self-themed Project Media Showcase Stage (Obsidian Black + Electric Cyan/Blue).
+ * Intentionally unaffected by the main site's Light/Dark or seasonal palette.
+ */
 export function MediaShowcaseStage({
   slug,
   projectTitle,
@@ -60,7 +64,6 @@ export function MediaShowcaseStage({
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const [videoLoadFailed, setVideoLoadFailed] = useState(false);
 
-  // Keep active tab valid if project changes
   useEffect(() => {
     setActiveTab(visibleTabs[0].id);
   }, [slug, visibleTabs]);
@@ -146,7 +149,7 @@ export function MediaShowcaseStage({
       <div
         role="tablist"
         aria-label="بخش‌های نمایش رسانه پروژه"
-        className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-white/[0.08] bg-black/65 p-1.5 backdrop-blur-md"
+        className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#04060C]/80 p-1.5"
       >
         {visibleTabs.map((tab) => {
           const Icon = tab.icon;
@@ -158,15 +161,15 @@ export function MediaShowcaseStage({
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.id)}
-              className={`relative z-10 flex min-h-[40px] items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
-                isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
+              className={`relative z-10 flex min-h-[40px] items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/75 ${
+                isActive ? 'text-white' : 'text-slate-400 hover:text-slate-100'
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="activeMediaStageTab"
-                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                  className="absolute inset-0 -z-10 rounded-xl border border-cyan-400/40 bg-gradient-to-l from-indigo-500/25 via-cyan-500/20 to-emerald-500/15 shadow-[0_0_20px_rgba(56,206,248,0.2)]"
+                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  className="absolute inset-0 -z-10 rounded-xl border border-cyan-400/50 bg-gradient-to-l from-cyan-500/32 via-sky-500/24 to-blue-600/32 shadow-[0_0_22px_rgba(56,189,248,0.28)]"
                 />
               )}
               <Icon size={15} aria-hidden="true" />
@@ -177,193 +180,192 @@ export function MediaShowcaseStage({
       </div>
 
       {/* Media Content Frame */}
-      <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#06080F]/90 p-2 sm:p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-        {/* Dedicated Live Interactive Preview Tab */}
-        {activeTab === 'preview' && (
-          <motion.div
-            key="media-tab-preview"
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.16 }}
-          >
-            <MitraxSimulator />
-          </motion.div>
-        )}
+      <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#050810]/92 p-2 sm:p-2.5">
+        <AnimatePresence mode="wait" initial={false}>
+          {activeTab === 'preview' && (
+            <motion.div
+              key="media-tab-preview"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <MitraxSimulator />
+            </motion.div>
+          )}
 
-        {/* Dedicated Video Tab */}
-        {activeTab === 'video' && (
-          <motion.div
-            key="media-tab-video"
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.16 }}
-          >
-            {availability.hasVideo && !videoLoadFailed ? (
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={availability.posterUrl ?? undefined}
-                  onError={() => setVideoLoadFailed(true)}
-                  className="h-full w-full object-contain"
-                >
-                  <source src={manifest.demoVideo} type="video/mp4" />
-                </video>
-              </div>
-            ) : (
-              <div
-                data-testid="video-empty-state"
-                className="relative flex aspect-video w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border border-dashed border-white/[0.12] p-6 text-center"
-                style={{
-                  background: 'linear-gradient(180deg, #0C101B 0%, #06080E 100%)',
-                }}
-              >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
-                  style={{
-                    background:
-                      'linear-gradient(90deg, transparent, #818CF8, #38CEF8, #14D8AE, transparent)',
-                  }}
-                />
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-400/10 text-cyan-300 shadow-[0_0_24px_rgba(56,206,248,0.18)]">
-                  <Play size={24} className="ms-0.5" aria-hidden="true" />
-                </div>
-                <div className="max-w-md space-y-1.5">
-                  <p className="text-sm sm:text-base font-bold text-white">
-                    ویدیوی معرفی پروژه آماده بارگذاری است
-                  </p>
-                  <p className="text-xs sm:text-[13px] leading-relaxed text-zinc-400">
-                    کافی است فایل ویدیو را در مسیر زیر قرار دهید تا پخش‌کننده اختصاصی به‌صورت خودکار فعال شود:
-                  </p>
-                </div>
-                <span
-                  dir="ltr"
-                  className="rounded-xl border border-white/[0.1] bg-black/65 px-3.5 py-1.5 font-mono text-xs text-cyan-200/90"
-                >
-                  {expectedFolder}/demo.mp4
-                </span>
-              </div>
-            )}
-          </motion.div>
-        )}
-
-        {/* Optional Gallery Tab (for future projects that opt in) */}
-        {activeTab === 'gallery' && (
-          <motion.div
-            key="media-tab-gallery"
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.16 }}
-          >
-            {availability.availableScreenshots.length > 0 ? (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 p-1">
-                {availability.availableScreenshots.map((src, idx) => (
-                  <button
-                    key={src}
-                    type="button"
-                    onClick={() => setLightboxImage(src)}
-                    aria-label={`بزرگ‌نمایی تصویر ${idx + 1} از ${projectTitle}`}
-                    className="group relative aspect-video overflow-hidden rounded-xl border border-white/[0.1] bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/75"
+          {activeTab === 'video' && (
+            <motion.div
+              key="media-tab-video"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {availability.hasVideo && !videoLoadFailed ? (
+                <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={availability.posterUrl ?? undefined}
+                    onError={() => setVideoLoadFailed(true)}
+                    className="h-full w-full object-contain"
                   >
-                    <img
-                      src={src}
-                      alt={`نمای ${idx + 1} از ${projectTitle}`}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                    <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/40">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/70 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                        <ZoomIn size={18} />
-                      </span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <div
-                data-testid="gallery-empty-state"
-                className="flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/[0.12] bg-[#080B13]/80 p-6 text-center"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300">
-                  <ImageIcon size={22} />
+                    <source src={manifest.demoVideo} type="video/mp4" />
+                  </video>
                 </div>
-                <p className="text-sm font-semibold text-zinc-200">
-                  هنوز تصویری برای گالری اضافه نشده است
-                </p>
-              </div>
-            )}
-          </motion.div>
-        )}
-
-        {/* Optional Presentation Tab (for future projects that opt in) */}
-        {activeTab === 'presentation' && (
-          <motion.div
-            key="media-tab-presentation"
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.16 }}
-            className="space-y-4 p-1"
-          >
-            {availability.hasPdf && (
-              <div className="overflow-hidden rounded-xl border border-white/[0.1] bg-black">
-                <iframe
-                  src={manifest.presentationPdf}
-                  title={`پیش‌نمایش فایل ارائه ${projectTitle}`}
-                  className="h-[380px] sm:h-[440px] w-full"
-                />
-              </div>
-            )}
-
-            {availability.hasPdf || availability.hasPptx ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#090C15]/90 p-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/15 text-indigo-300">
-                    <FileText size={18} />
+              ) : (
+                <div
+                  data-testid="video-empty-state"
+                  className="relative flex aspect-video w-full flex-col items-center justify-center gap-3.5 sm:gap-4 overflow-hidden rounded-xl border border-dashed border-cyan-400/25 bg-gradient-to-b from-[#0D1424] to-[#060911] p-5 sm:p-6 text-center"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, transparent, #06B6D4, #38BDF8, #3B82F6, transparent)',
+                    }}
+                  />
+                  <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border border-cyan-400/35 bg-cyan-500/14 text-cyan-300 shadow-[0_0_26px_rgba(56,189,248,0.22)]">
+                    <Play size={22} className="ms-0.5" aria-hidden="true" />
                   </div>
-                  <p className="text-sm font-semibold text-white">
-                    دانلود فایل ارائه پروژه
+                  <div className="max-w-md space-y-1.5">
+                    <p className="text-[13px] sm:text-base font-bold text-white">
+                      ویدیوی معرفی پروژه آماده بارگذاری است
+                    </p>
+                    <p className="text-[11.5px] sm:text-[13px] leading-relaxed text-slate-400">
+                      کافی است فایل ویدیو را در مسیر زیر قرار دهید تا پخش‌کننده اختصاصی به‌صورت خودکار فعال شود:
+                    </p>
+                  </div>
+                  <span
+                    dir="ltr"
+                    className="rounded-xl border border-cyan-400/25 bg-black/60 px-3.5 py-1.5 font-mono text-[11px] sm:text-xs text-cyan-200"
+                  >
+                    {expectedFolder}/demo.mp4
+                  </span>
+                </div>
+              )}
+            </motion.div>
+          )}
+
+          {activeTab === 'gallery' && (
+            <motion.div
+              key="media-tab-gallery"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {availability.availableScreenshots.length > 0 ? (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 p-1">
+                  {availability.availableScreenshots.map((src, idx) => (
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() => setLightboxImage(src)}
+                      aria-label={`بزرگ‌نمایی تصویر ${idx + 1} از ${projectTitle}`}
+                      className="group relative aspect-video overflow-hidden rounded-xl border border-white/[0.1] bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/75"
+                    >
+                      <img
+                        src={src}
+                        alt={`نمای ${idx + 1} از ${projectTitle}`}
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/40">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/70 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                          <ZoomIn size={18} />
+                        </span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div
+                  data-testid="gallery-empty-state"
+                  className="flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/[0.12] bg-[#0B101D]/80 p-6 text-center"
+                >
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/25 bg-cyan-500/12 text-cyan-300">
+                    <ImageIcon size={22} />
+                  </div>
+                  <p className="text-sm font-semibold text-slate-200">
+                    هنوز تصویری برای گالری اضافه نشده است
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {availability.hasPdf && (
-                    <a
-                      href={manifest.presentationPdf}
-                      download
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-400/15 px-4 py-2 text-xs font-semibold text-cyan-100"
-                    >
-                      <Download size={15} />
-                      <span>دانلود PDF</span>
-                    </a>
-                  )}
-                  {availability.hasPptx && (
-                    <a
-                      href={manifest.presentationPptx}
-                      download
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-indigo-400/40 bg-indigo-500/15 px-4 py-2 text-xs font-semibold text-indigo-100"
-                    >
-                      <Download size={15} />
-                      <span>دانلود PPTX</span>
-                    </a>
-                  )}
+              )}
+            </motion.div>
+          )}
+
+          {activeTab === 'presentation' && (
+            <motion.div
+              key="media-tab-presentation"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-4 p-1"
+            >
+              {availability.hasPdf && (
+                <div className="overflow-hidden rounded-xl border border-white/[0.1] bg-black">
+                  <iframe
+                    src={manifest.presentationPdf}
+                    title={`پیش‌نمایش فایل ارائه ${projectTitle}`}
+                    className="h-[380px] sm:h-[440px] w-full"
+                  />
                 </div>
-              </div>
-            ) : (
-              <div
-                data-testid="presentation-empty-state"
-                className="flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/[0.12] bg-[#080B13]/80 p-6 text-center"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-indigo-400/25 bg-indigo-500/10 text-indigo-300">
-                  <Presentation size={22} />
+              )}
+
+              {availability.hasPdf || availability.hasPptx ? (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0C1220]/90 p-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-500/12 text-cyan-300">
+                      <FileText size={18} />
+                    </div>
+                    <p className="text-sm font-semibold text-white">
+                      دانلود فایل ارائه پروژه
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {availability.hasPdf && (
+                      <a
+                        href={manifest.presentationPdf}
+                        download
+                        className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-cyan-400/45 bg-cyan-500/20 px-4 py-2 text-xs font-semibold text-cyan-100"
+                      >
+                        <Download size={15} />
+                        <span>دانلود PDF</span>
+                      </a>
+                    )}
+                    {availability.hasPptx && (
+                      <a
+                        href={manifest.presentationPptx}
+                        download
+                        className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-blue-400/45 bg-blue-500/20 px-4 py-2 text-xs font-semibold text-blue-100"
+                      >
+                        <Download size={15} />
+                        <span>دانلود PPTX</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
-                <p className="text-sm font-semibold text-zinc-200">
-                  فایل ارائه هنوز اضافه نشده است
-                </p>
-              </div>
-            )}
-          </motion.div>
-        )}
+              ) : (
+                <div
+                  data-testid="presentation-empty-state"
+                  className="flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/[0.12] bg-[#0B101D]/80 p-6 text-center"
+                >
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/25 bg-cyan-500/12 text-cyan-300">
+                    <Presentation size={22} />
+                  </div>
+                  <p className="text-sm font-semibold text-slate-200">
+                    فایل ارائه هنوز اضافه نشده است
+                  </p>
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Lightbox Image Zoom Viewer */}
@@ -374,7 +376,7 @@ export function MediaShowcaseStage({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxImage(null)}
-            className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-black/88 p-4 backdrop-blur-md"
           >
             <button
               type="button"

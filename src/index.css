@@ -1,28 +1,64 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
     --font-sans: 'Vazirmatn', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --accent-orange: #f97316;
+    --accent-orange-deep: #ea580c;
+    --accent-amber: #f59e0b;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   html {
     font-family: var(--font-sans);
-    background-color: #000000;
-    color: #f4f4f5;
+    background-color: #faf9f7;
+    color: #09090b;
     scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #050507;
+    color: #f4f4f5;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #000000;
-    color: #f4f4f5;
     overflow-x: hidden;
     min-height: 100dvh;
   }
 }
 
-@keyframes vitrine-orbit-cw {
+/* Smooth GPU-Composited Circular Expand/Contract Theme View Transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Light -> Dark: new dark theme expands cleanly outward from the toggle button */
+html.theme-transition-to-dark::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-transition-to-dark::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Dark -> Light: old dark theme smoothly contracts inward into the toggle button */
+html.theme-transition-to-light::view-transition-new(root) {
+  z-index: 1;
+}
+
+html.theme-transition-to-light::view-transition-old(root) {
+  z-index: 9999;
+}
+
+@keyframes expo-orbit-cw {
   from {
     transform: rotate(0deg);
   }
@@ -31,7 +67,7 @@
   }
 }
 
-@keyframes vitrine-orbit-ccw {
+@keyframes expo-orbit-ccw {
   from {
     transform: rotate(360deg);
   }
@@ -40,63 +76,15 @@
   }
 }
 
-@keyframes vitrine-beam-breathe {
+@keyframes expo-beam-breathe {
   0%, 100% {
     opacity: 0.72;
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    opacity: 0.95;
-    transform: translate3d(6px, 4px, 0) scale(1.03);
+    opacity: 0.94;
+    transform: translate3d(4px, 3px, 0) scale(1.02);
   }
-}
-
-@keyframes vitrine-vortex-spin {
-  0% {
-    transform: rotate(0deg) scale(0.15);
-    opacity: 0;
-  }
-  22% {
-    transform: rotate(120deg) scale(1.22);
-    opacity: 1;
-  }
-  74% {
-    transform: rotate(420deg) scale(1.05);
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(560deg) scale(0);
-    opacity: 0;
-  }
-}
-
-.animate-orbit-slow {
-  animation: vitrine-orbit-cw 14s linear infinite;
-}
-
-.animate-orbit-medium {
-  animation: vitrine-orbit-ccw 9.5s linear infinite;
-}
-
-.animate-orbit-fast {
-  animation: vitrine-orbit-cw 6s linear infinite;
-}
-
-.animate-beam-breathe {
-  animation: vitrine-beam-breathe 4.5s ease-in-out infinite;
-}
-
-.animate-vortex-spin {
-  animation: vitrine-vortex-spin 1.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
 
 @keyframes mitrax-orb-breathe {
@@ -119,13 +107,29 @@
   }
 }
 
-@keyframes mitrax-aurora-shift {
+@keyframes expo-aurora-shift {
   0%, 100% {
     background-position: 0% 50%;
   }
   50% {
     background-position: 100% 50%;
   }
+}
+
+.animate-orbit-slow {
+  animation: expo-orbit-cw 14s linear infinite;
+}
+
+.animate-orbit-medium {
+  animation: expo-orbit-ccw 9.5s linear infinite;
+}
+
+.animate-orbit-fast {
+  animation: expo-orbit-cw 6s linear infinite;
+}
+
+.animate-beam-breathe {
+  animation: expo-beam-breathe 4.8s ease-in-out infinite;
 }
 
 .animate-mitrax-orb {
@@ -139,14 +143,28 @@
 
 .animate-mitrax-aurora {
   background-size: 200% 100%;
-  animation: mitrax-aurora-shift 4.2s ease-in-out infinite;
+  animation: expo-aurora-shift 4.2s ease-in-out infinite;
 }
 
-/* Sleek Obsidian-Aurora Custom Scrollbar (Page & Modal) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Sleek Adaptive Custom Scrollbar (Light & Dark with Autumn Orange Accent) */
 html,
 .vitrine-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(129, 140, 248, 0.35) transparent;
+  scrollbar-color: rgba(234, 88, 12, 0.34) transparent;
+}
+
+html.dark,
+html.dark .vitrine-scroll {
+  scrollbar-color: rgba(249, 115, 22, 0.42) transparent;
 }
 
 html::-webkit-scrollbar,
@@ -166,17 +184,59 @@ html::-webkit-scrollbar-thumb,
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
-  background-color: rgba(148, 163, 184, 0.28);
+  background-color: rgba(113, 113, 122, 0.3);
   transition: background-color 0.2s ease;
+}
+
+html.dark::-webkit-scrollbar-thumb,
+html.dark .vitrine-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(161, 161, 170, 0.28);
 }
 
 html::-webkit-scrollbar-thumb:hover,
 .vitrine-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(56, 206, 248, 0.68);
+  background-color: rgba(234, 88, 12, 0.72);
+}
+
+html.dark::-webkit-scrollbar-thumb:hover,
+html.dark .vitrine-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(249, 115, 22, 0.78);
 }
 
 html::-webkit-scrollbar-corner,
 .vitrine-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Isolated Project Modal Scrollbar (Obsidian Black + Neon Blue/Cyan — unaffected by site Light/Dark theme) */
+.project-scroll-blue {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.36) transparent;
+}
+
+.project-scroll-blue::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-blue::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-blue::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(148, 163, 184, 0.28);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-blue::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(56, 189, 248, 0.78);
+}
+
+.project-scroll-blue::-webkit-scrollbar-corner {
   background: transparent;
 }
 

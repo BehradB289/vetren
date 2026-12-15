@@ -46,6 +46,20 @@ export interface ProjectContactLink {
   copyValue?: string;
 }
 
+export interface ProjectThemeConfig {
+  id: string;
+  /** CSS gradient used on top accent rims across the project's card, modal, and stages */
+  rimGradient: string;
+  /** Primary neon accent hex color for highlights, orbs, and active controls */
+  primaryHex: string;
+  /** Secondary neon accent hex color */
+  secondaryHex: string;
+  /** Modal dialog surface & border classes (completely isolated from site Light/Dark mode) */
+  modalSurfaceClass: string;
+  /** Modal scrollbar class (isolated from site scrollbar) */
+  scrollbarClass: string;
+}
+
 export interface ProjectItem {
   id: string;
   slug: string;
@@ -65,6 +79,11 @@ export interface ProjectItem {
   creator: ProjectCreatorInfo;
   contactLinks: ProjectContactLink[];
   mediaTabs?: MediaTabId[];
+  /**
+   * Independent project theme palette — completely isolated from the site's
+   * Light/Dark theme switcher and seasonal accent color.
+   */
+  theme?: ProjectThemeConfig;
   /**
    * Optional custom cover renderer for bespoke interactive Bento cards.
    */

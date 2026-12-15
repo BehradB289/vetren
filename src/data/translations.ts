@@ -2,6 +2,7 @@ import type { Locale } from '../types/project';
 
 export interface Translations {
   brandName: string;
+  seasonBadge: string;
   festivalBadge: string;
   showcaseTitle: string;
   searchPlaceholder: string;
@@ -9,42 +10,41 @@ export interface Translations {
   clearSearchAriaLabel: string;
   categoryFilterAriaLabel: string;
   languageSwitchAriaLabel: string;
-  themeToggleAriaLabel: string;
-  easterEggToast: string;
-  dismissToastAriaLabel: string;
+  switchToDarkAriaLabel: string;
+  switchToLightAriaLabel: string;
   showcaseRegionAriaLabel: string;
   loadingAriaLabel: string;
 }
 
 export const TRANSLATIONS: Record<Locale, Translations> = {
   fa: {
-    brandName: 'ویترین',
+    brandName: 'نمایشگاه دانش‌آموزی فصلی',
+    seasonBadge: 'پاییز',
     festivalBadge: 'جشنواره آنلاین پروژه‌های دانش‌آموزی',
-    showcaseTitle: 'ویترین آثار و پروژه‌ها',
+    showcaseTitle: 'آثار و پروژه‌های برگزیده',
     searchPlaceholder: 'جستجو در پروژه‌ها...',
     searchAriaLabel: 'جستجو در پروژه‌ها',
     clearSearchAriaLabel: 'پاک کردن جستجو',
     categoryFilterAriaLabel: 'فیلتر دسته‌بندی پروژه‌ها',
     languageSwitchAriaLabel: 'تغییر زبان نمایش',
-    themeToggleAriaLabel: 'تغییر به حالت روشن',
-    easterEggToast: 'آخ چشمام! اینجا فقط تم تاریک داریم 😎',
-    dismissToastAriaLabel: 'بستن پیام',
+    switchToDarkAriaLabel: 'تغییر به تم تاریک',
+    switchToLightAriaLabel: 'تغییر به تم روشن',
     showcaseRegionAriaLabel: 'شبکه نمایش پروژه‌ها',
-    loadingAriaLabel: 'در حال بارگذاری ویترین',
+    loadingAriaLabel: 'در حال بارگذاری نمایشگاه دانش‌آموزی فصلی',
   },
   en: {
-    brandName: 'Vitrine',
-    festivalBadge: 'Online Student Project Festival',
-    showcaseTitle: 'Project & Creation Showcase',
+    brandName: 'Seasonal Student Expo',
+    seasonBadge: 'Autumn',
+    festivalBadge: 'Online Student Project Exhibition',
+    showcaseTitle: 'Featured Student Projects',
     searchPlaceholder: 'Search projects...',
     searchAriaLabel: 'Search projects',
     clearSearchAriaLabel: 'Clear search',
     categoryFilterAriaLabel: 'Filter projects by category',
     languageSwitchAriaLabel: 'Switch display language',
-    themeToggleAriaLabel: 'Switch to light mode',
-    easterEggToast: 'آخ چشمام! اینجا فقط تم تاریک داریم 😎',
-    dismissToastAriaLabel: 'Dismiss notice',
+    switchToDarkAriaLabel: 'Switch to dark theme',
+    switchToLightAriaLabel: 'Switch to light theme',
     showcaseRegionAriaLabel: 'Project showcase grid',
-    loadingAriaLabel: 'Loading Vitrine',
+    loadingAriaLabel: 'Loading Seasonal Student Expo',
   },
 };
