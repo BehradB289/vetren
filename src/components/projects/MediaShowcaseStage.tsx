@@ -11,7 +11,7 @@ import {
   X,
   ZoomIn,
 } from 'lucide-react';
-import type { MediaTabId } from '../../types/project';
+import type { MediaTabId, ProjectThemeConfig } from '../../types/project';
 import { buildProjectMediaManifest, probeMediaAsset } from '../../utils/media';
 import { MitraxSimulator } from './MitraxSimulator';
 
@@ -19,6 +19,9 @@ interface MediaShowcaseStageProps {
   slug: string;
   projectTitle: string;
   tabs?: MediaTabId[];
+  presentationFormat?: 'pdf' | 'pptx';
+  previewTabLabel?: string;
+  theme?: ProjectThemeConfig;
 }
 
 interface MediaAvailability {
@@ -47,17 +50,28 @@ const ALL_MEDIA_TABS: Record<
 const DEFAULT_TABS: MediaTabId[] = ['video', 'gallery', 'presentation'];
 
 /**
- * Self-themed Project Media Showcase Stage (Obsidian Black + Electric Cyan/Blue).
- * Intentionally unaffected by the main site's Light/Dark or seasonal palette.
+ * Self-themed Project Media Showcase Stage.
+ * Automatically adapts to each project's isolated theme configuration
+ * and remains 100% unaffected by the main site's Light/Dark or seasonal palette.
  */
 export function MediaShowcaseStage({
   slug,
   projectTitle,
   tabs = DEFAULT_TABS,
+  presentationFormat = 'pdf',
+  previewTabLabel,
+  theme,
 }: MediaShowcaseStageProps) {
   const visibleTabs = useMemo(
-    () => (tabs.length > 0 ? tabs : DEFAULT_TABS).map((id) => ALL_MEDIA_TABS[id]),
-    [tabs],
+    () =>
+      (tabs.length > 0 ? tabs : DEFAULT_TABS).map((id) => {
+        const baseTab = ALL_MEDIA_TABS[id];
+        if (id === 'preview' && previewTabLabel) {
+          return { ...baseTab, label: previewTabLabel };
+        }
+        return baseTab;
+      }),
+    [tabs, previewTabLabel],
   );
 
   const [activeTab, setActiveTab] = useState<MediaTabId>(visibleTabs[0].id);
@@ -142,49 +156,65 @@ export function MediaShowcaseStage({
   }, [lightboxImage]);
 
   const expectedFolder = `public/projects/${slug}`;
+  const activeTabClass =
+    theme?.activeTabClass ??
+    'border-cyan-400/50 bg-gradient-to-l from-cyan-500/32 via-sky-500/24 to-blue-600/32 shadow-[0_0_22px_rgba(56,189,248,0.28)]';
+  const rimGradient =
+    theme?.rimGradient ??
+    'linear-gradient(90deg, transparent, #06B6D4, #38BDF8, #3B82F6, transparent)';
+  const videoEmptyClass =
+    theme?.videoEmptyClass ??
+    'border-cyan-400/25 bg-gradient-to-b from-[#0D1424] to-[#060911]';
+  const videoIconBoxClass =
+    theme?.videoIconBoxClass ??
+    'border-cyan-400/35 bg-cyan-500/14 text-cyan-300 shadow-[0_0_26px_rgba(56,189,248,0.22)]';
+  const videoPathBadgeClass =
+    theme?.videoPathBadgeClass ?? 'border-cyan-400/25 text-cyan-200';
 
   return (
     <div className="space-y-4">
-      {/* Multi-Tab Selector Bar */}
-      <div
-        role="tablist"
-        aria-label="بخش‌های نمایش رسانه پروژه"
-        className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#04060C]/80 p-1.5"
-      >
-        {visibleTabs.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setActiveTab(tab.id)}
-              className={`relative z-10 flex min-h-[40px] items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/75 ${
-                isActive ? 'text-white' : 'text-slate-400 hover:text-slate-100'
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="activeMediaStageTab"
-                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                  className="absolute inset-0 -z-10 rounded-xl border border-cyan-400/50 bg-gradient-to-l from-cyan-500/32 via-sky-500/24 to-blue-600/32 shadow-[0_0_22px_rgba(56,189,248,0.28)]"
-                />
-              )}
-              <Icon size={15} aria-hidden="true" />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
-      </div>
+      {/* Multi-Tab Selector Bar (only shown when project has multiple media sections) */}
+      {visibleTabs.length > 1 && (
+        <div
+          role="tablist"
+          aria-label="بخش‌های نمایش رسانه پروژه"
+          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#04060C]/80 p-1.5"
+        >
+          {visibleTabs.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative z-10 flex min-h-[40px] items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+                  isActive ? 'text-white' : 'text-slate-400 hover:text-slate-100'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId={`activeMediaStageTab-${slug}`}
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                    className={`absolute inset-0 -z-10 rounded-xl border ${activeTabClass}`}
+                  />
+                )}
+                <Icon size={15} aria-hidden="true" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Media Content Frame */}
       <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#050810]/92 p-2 sm:p-2.5">
         <AnimatePresence mode="wait" initial={false}>
-          {activeTab === 'preview' && (
+          {activeTab === 'preview' && slug === 'mitrax' && (
             <motion.div
-              key="media-tab-preview"
+              key={`media-tab-preview-${slug}`}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
@@ -196,7 +226,7 @@ export function MediaShowcaseStage({
 
           {activeTab === 'video' && (
             <motion.div
-              key="media-tab-video"
+              key={`media-tab-video-${slug}`}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
@@ -218,17 +248,16 @@ export function MediaShowcaseStage({
               ) : (
                 <div
                   data-testid="video-empty-state"
-                  className="relative flex aspect-video w-full flex-col items-center justify-center gap-3.5 sm:gap-4 overflow-hidden rounded-xl border border-dashed border-cyan-400/25 bg-gradient-to-b from-[#0D1424] to-[#060911] p-5 sm:p-6 text-center"
+                  className={`relative flex aspect-video w-full flex-col items-center justify-center gap-3.5 sm:gap-4 overflow-hidden rounded-xl border border-dashed p-5 sm:p-6 text-center ${videoEmptyClass}`}
                 >
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
-                    style={{
-                      background:
-                        'linear-gradient(90deg, transparent, #06B6D4, #38BDF8, #3B82F6, transparent)',
-                    }}
+                    style={{ background: rimGradient }}
                   />
-                  <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border border-cyan-400/35 bg-cyan-500/14 text-cyan-300 shadow-[0_0_26px_rgba(56,189,248,0.22)]">
+                  <div
+                    className={`flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border ${videoIconBoxClass}`}
+                  >
                     <Play size={22} className="ms-0.5" aria-hidden="true" />
                   </div>
                   <div className="max-w-md space-y-1.5">
@@ -241,7 +270,7 @@ export function MediaShowcaseStage({
                   </div>
                   <span
                     dir="ltr"
-                    className="rounded-xl border border-cyan-400/25 bg-black/60 px-3.5 py-1.5 font-mono text-[11px] sm:text-xs text-cyan-200"
+                    className={`rounded-xl border bg-black/60 px-3.5 py-1.5 font-mono text-[11px] sm:text-xs ${videoPathBadgeClass}`}
                   >
                     {expectedFolder}/demo.mp4
                   </span>
@@ -252,13 +281,39 @@ export function MediaShowcaseStage({
 
           {activeTab === 'gallery' && (
             <motion.div
-              key="media-tab-gallery"
+              key={`media-tab-gallery-${slug}`}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
-              {availability.availableScreenshots.length > 0 ? (
+              {availability.availableScreenshots.length === 1 ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxImage(availability.availableScreenshots[0])
+                  }
+                  aria-label={`بزرگ‌نمایی تصویر ${projectTitle}`}
+                  className="group relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border border-white/[0.1] bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/45"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px]"
+                    style={{ background: rimGradient }}
+                  />
+                  <img
+                    src={availability.availableScreenshots[0]}
+                    alt={`تصویر ${projectTitle}`}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/35">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/70 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                      <ZoomIn size={19} />
+                    </span>
+                  </span>
+                </button>
+              ) : availability.availableScreenshots.length > 1 ? (
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 p-1">
                   {availability.availableScreenshots.map((src, idx) => (
                     <button
@@ -266,7 +321,7 @@ export function MediaShowcaseStage({
                       type="button"
                       onClick={() => setLightboxImage(src)}
                       aria-label={`بزرگ‌نمایی تصویر ${idx + 1} از ${projectTitle}`}
-                      className="group relative aspect-video overflow-hidden rounded-xl border border-white/[0.1] bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/75"
+                      className="group relative aspect-video overflow-hidden rounded-xl border border-white/[0.1] bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/45"
                     >
                       <img
                         src={src}
@@ -285,14 +340,38 @@ export function MediaShowcaseStage({
               ) : (
                 <div
                   data-testid="gallery-empty-state"
-                  className="flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/[0.12] bg-[#0B101D]/80 p-6 text-center"
+                  className={`relative flex aspect-video w-full flex-col items-center justify-center gap-3.5 sm:gap-4 overflow-hidden rounded-xl border border-dashed p-5 sm:p-6 text-center ${videoEmptyClass}`}
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/25 bg-cyan-500/12 text-cyan-300">
-                    <ImageIcon size={22} />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+                    style={{ background: rimGradient }}
+                  />
+                  <div
+                    className={`flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border ${videoIconBoxClass}`}
+                  >
+                    <ImageIcon size={22} aria-hidden="true" />
                   </div>
-                  <p className="text-sm font-semibold text-slate-200">
-                    هنوز تصویری برای گالری اضافه نشده است
-                  </p>
+                  <div className="max-w-md space-y-1.5">
+                    <p className="text-[13px] sm:text-base font-bold text-white">
+                      {visibleTabs.length > 1
+                        ? 'گالری تصاویر پروژه آماده بارگذاری است'
+                        : 'تصویر پروژه آماده بارگذاری است'}
+                    </p>
+                    <p className="text-[11.5px] sm:text-[13px] leading-relaxed text-slate-400">
+                      {visibleTabs.length > 1
+                        ? 'تصاویر پروژه را با نام‌های 1.png تا 3.png (یا photo.jpg) در مسیر زیر قرار دهید تا به‌صورت خودکار نمایش داده شوند:'
+                        : 'فایل تصویر را در مسیر زیر قرار دهید تا به‌صورت خودکار با قابلیت بزرگ‌نمایی نمایش داده شود:'}
+                    </p>
+                  </div>
+                  <span
+                    dir="ltr"
+                    className={`rounded-xl border bg-black/60 px-3.5 py-1.5 font-mono text-[11px] sm:text-xs ${videoPathBadgeClass}`}
+                  >
+                    {visibleTabs.length > 1
+                      ? `${expectedFolder}/1.png`
+                      : `${expectedFolder}/photo.jpg`}
+                  </span>
                 </div>
               )}
             </motion.div>
@@ -300,52 +379,112 @@ export function MediaShowcaseStage({
 
           {activeTab === 'presentation' && (
             <motion.div
-              key="media-tab-presentation"
+              key={`media-tab-presentation-${slug}`}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-4 p-1"
+              className="space-y-3"
             >
               {availability.hasPdf && (
-                <div className="overflow-hidden rounded-xl border border-white/[0.1] bg-black">
+                <div className="relative overflow-hidden rounded-xl border border-white/[0.1] bg-black">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px]"
+                    style={{ background: rimGradient }}
+                  />
                   <iframe
                     src={manifest.presentationPdf}
-                    title={`پیش‌نمایش فایل ارائه ${projectTitle}`}
-                    className="h-[380px] sm:h-[440px] w-full"
+                    title={`فایل PDF ${projectTitle}`}
+                    className="h-[400px] sm:h-[480px] w-full bg-[#09090B]"
                   />
                 </div>
               )}
 
               {availability.hasPdf || availability.hasPptx ? (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0C1220]/90 p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-500/12 text-cyan-300">
-                      <FileText size={18} />
+                <div
+                  className={
+                    !availability.hasPdf && availability.hasPptx
+                      ? `relative flex aspect-video w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border p-5 sm:p-6 text-center ${videoEmptyClass}`
+                      : 'flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-black/45 p-3.5 sm:p-4'
+                  }
+                >
+                  {!availability.hasPdf && availability.hasPptx && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+                      style={{ background: rimGradient }}
+                    />
+                  )}
+                  <div
+                    className={
+                      !availability.hasPdf && availability.hasPptx
+                        ? 'flex flex-col items-center gap-3'
+                        : 'flex items-center gap-3'
+                    }
+                  >
+                    <div
+                      className={`flex items-center justify-center rounded-2xl border ${videoIconBoxClass} ${
+                        !availability.hasPdf && availability.hasPptx
+                          ? 'h-14 w-14'
+                          : 'h-10 w-10 rounded-xl'
+                      }`}
+                    >
+                      {presentationFormat === 'pptx' && !availability.hasPdf ? (
+                        <Presentation size={22} aria-hidden="true" />
+                      ) : (
+                        <FileText size={18} aria-hidden="true" />
+                      )}
                     </div>
-                    <p className="text-sm font-semibold text-white">
-                      دانلود فایل ارائه پروژه
-                    </p>
+                    <div className="space-y-1">
+                      <p className="text-xs sm:text-sm font-bold text-white">
+                        {!availability.hasPdf && availability.hasPptx
+                          ? 'فایل پاورپوینت ارائه پروژه'
+                          : 'فایل ارائه پروژه (PDF)'}
+                      </p>
+                      {!availability.hasPdf && availability.hasPptx && (
+                        <p className="text-[11.5px] sm:text-xs text-slate-400">
+                          برای مشاهده اسلایدها می‌توانید فایل پاورپوینت را مستقیماً دریافت کنید.
+                        </p>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="flex flex-wrap items-center justify-center gap-2">
                     {availability.hasPdf && (
-                      <a
-                        href={manifest.presentationPdf}
-                        download
-                        className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-cyan-400/45 bg-cyan-500/20 px-4 py-2 text-xs font-semibold text-cyan-100"
-                      >
-                        <Download size={15} />
-                        <span>دانلود PDF</span>
-                      </a>
+                      <>
+                        <a
+                          href={manifest.presentationPdf}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors ${videoPathBadgeClass} bg-black/50 hover:bg-white/[0.08]`}
+                        >
+                          <FileText size={14} aria-hidden="true" />
+                          <span>مشاهده کامل</span>
+                        </a>
+                        <a
+                          href={manifest.presentationPdf}
+                          download
+                          className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                            theme?.badgeClass ??
+                            'border-cyan-400/45 bg-cyan-500/20 text-cyan-100'
+                          }`}
+                        >
+                          <Download size={14} aria-hidden="true" />
+                          <span>دانلود PDF</span>
+                        </a>
+                      </>
                     )}
                     {availability.hasPptx && (
                       <a
                         href={manifest.presentationPptx}
                         download
-                        className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-blue-400/45 bg-blue-500/20 px-4 py-2 text-xs font-semibold text-blue-100"
+                        className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
+                          theme?.badgeClass ??
+                          'border-cyan-400/45 bg-cyan-500/20 text-cyan-100'
+                        }`}
                       >
-                        <Download size={15} />
-                        <span>دانلود PPTX</span>
+                        <Download size={15} aria-hidden="true" />
+                        <span>دانلود فایل پاورپوینت (PPTX)</span>
                       </a>
                     )}
                   </div>
@@ -353,14 +492,43 @@ export function MediaShowcaseStage({
               ) : (
                 <div
                   data-testid="presentation-empty-state"
-                  className="flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/[0.12] bg-[#0B101D]/80 p-6 text-center"
+                  className={`relative flex aspect-video w-full flex-col items-center justify-center gap-3.5 sm:gap-4 overflow-hidden rounded-xl border border-dashed p-5 sm:p-6 text-center ${videoEmptyClass}`}
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/25 bg-cyan-500/12 text-cyan-300">
-                    <Presentation size={22} />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+                    style={{ background: rimGradient }}
+                  />
+                  <div
+                    className={`flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border ${videoIconBoxClass}`}
+                  >
+                    {presentationFormat === 'pptx' ? (
+                      <Presentation size={22} aria-hidden="true" />
+                    ) : (
+                      <FileText size={22} aria-hidden="true" />
+                    )}
                   </div>
-                  <p className="text-sm font-semibold text-slate-200">
-                    فایل ارائه هنوز اضافه نشده است
-                  </p>
+                  <div className="max-w-md space-y-1.5">
+                    <p className="text-[13px] sm:text-base font-bold text-white">
+                      {presentationFormat === 'pptx'
+                        ? 'فایل پاورپوینت ارائه آماده بارگذاری است'
+                        : 'فایل PDF ارائه آماده بارگذاری است'}
+                    </p>
+                    <p className="text-[11.5px] sm:text-[13px] leading-relaxed text-slate-400">
+                      {presentationFormat === 'pptx'
+                        ? 'فایل پاورپوینت را در مسیر زیر قرار دهید تا بخش دریافت فایل به‌صورت خودکار فعال شود:'
+                        : 'فایل PDF را در مسیر زیر قرار دهید تا نمایشگر و دکمه دانلود به‌صورت خودکار فعال شود:'}
+                    </p>
+                  </div>
+                  <span
+                    dir="ltr"
+                    className={`rounded-xl border bg-black/60 px-3.5 py-1.5 font-mono text-[11px] sm:text-xs ${videoPathBadgeClass}`}
+                  >
+                    {expectedFolder}/
+                    {presentationFormat === 'pptx'
+                      ? 'presentation.pptx'
+                      : 'presentation.pdf'}
+                  </span>
                 </div>
               )}
             </motion.div>

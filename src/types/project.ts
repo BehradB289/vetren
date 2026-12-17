@@ -35,7 +35,57 @@ export interface ProjectHighlight {
   id: string;
   title: string;
   description: string;
-  icon: 'eye' | 'workflow' | 'audio' | 'shield';
+  icon:
+    | 'eye'
+    | 'workflow'
+    | 'audio'
+    | 'shield'
+    | 'orbit'
+    | 'planet'
+    | 'moons'
+    | 'telescope'
+    | 'microscope'
+    | 'flask'
+    | 'wind'
+    | 'sparkles'
+    | 'droplet'
+    | 'palette'
+    | 'flame'
+    | 'leaf'
+    | 'rocket'
+    | 'arrowUpDown'
+    | 'wrench'
+    | 'lightbulb'
+    | 'atom'
+    | 'fileText'
+    | 'trophy'
+    | 'radio'
+    | 'bookOpen'
+    | 'listChecks'
+    | 'scale'
+    | 'landmark'
+    | 'hourglass'
+    | 'compass'
+    | 'cpu'
+    | 'sprout'
+    | 'film'
+    | 'cog'
+    | 'zap'
+    | 'scanEye'
+    | 'crosshair'
+    | 'history'
+    | 'activity'
+    | 'penTool'
+    | 'box'
+    | 'sliders'
+    | 'languages'
+    | 'brainCircuit'
+    | 'bookMarked'
+    | 'cloud'
+    | 'layers'
+    | 'scanLine'
+    | 'server'
+    | 'gitBranch';
 }
 
 export interface ProjectCreatorInfo {
@@ -48,7 +98,7 @@ export interface ProjectCreatorInfo {
 }
 
 export interface ProjectContactLink {
-  id: 'github' | 'linkedin' | 'telegram' | 'phone';
+  id: 'github' | 'linkedin' | 'telegram' | 'phone' | 'website' | 'channel' | 'handle';
   label: string;
   subLabel: string;
   href: string;
@@ -59,12 +109,49 @@ export interface ProjectThemeConfig {
   id: string;
   /** CSS gradient used on top accent rims across the project's card, modal, and stages */
   rimGradient: string;
-  /** Primary neon accent hex color for highlights, orbs, and active controls */
+  /** Primary neon accent hex color for highlights, orbs, custom cursor, and active controls */
   primaryHex: string;
-  /** Secondary neon accent hex color */
+  /** Secondary accent hex color */
   secondaryHex: string;
   /** Modal dialog surface & border classes (completely isolated from site Light/Dark mode) */
   modalSurfaceClass: string;
+  /** Sticky modal header background class */
+  modalHeaderClass: string;
+  /** Category & festival section badge classes inside modal */
+  badgeClass: string;
+  /** Close button hover & focus ring classes */
+  closeButtonClass: string;
+  /** Detail hook subtitle color class */
+  hookTextClass: string;
+  /** Highlight mini-card surface & hover border classes */
+  highlightCardClass: string;
+  /** Highlight icon wrapper classes */
+  highlightIconBoxClass: string;
+  /** Creator side card surface & border classes */
+  creatorCardClass: string;
+  /** Radial CSS gradient behind creator monogram */
+  avatarGlowCss: string;
+  /** Creator avatar circle styling classes */
+  avatarCircleClass: string;
+  /** Creator metadata icon accent classes [primary, secondary] */
+  metaIconPrimaryClass: string;
+  metaIconSecondaryClass: string;
+  /** Active media tab pill background & border classes */
+  activeTabClass: string;
+  /** Video empty-state container border & surface classes */
+  videoEmptyClass: string;
+  /** Video empty-state play icon box classes */
+  videoIconBoxClass: string;
+  /** Video empty-state path pill classes */
+  videoPathBadgeClass: string;
+  /** Contact links card surface & hover classes matching project theme */
+  contactCardClass: string;
+  /** Contact links icon box border/bg/text classes */
+  contactIconBoxClass: string;
+  /** Contact copy button idle classes */
+  contactCopyBtnClass: string;
+  /** Contact copy button copied confirmation classes */
+  contactCopiedBtnClass: string;
   /** Modal scrollbar class (isolated from site scrollbar) */
   scrollbarClass: string;
 }
@@ -89,6 +176,10 @@ export interface ProjectItem {
   creator: ProjectCreatorInfo;
   contactLinks: ProjectContactLink[];
   mediaTabs?: MediaTabId[];
+  /** Primary file format when the project uses the presentation stage ('pdf' or 'pptx') */
+  presentationFormat?: 'pdf' | 'pptx';
+  /** Optional custom Persian label for the interactive preview tab */
+  previewTabLabel?: string;
   /**
    * Independent project theme palette — completely isolated from the site's
    * Light/Dark theme switcher and seasonal accent color.

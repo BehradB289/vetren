@@ -1,24 +1,17 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { Pointer, X } from 'lucide-react';
-import type { Locale } from '../types/project';
 
 interface AndroidTouchTipBannerProps {
   visible: boolean;
-  locale: Locale;
   onDismiss: () => void;
 }
 
 export function AndroidTouchTipBanner({
   visible,
-  locale,
   onDismiss,
 }: AndroidTouchTipBannerProps) {
-  const message =
-    locale === 'fa'
-      ? 'برای پیش‌نمایش انیمیشن، دست خود را روی پروژه‌ها نگه دارید'
-      : 'Press and hold on project cards to preview animations';
-
-  const dismissLabel = locale === 'fa' ? 'بستن راهنما' : 'Dismiss tip';
+  const message = 'برای پیش‌نمایش انیمیشن، دست خود را روی پروژه‌ها نگه دارید';
+  const dismissLabel = 'بستن راهنما';
 
   return (
     <AnimatePresence initial={true}>

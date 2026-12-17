@@ -2,11 +2,10 @@ import { motion } from 'motion/react';
 import { BookOpen, GraduationCap, Layers, Search, X } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { GRADE_LEVELS } from '../data/grades';
-import type { CategoryId, GradeFilterId, Locale } from '../types/project';
+import type { CategoryId, GradeFilterId } from '../types/project';
 import type { Translations } from '../data/translations';
 
 interface FilterBarProps {
-  locale: Locale;
   t: Translations;
   selectedGrade: GradeFilterId;
   onSelectGrade: (grade: GradeFilterId) => void;
@@ -27,7 +26,6 @@ function GradeIcon({ id }: { id: GradeFilterId }) {
 }
 
 export function FilterBar({
-  locale,
   t,
   selectedGrade,
   onSelectGrade,
@@ -74,7 +72,7 @@ export function FilterBar({
                   />
                 )}
                 <GradeIcon id={grade.id} />
-                <span>{grade.label[locale]}</span>
+                <span>{grade.label.fa}</span>
               </button>
             );
           })}
@@ -122,7 +120,7 @@ export function FilterBar({
                     className={`absolute inset-0 -z-10 rounded-xl border bg-gradient-to-l ${category.accentClass} ${category.glowClass}`}
                   />
                 )}
-                {category.label[locale]}
+                {category.label.fa}
               </button>
             );
           })}

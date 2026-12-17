@@ -2,11 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { PROJECTS } from './data/projects';
-import { TRANSLATIONS } from './data/translations';
+import { SITE_COPY } from './data/translations';
 import type {
   CategoryId,
   GradeFilterId,
-  Locale,
   ProjectItem,
 } from './types/project';
 import { filterProjects } from './utils/projects';
@@ -29,6 +28,19 @@ import { FilterBar } from './components/FilterBar';
 import { BentoGridContainer } from './components/BentoGridContainer';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { MitraxCard } from './components/projects/MitraxCard';
+import { OcuPilotCard } from './components/projects/OcuPilotCard';
+import { NeuroSpaceCard } from './components/projects/NeuroSpaceCard';
+import { B2BookTranslatorCard } from './components/projects/B2BookTranslatorCard';
+import { B2CognitiveCard } from './components/projects/B2CognitiveCard';
+import { NewHorizonsCard } from './components/projects/NewHorizonsCard';
+import { YeastBubbleCard } from './components/projects/YeastBubbleCard';
+import { RedCabbageCard } from './components/projects/RedCabbageCard';
+import { FieryRocketCard } from './components/projects/FieryRocketCard';
+import { NuclearClubCard } from './components/projects/NuclearClubCard';
+import { IdeationGovernanceCard } from './components/projects/IdeationGovernanceCard';
+import { ScienceHistoryCard } from './components/projects/ScienceHistoryCard';
+import { BodyFoodsCard } from './components/projects/BodyFoodsCard';
+import { NuclearReactorCard } from './components/projects/NuclearReactorCard';
 import { CustomCursor } from './components/CustomCursor';
 
 function shouldSkipPreloader(): boolean {
@@ -40,7 +52,6 @@ function shouldSkipPreloader(): boolean {
 export default function App() {
   const [isLoading, setIsLoading] = useState<boolean>(() => !shouldSkipPreloader());
   const [theme, setTheme] = useState<ThemeMode>(() => readStoredTheme());
-  const [locale, setLocale] = useState<Locale>('fa');
   const [selectedGrade, setSelectedGrade] = useState<GradeFilterId>('all');
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -60,13 +71,7 @@ export default function App() {
     setShowAndroidTip(false);
   }, []);
 
-  const t = TRANSLATIONS[locale];
-
-  // Keep HTML lang & dir synced with active locale (default Persian RTL)
-  useEffect(() => {
-    document.documentElement.lang = locale;
-    document.documentElement.dir = locale === 'fa' ? 'rtl' : 'ltr';
-  }, [locale]);
+  const t = SITE_COPY;
 
   // Keep `.dark` class and persisted preference synced cleanly
   useEffect(() => {
@@ -102,7 +107,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div
         id="top"
-        dir={locale === 'fa' ? 'rtl' : 'ltr'}
+        dir="rtl"
         className="relative min-h-dvh bg-[#FAF9F7] text-zinc-950 dark:bg-[#050507] dark:text-zinc-100"
       >
         {/* Full-Screen Adaptive Preloader (~2.2s) */}
@@ -152,22 +157,18 @@ export default function App() {
         >
           <AndroidTouchTipBanner
             visible={showAndroidTip && !isLoading}
-            locale={locale}
             onDismiss={handleDismissAndroidTip}
           />
 
           <Navbar
-            locale={locale}
             t={t}
             theme={theme}
-            onChangeLocale={setLocale}
             onToggleTheme={handleToggleTheme}
           />
 
           <main className="flex-1">
             <HeroHeader t={t} />
             <FilterBar
-              locale={locale}
               t={t}
               selectedGrade={selectedGrade}
               onSelectGrade={setSelectedGrade}
@@ -183,6 +184,55 @@ export default function App() {
               renderProject={(project, onOpen) => {
                 if (project.slug === 'mitrax') {
                   return <MitraxCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'ocupilot-pro') {
+                  return <OcuPilotCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'neurospace-omega') {
+                  return <NeuroSpaceCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'b2-book-translator') {
+                  return (
+                    <B2BookTranslatorCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'b2-hybrid-cognitive') {
+                  return <B2CognitiveCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'new-horizons') {
+                  return <NewHorizonsCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'yeast-bubble') {
+                  return <YeastBubbleCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'red-cabbage') {
+                  return <RedCabbageCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'fiery-rocket') {
+                  return <FieryRocketCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'nuclear-club') {
+                  return <NuclearClubCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'ideation-governance') {
+                  return (
+                    <IdeationGovernanceCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'science-tech-history') {
+                  return (
+                    <ScienceHistoryCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'body-supporting-foods') {
+                  return (
+                    <BodyFoodsCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'nuclear-reactor-model') {
+                  return (
+                    <NuclearReactorCard project={project} onOpen={onOpen} />
+                  );
                 }
                 return null;
               }}

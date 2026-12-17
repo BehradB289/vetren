@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Copy } from 'lucide-react';
-import type { ProjectContactLink } from '../../types/project';
+import type { ProjectContactLink, ProjectThemeConfig } from '../../types/project';
 
 interface ContactLinksRowProps {
   links: readonly ProjectContactLink[];
+  theme?: ProjectThemeConfig;
 }
 
 function BrandLogo({ id }: { id: ProjectContactLink['id'] }) {
@@ -50,6 +51,64 @@ function BrandLogo({ id }: { id: ProjectContactLink['id'] }) {
     );
   }
 
+  if (id === 'website') {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-6 w-6"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <line x1="2" y1="12" x2="22" y2="12" />
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+      </svg>
+    );
+  }
+
+  if (id === 'channel') {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-6 w-6"
+        aria-hidden="true"
+      >
+        <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+        <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+        <circle cx="12" cy="12" r="2" />
+        <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+        <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+      </svg>
+    );
+  }
+
+  if (id === 'handle') {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-6 w-6"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
+      </svg>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 24 24"
@@ -58,7 +117,7 @@ function BrandLogo({ id }: { id: ProjectContactLink['id'] }) {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-6 w-6 text-emerald-400"
+      className="h-6 w-6"
       aria-hidden="true"
     >
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -66,22 +125,12 @@ function BrandLogo({ id }: { id: ProjectContactLink['id'] }) {
   );
 }
 
-const BRAND_HOVER_STYLES: Record<ProjectContactLink['id'], string> = {
-  github:
-    'hover:border-cyan-400/50 hover:bg-cyan-500/[0.08] hover:shadow-[0_0_26px_rgba(56,189,248,0.2)]',
-  linkedin:
-    'hover:border-[#0A66C2]/65 hover:bg-[#0A66C2]/[0.12] hover:shadow-[0_0_28px_rgba(10,102,194,0.28)]',
-  telegram:
-    'hover:border-[#26A5E4]/65 hover:bg-[#26A5E4]/[0.12] hover:shadow-[0_0_28px_rgba(38,165,228,0.28)]',
-  phone:
-    'hover:border-emerald-400/55 hover:bg-emerald-500/[0.1] hover:shadow-[0_0_28px_rgba(16,185,129,0.24)]',
-};
-
 /**
  * Self-themed Contact & Links Row inside the Project Detail Modal.
- * Completely independent of the main site's Light/Dark theme.
+ * Automatically matches the active project's own theme palette and remains
+ * completely independent of the main site's Light/Dark theme.
  */
-export function ContactLinksRow({ links }: ContactLinksRowProps) {
+export function ContactLinksRow({ links, theme }: ContactLinksRowProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
 
@@ -93,37 +142,52 @@ export function ContactLinksRow({ links }: ContactLinksRowProps) {
     };
   }, []);
 
-  const handleCopy = async (id: string, value: string) => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(value);
-      } else {
+  const handleCopy = (id: string, value: string) => {
+    const fallbackCopy = () => {
+      try {
         const temp = document.createElement('textarea');
         temp.value = value;
+        temp.setAttribute('readonly', '');
         temp.style.position = 'fixed';
         temp.style.opacity = '0';
+        temp.style.pointerEvents = 'none';
         document.body.appendChild(temp);
         temp.select();
         document.execCommand('copy');
         document.body.removeChild(temp);
+      } catch {
+        // Ignore clipboard fallback errors in restricted sandboxes
       }
-      setCopiedId(id);
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-      timerRef.current = window.setTimeout(() => {
-        setCopiedId(null);
-      }, 2000);
-    } catch {
-      setCopiedId(id);
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-      timerRef.current = window.setTimeout(() => {
-        setCopiedId(null);
-      }, 2000);
+    };
+
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(value).catch(() => {
+        fallbackCopy();
+      });
+    } else {
+      fallbackCopy();
     }
+
+    setCopiedId(id);
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    timerRef.current = window.setTimeout(() => {
+      setCopiedId(null);
+    }, 2000);
   };
+
+  const cardThemeClass =
+    theme?.contactCardClass ??
+    'border-white/[0.09] bg-[#0B101D]/90 hover:border-cyan-400/50 hover:bg-cyan-500/[0.08] hover:shadow-[0_0_26px_rgba(56,189,248,0.2)]';
+  const iconBoxThemeClass =
+    theme?.contactIconBoxClass ?? 'border-cyan-400/20 bg-black/50 text-cyan-300';
+  const copyBtnThemeClass =
+    theme?.contactCopyBtnClass ??
+    'border-white/[0.1] bg-black/60 text-slate-300 hover:border-cyan-400/45 hover:bg-cyan-500/15 hover:text-cyan-200 focus-visible:ring-cyan-400/75';
+  const copiedBtnThemeClass =
+    theme?.contactCopiedBtnClass ??
+    'border-cyan-400/55 bg-cyan-500/20 text-cyan-100 shadow-[0_0_16px_rgba(56,189,248,0.22)]';
 
   return (
     <section className="space-y-3.5 border-t border-white/[0.08] pt-6">
@@ -131,48 +195,84 @@ export function ContactLinksRow({ links }: ContactLinksRowProps) {
         راه‌های ارتباطی و لینک‌های پروژه
       </h3>
 
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
+      <div
+        className={`grid gap-2.5 sm:gap-3.5 ${
+          links.length <= 2
+            ? 'grid-cols-1 sm:grid-cols-2'
+            : links.length === 3
+              ? 'grid-cols-1 sm:grid-cols-3'
+              : 'grid-cols-2 lg:grid-cols-4'
+        }`}
+      >
         {links.map((item) => {
           const isExternal = item.href.startsWith('http');
+          const isCopyOnly = item.href.startsWith('#') && Boolean(item.copyValue);
           const isCopied = copiedId === item.id;
 
           return (
             <div
               key={item.id}
-              className={`group relative flex flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#0B101D]/90 transition-all duration-200 ${BRAND_HOVER_STYLES[item.id]}`}
+              data-testid={`contact-link-card-${item.id}`}
+              className={`group relative flex flex-col justify-between rounded-2xl border transition-all duration-200 ${cardThemeClass}`}
             >
-              <a
-                href={item.href}
-                target={isExternal ? '_blank' : undefined}
-                rel={isExternal ? 'noopener noreferrer' : undefined}
-                className="flex h-full flex-col items-start gap-2.5 sm:gap-3 p-3 sm:p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/75 rounded-2xl"
-              >
-                <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-black/50 transition-transform duration-200 group-hover:scale-105">
-                  <BrandLogo id={item.id} />
-                </div>
-
-                <div className="min-w-0 w-full space-y-0.5">
-                  <div className="text-[13px] sm:text-sm font-bold text-white whitespace-nowrap">
-                    {item.label}
-                  </div>
+              {isCopyOnly ? (
+                <button
+                  type="button"
+                  onClick={() => handleCopy(item.id, item.copyValue!)}
+                  className="flex h-full w-full flex-col items-start gap-2.5 sm:gap-3 p-3 sm:p-4 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-2xl"
+                >
                   <div
-                    dir="ltr"
-                    className="text-left font-mono text-[clamp(10px,2.65vw,12px)] text-slate-400 transition-colors group-hover:text-slate-200 whitespace-nowrap"
+                    className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105 ${iconBoxThemeClass}`}
                   >
-                    {item.subLabel}
+                    <BrandLogo id={item.id} />
                   </div>
-                </div>
-              </a>
+
+                  <div className="min-w-0 w-full space-y-0.5">
+                    <div className="text-[13px] sm:text-sm font-bold text-white whitespace-nowrap">
+                      {item.label}
+                    </div>
+                    <div
+                      dir="ltr"
+                      className="text-left font-mono text-[clamp(10px,2.65vw,12px)] text-slate-400 transition-colors group-hover:text-slate-200 whitespace-nowrap"
+                    >
+                      {item.subLabel}
+                    </div>
+                  </div>
+                </button>
+              ) : (
+                <a
+                  href={item.href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  className="flex h-full flex-col items-start gap-2.5 sm:gap-3 p-3 sm:p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-2xl"
+                >
+                  <div
+                    className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105 ${iconBoxThemeClass}`}
+                  >
+                    <BrandLogo id={item.id} />
+                  </div>
+
+                  <div className="min-w-0 w-full space-y-0.5">
+                    <div className="text-[13px] sm:text-sm font-bold text-white whitespace-nowrap">
+                      {item.label}
+                    </div>
+                    <div
+                      dir="ltr"
+                      className="text-left font-mono text-[clamp(10px,2.65vw,12px)] text-slate-400 transition-colors group-hover:text-slate-200 whitespace-nowrap"
+                    >
+                      {item.subLabel}
+                    </div>
+                  </div>
+                </a>
+              )}
 
               {item.copyValue && (
                 <button
                   type="button"
                   onClick={() => handleCopy(item.id, item.copyValue!)}
-                  aria-label="کپی شماره تماس"
-                  className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-3 inline-flex h-7 sm:h-8 items-center gap-1 rounded-lg border px-2 text-[10.5px] sm:text-[11px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/75 whitespace-nowrap ${
-                    isCopied
-                      ? 'border-emerald-400/55 bg-emerald-500/20 text-emerald-200 shadow-[0_0_16px_rgba(16,185,129,0.22)]'
-                      : 'border-white/[0.1] bg-black/60 text-slate-300 hover:border-emerald-400/40 hover:bg-emerald-500/15 hover:text-emerald-200'
+                  aria-label={`کپی ${item.label}`}
+                  className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-3 inline-flex h-7 sm:h-8 items-center gap-1 rounded-lg border px-2 text-[10.5px] sm:text-[11px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 whitespace-nowrap ${
+                    isCopied ? copiedBtnThemeClass : copyBtnThemeClass
                   }`}
                 >
                   {isCopied ? (
