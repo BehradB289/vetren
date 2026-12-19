@@ -25,34 +25,41 @@ export default defineConfig(() => {
           if (id !== '\0virtual:project-media-index') return null;
           const projectsDir = path.resolve(__dirname, 'public/projects');
           const index: Record<string, string[]> = {};
+          const corruptedIndex: Record<string, Array<{name: string; size: number}>> = {};
           if (fs.existsSync(projectsDir)) {
             for (const entry of fs.readdirSync(projectsDir, {withFileTypes: true})) {
               if (!entry.isDirectory()) continue;
               const folderPath = path.join(projectsDir, entry.name);
-              const files = fs
-                .readdirSync(folderPath, {withFileTypes: true})
-                .filter((file) => {
-                  if (
-                    !file.isFile() ||
-                    file.name.startsWith('.') ||
-                    /^readme(\.txt|\.md)?$/i.test(file.name)
-                  ) {
-                    return false;
+              const validFiles: string[] = [];
+              const tinyFiles: Array<{name: string; size: number}> = [];
+              for (const file of fs.readdirSync(folderPath, {withFileTypes: true})) {
+                if (
+                  !file.isFile() ||
+                  file.name.startsWith('.') ||
+                  /^readme(\.txt|\.md)?$/i.test(file.name)
+                ) {
+                  continue;
+                }
+                try {
+                  const stat = fs.statSync(path.join(folderPath, file.name));
+                  if (stat.size >= 32) {
+                    validFiles.push(file.name);
+                  } else {
+                    tinyFiles.push({name: file.name, size: stat.size});
                   }
-                  try {
-                    const stat = fs.statSync(path.join(folderPath, file.name));
-                    return stat.size >= 32;
-                  } catch {
-                    return true;
-                  }
-                })
-                .map((file) => file.name);
-              if (files.length > 0) {
-                index[entry.name] = files;
+                } catch {
+                  validFiles.push(file.name);
+                }
+              }
+              if (validFiles.length > 0) {
+                index[entry.name] = validFiles;
+              }
+              if (tinyFiles.length > 0) {
+                corruptedIndex[entry.name] = tinyFiles;
               }
             }
           }
-          return `export const PROJECT_MEDIA_INDEX = ${JSON.stringify(index)};`;
+          return `export const PROJECT_MEDIA_INDEX = ${JSON.stringify(index)};\nexport const PROJECT_CORRUPTED_MEDIA_INDEX = ${JSON.stringify(corruptedIndex)};`;
         },
       },
       // Serves & bundles single-threaded @ffmpeg/core WASM assets from same-origin

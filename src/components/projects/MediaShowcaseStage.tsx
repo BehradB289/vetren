@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
+  AlertTriangle,
   Download,
   FileText,
   Film,
@@ -19,7 +20,11 @@ import {
   probeMediaAsset,
   resolvePublicAssetUrl,
 } from '../../utils/media';
-import { getDiscoveredProjectFiles } from '../../utils/mediaIndex';
+import {
+  getCorruptedProjectFiles,
+  getDiscoveredProjectFiles,
+} from '../../utils/mediaIndex';
+import { isVideoFilename } from '../../utils/videoFormat';
 import { MitraxSimulator } from './MitraxSimulator';
 import { PptxSlideViewer } from './PptxSlideViewer';
 import { UniversalVideoPlayer } from './UniversalVideoPlayer';
@@ -102,6 +107,13 @@ export function MediaShowcaseStage({
   );
 
   const discoveredFiles = useMemo(() => getDiscoveredProjectFiles(slug), [slug]);
+  const corruptedVideoFile = useMemo(
+    () =>
+      getCorruptedProjectFiles(slug).find((entry) =>
+        isVideoFilename(entry.name),
+      ) ?? null,
+    [slug],
+  );
   const manifest = useMemo(
     () => buildProjectMediaManifest(slug, undefined, discoveredFiles),
     [slug, discoveredFiles],
@@ -293,23 +305,35 @@ export function MediaShowcaseStage({
                     style={{ background: rimGradient }}
                   />
                   <div
-                    className={`flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border ${videoIconBoxClass}`}
+                    className={`flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border ${
+                      corruptedVideoFile
+                        ? 'border-amber-400/40 bg-amber-500/15 text-amber-300'
+                        : videoIconBoxClass
+                    }`}
                   >
-                    <Play size={22} className="ms-0.5" aria-hidden="true" />
+                    {corruptedVideoFile ? (
+                      <AlertTriangle size={22} aria-hidden="true" />
+                    ) : (
+                      <Play size={22} className="ms-0.5" aria-hidden="true" />
+                    )}
                   </div>
-                  <div className="max-w-md space-y-1.5">
+                  <div className="max-w-lg space-y-1.5">
                     <p className="text-[13px] sm:text-base font-bold text-white">
-                      ویدیوی معرفی پروژه آماده بارگذاری است
+                      {corruptedVideoFile
+                        ? `فایل «${corruptedVideoFile.name}» در گیت‌هاب خالی (${corruptedVideoFile.size} بایت) شده است`
+                        : 'ویدیوی معرفی پروژه آماده بارگذاری است'}
                     </p>
-                    <p className="text-[11.5px] sm:text-[13px] leading-relaxed text-slate-400">
-                      فایل ویدیو با هر فرمت و کدکی (MP4, M4V, MKV, WebM, MOV, AVI, WMV, H.265) را در پوشه زیر قرار دهید تا پخش‌کننده هوشمند به‌صورت خودکار فعال شود:
+                    <p className="text-[11.5px] sm:text-[13px] leading-relaxed text-slate-300/85">
+                      {corruptedVideoFile
+                        ? 'تغییر نام (Rename) فایل ویدیو در وب‌سایت گیت‌هاب باعث پاک شدن محتوای آن می‌شود. فایل اصلی ویدیو را بدون نیاز به تغییر نام، مستقیم با Add file → Upload files در پوشه زیر دوباره آپلود کنید:'
+                        : 'فایل ویدیو را با هر نام و فرمتی (MP4, M4V, MKV, WebM, MOV, AVI, WMV, H.265) و بدون نیاز به تغییر نام در پوشه زیر قرار دهید تا خودکار پخش شود:'}
                     </p>
                   </div>
                   <span
                     dir="ltr"
                     className={`rounded-xl border bg-black/60 px-3.5 py-1.5 font-mono text-[11px] sm:text-xs ${videoPathBadgeClass}`}
                   >
-                    {expectedFolder}/demo.mp4
+                    {expectedFolder}/
                   </span>
                   <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2 text-[11px] sm:text-xs font-medium text-slate-200 transition-colors hover:border-white/30 hover:bg-white/[0.12] hover:text-white">
                     <Upload size={14} aria-hidden="true" />
