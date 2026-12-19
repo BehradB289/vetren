@@ -41,6 +41,13 @@ import { IdeationGovernanceCard } from './components/projects/IdeationGovernance
 import { ScienceHistoryCard } from './components/projects/ScienceHistoryCard';
 import { BodyFoodsCard } from './components/projects/BodyFoodsCard';
 import { NuclearReactorCard } from './components/projects/NuclearReactorCard';
+import { SecretOfMotionCard } from './components/projects/SecretOfMotionCard';
+import { MicrobialResistanceCard } from './components/projects/MicrobialResistanceCard';
+import { EarAnatomyCard } from './components/projects/EarAnatomyCard';
+import { PlantDoctorCard } from './components/projects/PlantDoctorCard';
+import { LiquidDensityCard } from './components/projects/LiquidDensityCard';
+import { NexusCard } from './components/projects/NexusCard';
+import { SmartHomeEnergyCard } from './components/projects/SmartHomeEnergyCard';
 import { CustomCursor } from './components/CustomCursor';
 
 function shouldSkipPreloader(): boolean {
@@ -232,6 +239,38 @@ export default function App() {
                 if (project.slug === 'nuclear-reactor-model') {
                   return (
                     <NuclearReactorCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'secret-of-motion') {
+                  return (
+                    <SecretOfMotionCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'microbial-resistance') {
+                  return (
+                    <MicrobialResistanceCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'ear-anatomy') {
+                  return <EarAnatomyCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'plant-doctor') {
+                  return <PlantDoctorCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'liquid-density') {
+                  return (
+                    <LiquidDensityCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'nexus') {
+                  return <NexusCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'smart-home-energy') {
+                  return (
+                    <SmartHomeEnergyCard project={project} onOpen={onOpen} />
                   );
                 }
                 return null;

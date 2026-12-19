@@ -664,6 +664,230 @@ html::-webkit-scrollbar-corner,
   background: transparent;
 }
 
+/* Isolated Project Modal Scrollbar (Kinetic Physics Graphite & Amber-Sky — unaffected by site Light/Dark theme) */
+.project-scroll-kinetic {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 191, 36, 0.38) transparent;
+}
+
+.project-scroll-kinetic::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-kinetic::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-kinetic::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(125, 211, 252, 0.28);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-kinetic::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(251, 191, 36, 0.8);
+}
+
+.project-scroll-kinetic::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Isolated Project Modal Scrollbar (Clinical Bio-Lab Coral-Rose & Turquoise — unaffected by site Light/Dark theme) */
+.project-scroll-biolab {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 113, 133, 0.38) transparent;
+}
+
+.project-scroll-biolab::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-biolab::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-biolab::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(94, 234, 212, 0.28);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-biolab::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(251, 113, 133, 0.8);
+}
+
+.project-scroll-biolab::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Isolated Project Modal Scrollbar (Acoustic Plum-Violet & Peach-Coral — unaffected by site Light/Dark theme) */
+.project-scroll-acoustic {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 146, 60, 0.38) transparent;
+}
+
+.project-scroll-acoustic::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-acoustic::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-acoustic::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(192, 132, 252, 0.3);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-acoustic::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(251, 146, 60, 0.8);
+}
+
+.project-scroll-acoustic::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Isolated Project Modal Scrollbar (Agri-Tech Chlorophyll Green & Aqua-Mist — unaffected by site Light/Dark theme) */
+.project-scroll-agritech {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(74, 222, 128, 0.38) transparent;
+}
+
+.project-scroll-agritech::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-agritech::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-agritech::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(34, 211, 238, 0.3);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-agritech::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(74, 222, 128, 0.82);
+}
+
+.project-scroll-agritech::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Isolated Project Modal Scrollbar (Liquid Density: Marine Sapphire + Golden Oil Amber — unaffected by site Light/Dark theme) */
+.project-scroll-density {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 191, 36, 0.42) transparent;
+}
+
+.project-scroll-density::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-density::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-density::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(56, 189, 248, 0.32);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-density::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(251, 191, 36, 0.82);
+}
+
+.project-scroll-density::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Isolated Project Modal Scrollbar (Nexus: Obsidian Black + Electric Royal Cobalt Blue — unaffected by site Light/Dark theme) */
+.project-scroll-nexus {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 130, 246, 0.44) transparent;
+}
+
+.project-scroll-nexus::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-nexus::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-nexus::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(37, 99, 235, 0.36);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-nexus::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(96, 165, 250, 0.85);
+}
+
+.project-scroll-nexus::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Isolated Project Modal Scrollbar (Smart Home Energy: Charcoal Slate + Thermal Amber + Rainwater Teal — unaffected by site Light/Dark theme) */
+.project-scroll-smart-energy {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 146, 60, 0.42) transparent;
+}
+
+.project-scroll-smart-energy::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-smart-energy::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-smart-energy::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(45, 212, 191, 0.34);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-smart-energy::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(251, 146, 60, 0.82);
+}
+
+.project-scroll-smart-energy::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 /* Desktop / Laptop Fine-Pointer Custom Cursor Support (never affects touch or narrow mobile devices) */
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
   html.has-custom-cursor,

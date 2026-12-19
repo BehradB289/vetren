@@ -8,17 +8,27 @@ import {
   Play,
   Presentation,
   Radio,
+  Upload,
   X,
   ZoomIn,
 } from 'lucide-react';
 import type { MediaTabId, ProjectThemeConfig } from '../../types/project';
-import { buildProjectMediaManifest, probeMediaAsset } from '../../utils/media';
+import {
+  buildProjectMediaManifest,
+  probeAvailableAssets,
+  probeMediaAsset,
+  resolvePublicAssetUrl,
+} from '../../utils/media';
+import { getDiscoveredProjectFiles } from '../../utils/mediaIndex';
 import { MitraxSimulator } from './MitraxSimulator';
+import { PptxSlideViewer } from './PptxSlideViewer';
+import { UniversalVideoPlayer } from './UniversalVideoPlayer';
 
 interface MediaShowcaseStageProps {
   slug: string;
   projectTitle: string;
   tabs?: MediaTabId[];
+  staticGalleryImages?: string[];
   presentationFormat?: 'pdf' | 'pptx';
   previewTabLabel?: string;
   theme?: ProjectThemeConfig;
@@ -26,7 +36,7 @@ interface MediaShowcaseStageProps {
 
 interface MediaAvailability {
   checked: boolean;
-  hasVideo: boolean;
+  availableVideos: string[];
   posterUrl: string | null;
   availableScreenshots: string[];
   hasPdf: boolean;
@@ -58,6 +68,7 @@ export function MediaShowcaseStage({
   slug,
   projectTitle,
   tabs = DEFAULT_TABS,
+  staticGalleryImages,
   presentationFormat = 'pdf',
   previewTabLabel,
   theme,
@@ -76,59 +87,86 @@ export function MediaShowcaseStage({
 
   const [activeTab, setActiveTab] = useState<MediaTabId>(visibleTabs[0].id);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
-  const [videoLoadFailed, setVideoLoadFailed] = useState(false);
+  const [localPptxFile, setLocalPptxFile] = useState<File | null>(null);
+  const [localVideoFile, setLocalVideoFile] = useState<File | null>(null);
 
   useEffect(() => {
     setActiveTab(visibleTabs[0].id);
+    setLocalPptxFile(null);
+    setLocalVideoFile(null);
   }, [slug, visibleTabs]);
 
-  const manifest = useMemo(() => buildProjectMediaManifest(slug), [slug]);
+  const resolvedStaticGallery = useMemo(
+    () => (staticGalleryImages ?? []).map((src) => resolvePublicAssetUrl(src)),
+    [staticGalleryImages],
+  );
+
+  const discoveredFiles = useMemo(() => getDiscoveredProjectFiles(slug), [slug]);
+  const manifest = useMemo(
+    () => buildProjectMediaManifest(slug, undefined, discoveredFiles),
+    [slug, discoveredFiles],
+  );
 
   const [availability, setAvailability] = useState<MediaAvailability>({
     checked: false,
-    hasVideo: false,
+    availableVideos: manifest.discoveredVideos,
     posterUrl: null,
-    availableScreenshots: [],
-    hasPdf: false,
-    hasPptx: false,
+    availableScreenshots: Array.from(
+      new Set([...resolvedStaticGallery, ...manifest.discoveredScreenshots]),
+    ),
+    hasPdf: Boolean(manifest.discoveredPdf),
+    hasPptx: Boolean(manifest.discoveredPptx),
   });
 
   useEffect(() => {
     let cancelled = false;
-    setVideoLoadFailed(false);
 
     const includesVideo = tabs.includes('video');
     const includesGallery = tabs.includes('gallery');
     const includesPresentation = tabs.includes('presentation');
 
     async function inspectMedia() {
-      const [hasVideo, posterChecks, screenshotChecks, hasPdf, hasPptx] =
+      const [probedVideos, posterChecks, screenshotChecks, hasPdf, hasPptx] =
         await Promise.all([
-          includesVideo ? probeMediaAsset(manifest.demoVideo) : Promise.resolve(false),
+          includesVideo
+            ? manifest.discoveredVideos.length > 0
+              ? Promise.resolve(manifest.discoveredVideos)
+              : probeAvailableAssets(manifest.videoCandidates)
+            : Promise.resolve([]),
           includesVideo
             ? Promise.all(manifest.posters.map((url) => probeMediaAsset(url)))
             : Promise.resolve([]),
           includesGallery
-            ? Promise.all(manifest.screenshots.map((url) => probeMediaAsset(url)))
+            ? manifest.discoveredScreenshots.length > 0
+              ? Promise.resolve(manifest.discoveredScreenshots.map(() => true))
+              : Promise.all(manifest.screenshots.map((url) => probeMediaAsset(url)))
             : Promise.resolve([]),
           includesPresentation
-            ? probeMediaAsset(manifest.presentationPdf)
+            ? manifest.discoveredPdf
+              ? Promise.resolve(true)
+              : probeMediaAsset(manifest.presentationPdf)
             : Promise.resolve(false),
           includesPresentation
-            ? probeMediaAsset(manifest.presentationPptx)
+            ? manifest.discoveredPptx
+              ? Promise.resolve(true)
+              : probeMediaAsset(manifest.presentationPptx)
             : Promise.resolve(false),
         ]);
 
       if (cancelled) return;
 
       const posterIndex = posterChecks.findIndex(Boolean);
-      const availableScreenshots = manifest.screenshots.filter(
-        (_, index) => screenshotChecks[index],
+      const probedScreenshots =
+        manifest.discoveredScreenshots.length > 0
+          ? manifest.discoveredScreenshots
+          : manifest.screenshots.filter((_, index) => screenshotChecks[index]);
+      const availableScreenshots = Array.from(
+        new Set([...resolvedStaticGallery, ...probedScreenshots]),
       );
 
       setAvailability({
         checked: true,
-        hasVideo,
+        availableVideos: probedVideos,
         posterUrl: posterIndex >= 0 ? manifest.posters[posterIndex] : null,
         availableScreenshots,
         hasPdf,
@@ -141,7 +179,7 @@ export function MediaShowcaseStage({
     return () => {
       cancelled = true;
     };
-  }, [manifest, tabs]);
+  }, [manifest, tabs, resolvedStaticGallery]);
 
   useEffect(() => {
     if (!lightboxImage) return;
@@ -232,23 +270,21 @@ export function MediaShowcaseStage({
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
-              {availability.hasVideo && !videoLoadFailed ? (
-                <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
-                  <video
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster={availability.posterUrl ?? undefined}
-                    onError={() => setVideoLoadFailed(true)}
-                    className="h-full w-full object-contain"
-                  >
-                    <source src={manifest.demoVideo} type="video/mp4" />
-                  </video>
-                </div>
+              {localVideoFile || availability.availableVideos.length > 0 ? (
+                <UniversalVideoPlayer
+                  videoUrls={availability.availableVideos}
+                  localFile={localVideoFile}
+                  posterUrl={availability.posterUrl}
+                  projectTitle={projectTitle}
+                  theme={theme}
+                  onClearLocalFile={
+                    localVideoFile ? () => setLocalVideoFile(null) : undefined
+                  }
+                />
               ) : (
                 <div
                   data-testid="video-empty-state"
-                  className={`relative flex aspect-video w-full flex-col items-center justify-center gap-3.5 sm:gap-4 overflow-hidden rounded-xl border border-dashed p-5 sm:p-6 text-center ${videoEmptyClass}`}
+                  className={`relative flex min-h-[250px] sm:aspect-video w-full flex-col items-center justify-center gap-3 sm:gap-3.5 overflow-hidden rounded-xl border border-dashed px-4 py-6 sm:p-6 text-center ${videoEmptyClass}`}
                 >
                   <div
                     aria-hidden="true"
@@ -265,7 +301,7 @@ export function MediaShowcaseStage({
                       ویدیوی معرفی پروژه آماده بارگذاری است
                     </p>
                     <p className="text-[11.5px] sm:text-[13px] leading-relaxed text-slate-400">
-                      کافی است فایل ویدیو را در مسیر زیر قرار دهید تا پخش‌کننده اختصاصی به‌صورت خودکار فعال شود:
+                      فایل ویدیو با هر فرمتی (MP4, M4V, WebM, MKV, MOV) را در پوشه زیر قرار دهید تا پخش‌کننده هوشمند به‌صورت خودکار فعال شود:
                     </p>
                   </div>
                   <span
@@ -274,6 +310,20 @@ export function MediaShowcaseStage({
                   >
                     {expectedFolder}/demo.mp4
                   </span>
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2 text-[11px] sm:text-xs font-medium text-slate-200 transition-colors hover:border-white/30 hover:bg-white/[0.12] hover:text-white">
+                    <Upload size={14} aria-hidden="true" />
+                    <span>اجرای آزمایشی ویدیو از دستگاه</span>
+                    <input
+                      type="file"
+                      accept="video/*,.mp4,.m4v,.mkv,.webm,.mov,.ogv,.avi,.3gp"
+                      className="sr-only"
+                      onChange={(event) => {
+                        const picked = event.target.files?.[0] ?? null;
+                        if (picked) setLocalVideoFile(picked);
+                        event.target.value = '';
+                      }}
+                    />
+                  </label>
                 </div>
               )}
             </motion.div>
@@ -340,7 +390,7 @@ export function MediaShowcaseStage({
               ) : (
                 <div
                   data-testid="gallery-empty-state"
-                  className={`relative flex aspect-video w-full flex-col items-center justify-center gap-3.5 sm:gap-4 overflow-hidden rounded-xl border border-dashed p-5 sm:p-6 text-center ${videoEmptyClass}`}
+                  className={`relative flex min-h-[235px] sm:aspect-video w-full flex-col items-center justify-center gap-3.5 sm:gap-4 overflow-hidden rounded-xl border border-dashed px-4 py-6 sm:p-6 text-center ${videoEmptyClass}`}
                 >
                   <div
                     aria-hidden="true"
@@ -386,7 +436,22 @@ export function MediaShowcaseStage({
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-3"
             >
-              {availability.hasPdf && (
+              {/* Priority 1: Live Interactive In-Site PowerPoint Slide Player */}
+              {localPptxFile ? (
+                <PptxSlideViewer
+                  localFile={localPptxFile}
+                  projectTitle={projectTitle}
+                  theme={theme}
+                  onClearLocalFile={() => setLocalPptxFile(null)}
+                />
+              ) : availability.hasPptx &&
+                (!availability.hasPdf || presentationFormat === 'pptx') ? (
+                <PptxSlideViewer
+                  pptxUrl={manifest.presentationPptx}
+                  projectTitle={projectTitle}
+                  theme={theme}
+                />
+              ) : availability.hasPdf ? (
                 <div className="relative overflow-hidden rounded-xl border border-white/[0.1] bg-black">
                   <div
                     aria-hidden="true"
@@ -399,100 +464,51 @@ export function MediaShowcaseStage({
                     className="h-[400px] sm:h-[480px] w-full bg-[#09090B]"
                   />
                 </div>
-              )}
+              ) : null}
 
-              {availability.hasPdf || availability.hasPptx ? (
-                <div
-                  className={
-                    !availability.hasPdf && availability.hasPptx
-                      ? `relative flex aspect-video w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border p-5 sm:p-6 text-center ${videoEmptyClass}`
-                      : 'flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-black/45 p-3.5 sm:p-4'
-                  }
-                >
-                  {!availability.hasPdf && availability.hasPptx && (
+              {/* Secondary Download Bar when PDF is shown (or both PDF & PPTX exist) */}
+              {availability.hasPdf && !localPptxFile && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-black/45 p-3.5 sm:p-4">
+                  <div className="flex items-center gap-3">
                     <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
-                      style={{ background: rimGradient }}
-                    />
-                  )}
-                  <div
-                    className={
-                      !availability.hasPdf && availability.hasPptx
-                        ? 'flex flex-col items-center gap-3'
-                        : 'flex items-center gap-3'
-                    }
-                  >
-                    <div
-                      className={`flex items-center justify-center rounded-2xl border ${videoIconBoxClass} ${
-                        !availability.hasPdf && availability.hasPptx
-                          ? 'h-14 w-14'
-                          : 'h-10 w-10 rounded-xl'
-                      }`}
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl border ${videoIconBoxClass}`}
                     >
-                      {presentationFormat === 'pptx' && !availability.hasPdf ? (
-                        <Presentation size={22} aria-hidden="true" />
-                      ) : (
-                        <FileText size={18} aria-hidden="true" />
-                      )}
+                      <FileText size={18} aria-hidden="true" />
                     </div>
-                    <div className="space-y-1">
-                      <p className="text-xs sm:text-sm font-bold text-white">
-                        {!availability.hasPdf && availability.hasPptx
-                          ? 'فایل پاورپوینت ارائه پروژه'
-                          : 'فایل ارائه پروژه (PDF)'}
-                      </p>
-                      {!availability.hasPdf && availability.hasPptx && (
-                        <p className="text-[11.5px] sm:text-xs text-slate-400">
-                          برای مشاهده اسلایدها می‌توانید فایل پاورپوینت را مستقیماً دریافت کنید.
-                        </p>
-                      )}
-                    </div>
+                    <p className="text-xs sm:text-sm font-bold text-white">
+                      فایل ارائه پروژه (PDF)
+                    </p>
                   </div>
                   <div className="flex flex-wrap items-center justify-center gap-2">
-                    {availability.hasPdf && (
-                      <>
-                        <a
-                          href={manifest.presentationPdf}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors ${videoPathBadgeClass} bg-black/50 hover:bg-white/[0.08]`}
-                        >
-                          <FileText size={14} aria-hidden="true" />
-                          <span>مشاهده کامل</span>
-                        </a>
-                        <a
-                          href={manifest.presentationPdf}
-                          download
-                          className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                            theme?.badgeClass ??
-                            'border-cyan-400/45 bg-cyan-500/20 text-cyan-100'
-                          }`}
-                        >
-                          <Download size={14} aria-hidden="true" />
-                          <span>دانلود PDF</span>
-                        </a>
-                      </>
-                    )}
-                    {availability.hasPptx && (
-                      <a
-                        href={manifest.presentationPptx}
-                        download
-                        className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
-                          theme?.badgeClass ??
-                          'border-cyan-400/45 bg-cyan-500/20 text-cyan-100'
-                        }`}
-                      >
-                        <Download size={15} aria-hidden="true" />
-                        <span>دانلود فایل پاورپوینت (PPTX)</span>
-                      </a>
-                    )}
+                    <a
+                      href={manifest.presentationPdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors ${videoPathBadgeClass} bg-black/50 hover:bg-white/[0.08]`}
+                    >
+                      <FileText size={14} aria-hidden="true" />
+                      <span>مشاهده کامل</span>
+                    </a>
+                    <a
+                      href={manifest.presentationPdf}
+                      download
+                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                        theme?.badgeClass ??
+                        'border-cyan-400/45 bg-cyan-500/20 text-cyan-100'
+                      }`}
+                    >
+                      <Download size={14} aria-hidden="true" />
+                      <span>دانلود PDF</span>
+                    </a>
                   </div>
                 </div>
-              ) : (
+              )}
+
+              {/* Empty State (Ready for Drop-In + Instant Browser Preview for PPTX) */}
+              {!availability.hasPdf && !availability.hasPptx && !localPptxFile && (
                 <div
                   data-testid="presentation-empty-state"
-                  className={`relative flex aspect-video w-full flex-col items-center justify-center gap-3.5 sm:gap-4 overflow-hidden rounded-xl border border-dashed p-5 sm:p-6 text-center ${videoEmptyClass}`}
+                  className={`relative flex aspect-video w-full flex-col items-center justify-center gap-3 sm:gap-4 overflow-hidden rounded-xl border border-dashed p-5 sm:p-6 text-center ${videoEmptyClass}`}
                 >
                   <div
                     aria-hidden="true"
@@ -511,12 +527,12 @@ export function MediaShowcaseStage({
                   <div className="max-w-md space-y-1.5">
                     <p className="text-[13px] sm:text-base font-bold text-white">
                       {presentationFormat === 'pptx'
-                        ? 'فایل پاورپوینت ارائه آماده بارگذاری است'
+                        ? 'نمایشگر آنلاین پاورپوینت آماده اجرا است'
                         : 'فایل PDF ارائه آماده بارگذاری است'}
                     </p>
                     <p className="text-[11.5px] sm:text-[13px] leading-relaxed text-slate-400">
                       {presentationFormat === 'pptx'
-                        ? 'فایل پاورپوینت را در مسیر زیر قرار دهید تا بخش دریافت فایل به‌صورت خودکار فعال شود:'
+                        ? 'فایل پاورپوینت را در مسیر زیر قرار دهید تا اسلایدها به‌صورت خودکار درون همین صفحه پخش شوند:'
                         : 'فایل PDF را در مسیر زیر قرار دهید تا نمایشگر و دکمه دانلود به‌صورت خودکار فعال شود:'}
                     </p>
                   </div>
@@ -529,6 +545,22 @@ export function MediaShowcaseStage({
                       ? 'presentation.pptx'
                       : 'presentation.pdf'}
                   </span>
+                  {presentationFormat === 'pptx' && (
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2 text-[11px] sm:text-xs font-medium text-slate-200 transition-colors hover:border-white/30 hover:bg-white/[0.12] hover:text-white">
+                      <Upload size={14} aria-hidden="true" />
+                      <span>اجرای آزمایشی فایل PPTX از دستگاه</span>
+                      <input
+                        type="file"
+                        accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                        className="sr-only"
+                        onChange={(event) => {
+                          const picked = event.target.files?.[0] ?? null;
+                          if (picked) setLocalPptxFile(picked);
+                          event.target.value = '';
+                        }}
+                      />
+                    </label>
+                  )}
                 </div>
               )}
             </motion.div>

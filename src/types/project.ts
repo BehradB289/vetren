@@ -85,7 +85,18 @@ export interface ProjectHighlight {
     | 'layers'
     | 'scanLine'
     | 'server'
-    | 'gitBranch';
+    | 'gitBranch'
+    | 'car'
+    | 'pill'
+    | 'clapperboard'
+    | 'ear'
+    | 'waves'
+    | 'smartphone'
+    | 'messageCircle'
+    | 'video'
+    | 'thermometer'
+    | 'bell'
+    | 'batteryCharging';
 }
 
 export interface ProjectCreatorInfo {
@@ -176,6 +187,8 @@ export interface ProjectItem {
   creator: ProjectCreatorInfo;
   contactLinks: ProjectContactLink[];
   mediaTabs?: MediaTabId[];
+  /** Optional bundled/attached gallery image paths under public/ displayed directly in Gallery */
+  staticGalleryImages?: string[];
   /** Primary file format when the project uses the presentation stage ('pdf' or 'pptx') */
   presentationFormat?: 'pdf' | 'pptx';
   /** Optional custom Persian label for the interactive preview tab */

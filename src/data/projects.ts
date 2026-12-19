@@ -107,7 +107,7 @@ export const PROJECTS: ProjectItem[] = [
         copyValue: '09929782732',
       },
     ],
-    mediaTabs: ['preview', 'video', 'gallery'],
+    mediaTabs: ['preview', 'video'],
     previewTabLabel: 'پیش‌نمایش زنده',
     theme: {
       id: 'mitrax-obsidian-blue',
@@ -260,7 +260,7 @@ export const PROJECTS: ProjectItem[] = [
         copyValue: '09929782732',
       },
     ],
-    mediaTabs: ['gallery', 'video'],
+    mediaTabs: ['gallery'],
     theme: {
       id: 'ocupilot-optic-mint',
       rimGradient:
@@ -417,7 +417,7 @@ export const PROJECTS: ProjectItem[] = [
         copyValue: '09929782732',
       },
     ],
-    mediaTabs: ['gallery', 'video'],
+    mediaTabs: ['gallery'],
     theme: {
       id: 'neurospace-neural-neon',
       rimGradient:
@@ -574,7 +574,7 @@ export const PROJECTS: ProjectItem[] = [
         copyValue: '09929782732',
       },
     ],
-    mediaTabs: ['gallery', 'video'],
+    mediaTabs: ['gallery'],
     theme: {
       id: 'b2-literary-gold',
       rimGradient:
@@ -1863,6 +1863,884 @@ export const PROJECTS: ProjectItem[] = [
       contactCopiedBtnClass:
         'border-indigo-400/60 bg-indigo-500/22 text-indigo-100 shadow-[0_0_16px_rgba(129,140,248,0.24)]',
       scrollbarClass: 'project-scroll-indigo',
+    },
+  },
+  {
+    id: 'secret-of-motion',
+    slug: 'secret-of-motion',
+    title: 'راز حرکت و سکون',
+    subtitle: 'هر جسمی داستانی متفاوت در دنیای فیزیک دارد.',
+    category: 'science-research',
+    categoryLabel: 'علمی و پژوهشی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'فیزیک و اینرسی',
+    span: '2x2',
+    author: 'پارسا مقبول و امیررضا مومن‌زاده',
+    tags: [
+      'راز حرکت و سکون',
+      'لختی',
+      'اینرسی',
+      'حرکت و سکون',
+      'فیزیک',
+      'آزمایش',
+      'قانون اول نیوتن',
+      'اصطکاک',
+      'کمربند ایمنی',
+      'پارسا مقبول',
+      'امیررضا مومن زاده',
+      'امیررضا مومن‌زاده',
+      'دهم ریاضی',
+      'علمی و پژوهشی',
+    ],
+    detailHeading: 'راز حرکت و سکون — بررسی پدیده لختی و قانون اول نیوتن',
+    detailHook: 'هر جسمی داستانی متفاوت در دنیای فیزیک دارد.',
+    overviewParagraphs: [
+      'پروژه «راز حرکت و سکون» با هدف بررسی مفهوم لختی یا اینرسی و شناخت تأثیر آن بر حرکت و سکون اجسام تهیه شده است. در این پروژه، با زبانی ساده و با استفاده از تصاویر، مثال‌های روزمره و آزمایش‌های علمی، توضیح داده می‌شود که چرا اجسام تمایل دارند وضعیت حرکتی خود را حفظ کنند و برای تغییر حالت سکون یا حرکت آن‌ها به نیروی خارجی نیاز است. آزمایش‌هایی مانند قرار دادن سکه روی کارت و لیوان، بررسی چرخش تخم‌مرغ خام و پخته و حرکت اجسام روی سطوح مختلف، نمونه‌هایی از فعالیت‌های عملی این پروژه هستند.',
+      'در ادامه، تأثیر اصطکاک بر حرکت اجسام، تفاوت حرکت روی سطوح صاف و زبر و همچنین کاربرد لختی در زندگی روزمره بررسی می‌شود. از جمله این کاربردها می‌توان به حرکت ناگهانی خودرو، ترمز کردن و اهمیت استفاده از کمربند ایمنی اشاره کرد. در پایان نیز با معرفی قانون اول نیوتن، ارتباط میان لختی و قانون اینرسی مشخص می‌شود تا مخاطبان درک بهتری از یکی از مفاهیم بنیادی فیزیک پیدا کنند و بتوانند نمونه‌های آن را در محیط اطراف خود تشخیص دهند.',
+    ],
+    highlights: [
+      {
+        id: 'som-inertia',
+        title: 'درک مفهوم لختی (اینرسی)',
+        description:
+          'آشنایی با مفهوم اینرسی در دنیای فیزیک و پیوند آن با زندگی روزمره.',
+        icon: 'scale',
+      },
+      {
+        id: 'som-experiments',
+        title: 'یادگیری از طریق آزمایش‌های عملی',
+        description:
+          'مشاهده و تجربه مستقیم پدیده لختی با استفاده از آزمایش‌های ساده و جذاب علمی.',
+        icon: 'flask',
+      },
+      {
+        id: 'som-daily-life',
+        title: 'ارتباط علم با زندگی روزمره',
+        description:
+          'شناسایی کاربرد لختی در پدیده‌هایی مانند حرکت خودرو، ترمز کردن و استفاده از کمربند ایمنی.',
+        icon: 'car',
+      },
+      {
+        id: 'som-scientific-thinking',
+        title: 'تقویت تفکر علمی و مهارت مشاهده',
+        description:
+          'افزایش توانایی دانش‌آموزان در طرح پرسش، پیش‌بینی نتایج، انجام آزمایش و تحلیل پدیده‌های فیزیکی.',
+        icon: 'lightbulb',
+      },
+    ],
+    capabilities: [
+      'لختی',
+      'اینرسی',
+      'حرکت و سکون',
+      'فیزیک',
+      'آزمایش',
+      'قانون اول نیوتن',
+    ],
+    creator: {
+      fullName: 'پارسا مقبول و امیررضا مومن‌زاده',
+      monogram: 'پ',
+      gradeAndMajor: 'دهم ریاضی یک',
+      festivalSection: 'علمی و پژوهشی',
+      role: 'پژوهشگران و ارائه‌دهندگان',
+      bio: '',
+    },
+    contactLinks: [],
+    mediaTabs: ['gallery'],
+    staticGalleryImages: ['/assets/aistudio/p3_b1545bf0.png'],
+    theme: {
+      id: 'inertia-kinetic-amber',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #38BDF8 24%, #FBBF24 52%, #F59E0B 78%, transparent 96%)',
+      primaryHex: '#FBBF24',
+      secondaryHex: '#38BDF8',
+      modalSurfaceClass:
+        'border-amber-300/22 bg-[#070B12]/97 shadow-[0_32px_95px_rgba(3,7,14,0.92),0_0_54px_rgba(251,191,36,0.14),0_0_32px_rgba(56,189,248,0.12)]',
+      modalHeaderClass: 'bg-[#070B12]/94',
+      badgeClass:
+        'border-amber-300/35 bg-amber-400/14 text-amber-100 shadow-[0_0_12px_rgba(251,191,36,0.16)]',
+      closeButtonClass:
+        'hover:border-amber-300/50 hover:bg-amber-400/14 focus-visible:ring-amber-300/75',
+      hookTextClass: 'text-amber-300',
+      highlightCardClass:
+        'border-amber-200/[0.1] bg-[#0E1521]/86 hover:border-sky-300/40',
+      highlightIconBoxClass: 'border-amber-300/25 bg-amber-400/[0.09]',
+      creatorCardClass:
+        'border-amber-300/22 bg-gradient-to-b from-[#0F1725]/95 to-[#070B12]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(251,191,36,0.34) 0%, rgba(56,189,248,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-amber-300/50 bg-gradient-to-br from-[#3D2E0D] to-[#0C1D30] shadow-[0_10px_28px_rgba(251,191,36,0.24)]',
+      metaIconPrimaryClass: 'text-amber-300',
+      metaIconSecondaryClass: 'text-sky-300',
+      activeTabClass:
+        'border-amber-300/52 bg-gradient-to-l from-amber-500/28 via-amber-400/20 to-sky-500/26 shadow-[0_0_22px_rgba(251,191,36,0.24)]',
+      videoEmptyClass:
+        'border-amber-300/24 bg-gradient-to-b from-[#0E1623] to-[#060A10]',
+      videoIconBoxClass:
+        'border-amber-300/35 bg-amber-400/14 text-amber-200 shadow-[0_0_26px_rgba(251,191,36,0.22)]',
+      videoPathBadgeClass: 'border-sky-300/30 text-amber-200',
+      contactCardClass:
+        'border-amber-200/[0.12] bg-[#0D1420]/90 hover:border-amber-300/52 hover:bg-amber-400/[0.09] hover:shadow-[0_0_26px_rgba(251,191,36,0.2)]',
+      contactIconBoxClass:
+        'border-sky-300/25 bg-[#060A10]/80 text-amber-300',
+      contactCopyBtnClass:
+        'border-amber-200/[0.14] bg-[#060A10]/80 text-amber-100/80 hover:border-amber-300/48 hover:bg-amber-400/16 hover:text-amber-100 focus-visible:ring-amber-300/75',
+      contactCopiedBtnClass:
+        'border-amber-300/60 bg-amber-400/22 text-amber-50 shadow-[0_0_16px_rgba(251,191,36,0.24)]',
+      scrollbarClass: 'project-scroll-kinetic',
+    },
+  },
+  {
+    id: 'microbial-resistance',
+    slug: 'microbial-resistance',
+    title: 'علوم آزمایشگاهی و مقاومت میکروبی',
+    subtitle: 'شناخت مقاومت میکروبی، گامی برای استفاده آگاهانه از داروهای ضدمیکروبی',
+    category: 'medical-bio',
+    categoryLabel: 'پزشکی و زیست',
+    gradeLevel: 'secondary',
+    badgeLabel: 'انیمیشن آزمایشگاهی',
+    span: '2x2',
+    author: 'آریا اسلامی‌نسب و آراد اسلامی‌نسب',
+    tags: [
+      'علوم آزمایشگاهی و مقاومت میکروبی',
+      'مقاومت میکروبی',
+      'مصرف آگاهانه دارو',
+      'علوم آزمایشگاهی',
+      'آنتی‌بیوتیک',
+      'انیمیشن',
+      'انیمیشن آموزشی',
+      'پریمیر',
+      'آریا اسلامی نسب',
+      'آریا اسلامی‌نسب',
+      'آراد اسلامی نسب',
+      'آراد اسلامی‌نسب',
+      'یازدهم ریاضی',
+      'پزشکی و زیست',
+    ],
+    detailHeading: 'علوم آزمایشگاهی و مقاومت میکروبی',
+    detailHook:
+      'شناخت مقاومت میکروبی، گامی برای استفاده آگاهانه از داروهای ضد میکروبی',
+    overviewParagraphs: [
+      'این پروژه با هدف آشنایی دانش‌آموزان با مفهوم مقاومت میکروبی و اهمیت مصرف صحیح و آگاهانه داروهای ضد میکروبی تهیه شده است. پیامدهای مصرف خودسرانه آنتی‌بیوتیک‌ها برای علائم ویروسی مثل آنفولانزا، نه‌تنها کمکی نمی‌کند، بلکه باعث مقاوم شدن میکروب‌ها شده و بعداً درمان عفونت‌های واقعی سخت‌تر و پرهزینه‌تر می‌شود.',
+      'این انیمیشن با بهره‌گیری از محتوای علمی و شیوه ارائه خلاقانه به‌صورت انیمیشن، تلاش می‌کند آگاهی مخاطبان را افزایش دهد و آن‌ها را به مصرف مسئولانه داروهای ضد میکروبی و رعایت توصیه‌های پزشک تشویق کند.',
+    ],
+    highlights: [
+      {
+        id: 'mr-simple-science',
+        title: 'ارائه محتوای علمی و آموزشی به زبان ساده',
+        description:
+          'انتقال مفاهیم مقاومت میکروبی، پیامدهای مصرف خودسرانه آنتی‌بیوتیک‌ها و اهمیت مصرف صحیح داروهای ضدمیکروبی با زبانی قابل فهم و متناسب با مخاطبان دانش‌آموز.',
+        icon: 'microscope',
+      },
+      {
+        id: 'mr-creative-animation',
+        title: 'خلاقیت و نوآوری در تولید محتوای دیجیتال',
+        description:
+          'طراحی و تولید انیمیشن آموزشی با بهره‌گیری از تصویرسازی، تدوین و صداگذاری با مشارکت گروهی دانش‌آموزان، با هدف افزایش جذابیت و اثربخشی آموزش.',
+        icon: 'clapperboard',
+      },
+      {
+        id: 'mr-viral-vs-bacterial',
+        title: 'هشدار درباره مصرف خودسرانه در بیماری‌های ویروسی',
+        description:
+          'تبیین این واقعیت علمی که مصرف آنتی‌بیوتیک برای علائم ویروسی مانند آنفولانزا مؤثر نیست و به مقاوم شدن میکروب‌ها دامن می‌زند.',
+        icon: 'pill',
+      },
+      {
+        id: 'mr-responsible-use',
+        title: 'ترویج مصرف مسئولانه و رعایت توصیه پزشک',
+        description:
+          'تشویق مخاطبان به استفاده آگاهانه از داروهای ضدمیکروبی تا درمان عفونت‌های واقعی در آینده سخت‌تر و پرهزینه‌تر نشود.',
+        icon: 'shield',
+      },
+    ],
+    capabilities: [
+      'مقاومت میکروبی',
+      'مصرف آگاهانه دارو',
+      'علوم آزمایشگاهی',
+      'آنتی‌بیوتیک',
+      'انیمیشن آموزشی',
+    ],
+    creator: {
+      fullName: 'آریا اسلامی‌نسب و آراد اسلامی‌نسب',
+      monogram: 'آ',
+      gradeAndMajor: 'یازدهم رشته ریاضی',
+      festivalSection: 'علوم آزمایشگاهی — انیمیشن',
+      role: 'تهیه، تدوین و صداگذاری انیمیشن (پریمیر)',
+      bio: '«آراد و آریا، دانش‌آموزان پایه یازدهم، با علاقه به یادگیری و تولید محتوای آموزشی، این انیمیشن را با مشارکت گروهی در تدوین و صداگذاری تهیه کرده‌اند.»',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'microbial-coral-mint',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #2DD4BF 24%, #FB7185 52%, #FDA4AF 78%, transparent 96%)',
+      primaryHex: '#FB7185',
+      secondaryHex: '#2DD4BF',
+      modalSurfaceClass:
+        'border-rose-400/22 bg-[#060F13]/97 shadow-[0_32px_95px_rgba(3,10,14,0.92),0_0_54px_rgba(251,113,133,0.16),0_0_32px_rgba(45,212,191,0.12)]',
+      modalHeaderClass: 'bg-[#060F13]/94',
+      badgeClass:
+        'border-rose-400/35 bg-rose-500/14 text-rose-100 shadow-[0_0_12px_rgba(251,113,133,0.18)]',
+      closeButtonClass:
+        'hover:border-rose-400/50 hover:bg-rose-500/14 focus-visible:ring-rose-400/75',
+      hookTextClass: 'text-rose-300',
+      highlightCardClass:
+        'border-rose-300/[0.1] bg-[#0B171C]/86 hover:border-teal-300/42',
+      highlightIconBoxClass: 'border-rose-400/25 bg-rose-500/[0.09]',
+      creatorCardClass:
+        'border-rose-400/22 bg-gradient-to-b from-[#0C191F]/95 to-[#060F13]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(251,113,133,0.34) 0%, rgba(45,212,191,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-rose-400/50 bg-gradient-to-br from-[#471625] to-[#0B2D2E] shadow-[0_10px_28px_rgba(251,113,133,0.26)]',
+      metaIconPrimaryClass: 'text-rose-300',
+      metaIconSecondaryClass: 'text-teal-300',
+      activeTabClass:
+        'border-rose-400/52 bg-gradient-to-l from-rose-500/28 via-rose-400/20 to-teal-500/26 shadow-[0_0_22px_rgba(251,113,133,0.24)]',
+      videoEmptyClass:
+        'border-rose-400/24 bg-gradient-to-b from-[#0B181E] to-[#050C10]',
+      videoIconBoxClass:
+        'border-rose-400/35 bg-rose-500/14 text-rose-200 shadow-[0_0_26px_rgba(251,113,133,0.22)]',
+      videoPathBadgeClass: 'border-teal-300/30 text-rose-200',
+      contactCardClass:
+        'border-rose-300/[0.12] bg-[#0A161B]/90 hover:border-rose-400/52 hover:bg-rose-500/[0.09] hover:shadow-[0_0_26px_rgba(251,113,133,0.2)]',
+      contactIconBoxClass:
+        'border-teal-300/25 bg-[#050C10]/80 text-rose-300',
+      contactCopyBtnClass:
+        'border-rose-300/[0.14] bg-[#050C10]/80 text-rose-100/80 hover:border-rose-400/48 hover:bg-rose-500/16 hover:text-rose-100 focus-visible:ring-rose-400/75',
+      contactCopiedBtnClass:
+        'border-rose-400/60 bg-rose-500/22 text-rose-50 shadow-[0_0_16px_rgba(251,113,133,0.24)]',
+      scrollbarClass: 'project-scroll-biolab',
+    },
+  },
+  {
+    id: 'ear-anatomy',
+    slug: 'ear-anatomy',
+    title: 'آناتومی گوش',
+    subtitle: 'آشنایی با ساختار و بخش‌های گوش انسان؛ از گوش خارجی تا گوش داخلی',
+    category: 'science-research',
+    categoryLabel: 'علمی و پژوهشی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'آناتومی و شنوایی',
+    span: '2x2',
+    author: 'ماهان معماری و رهام معماری',
+    tags: [
+      'آناتومی گوش',
+      'گوش انسان',
+      'گوش خارجی',
+      'گوش میانی',
+      'گوش داخلی',
+      'مسیر انتقال صدا',
+      'شنوایی',
+      'فرآیند شنیدن صدا',
+      'ماهان معماری',
+      'رهام معماری',
+      'پایه پنجم',
+      'پایه چهارم',
+      'علمی و پژوهشی',
+    ],
+    detailHeading: 'آناتومی گوش — آشنایی با ساختار و عملکرد شنوایی انسان',
+    detailHook:
+      'در این پروژه قصد داریم با آناتومی گوش انسان و بخش‌های مختلف آن، از گوش خارجی تا گوش داخلی، آشنا شویم.',
+    overviewParagraphs: [
+      'معرفی آناتومی گوش انسان و آشنایی با بخش‌های مختلف آن شامل گوش خارجی، گوش میانی و گوش داخلی است. در این پروژه ساختار هر بخش، اجزای تشکیل‌دهنده و نحوه عملکرد آن‌ها در فرآیند شنیدن صدا بررسی می‌شود تا مخاطب با مسیر انتقال صدا از محیط به مغز و نقش هر قسمت از گوش آشنا شود.',
+    ],
+    highlights: [
+      {
+        id: 'ea-educational',
+        title: 'آموزشی',
+        description: 'معرفی ساختار و آناتومی گوش انسان.',
+        icon: 'ear',
+      },
+      {
+        id: 'ea-sections',
+        title: 'بخش‌بندی',
+        description: 'بررسی گوش خارجی، گوش میانی و گوش داخلی.',
+        icon: 'layers',
+      },
+      {
+        id: 'ea-function',
+        title: 'تشریح عملکرد',
+        description: 'توضیح وظیفه هر قسمت در فرآیند شنوایی.',
+        icon: 'audio',
+      },
+      {
+        id: 'ea-signal',
+        title: 'انتقال اطلاعات',
+        description: 'نمایش مسیر حرکت صدا از محیط تا مغز به زبان ساده.',
+        icon: 'waves',
+      },
+    ],
+    capabilities: [
+      'آناتومی گوش',
+      'گوش خارجی',
+      'گوش میانی',
+      'گوش داخلی',
+      'مسیر انتقال صدا',
+      'شنوایی',
+    ],
+    creator: {
+      fullName: 'ماهان معماری و رهام معماری',
+      monogram: 'م',
+      gradeAndMajor: 'پایه پنجم و پایه چهارم',
+      festivalSection: 'علمی و پژوهشی',
+      role: 'پژوهشگران و ارائه‌دهندگان',
+      bio: '',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'ear-acoustic-violet',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #C084FC 24%, #FB923C 52%, #FDBA74 78%, transparent 96%)',
+      primaryHex: '#FB923C',
+      secondaryHex: '#C084FC',
+      modalSurfaceClass:
+        'border-orange-300/22 bg-[#0D0713]/97 shadow-[0_32px_95px_rgba(7,3,12,0.92),0_0_54px_rgba(251,146,60,0.15),0_0_32px_rgba(192,132,252,0.12)]',
+      modalHeaderClass: 'bg-[#0D0713]/94',
+      badgeClass:
+        'border-orange-300/35 bg-orange-400/14 text-orange-100 shadow-[0_0_12px_rgba(251,146,60,0.18)]',
+      closeButtonClass:
+        'hover:border-orange-300/50 hover:bg-orange-400/14 focus-visible:ring-orange-300/75',
+      hookTextClass: 'text-orange-300',
+      highlightCardClass:
+        'border-orange-200/[0.1] bg-[#160D20]/86 hover:border-purple-300/42',
+      highlightIconBoxClass: 'border-orange-300/25 bg-orange-400/[0.09]',
+      creatorCardClass:
+        'border-orange-300/22 bg-gradient-to-b from-[#170E22]/95 to-[#0D0713]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(251,146,60,0.34) 0%, rgba(192,132,252,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-orange-300/50 bg-gradient-to-br from-[#4A2212] to-[#26113D] shadow-[0_10px_28px_rgba(251,146,60,0.26)]',
+      metaIconPrimaryClass: 'text-orange-300',
+      metaIconSecondaryClass: 'text-purple-300',
+      activeTabClass:
+        'border-orange-300/52 bg-gradient-to-l from-orange-500/28 via-orange-400/20 to-purple-500/26 shadow-[0_0_22px_rgba(251,146,60,0.24)]',
+      videoEmptyClass:
+        'border-orange-300/24 bg-gradient-to-b from-[#160D21] to-[#0B0610]',
+      videoIconBoxClass:
+        'border-orange-300/35 bg-orange-400/14 text-orange-200 shadow-[0_0_26px_rgba(251,146,60,0.22)]',
+      videoPathBadgeClass: 'border-purple-300/30 text-orange-200',
+      contactCardClass:
+        'border-orange-200/[0.12] bg-[#140C1D]/90 hover:border-orange-300/52 hover:bg-orange-400/[0.09] hover:shadow-[0_0_26px_rgba(251,146,60,0.2)]',
+      contactIconBoxClass:
+        'border-purple-300/25 bg-[#0B0610]/80 text-orange-300',
+      contactCopyBtnClass:
+        'border-orange-200/[0.14] bg-[#0B0610]/80 text-orange-100/80 hover:border-orange-300/48 hover:bg-orange-400/16 hover:text-orange-100 focus-visible:ring-orange-300/75',
+      contactCopiedBtnClass:
+        'border-orange-300/60 bg-orange-400/22 text-orange-50 shadow-[0_0_16px_rgba(251,146,60,0.24)]',
+      scrollbarClass: 'project-scroll-acoustic',
+    },
+  },
+  {
+    id: 'plant-doctor',
+    slug: 'plant-doctor',
+    title: 'پزشک گیاه',
+    subtitle: 'یک ربات، هزاران انسان سالم‌تر در آینده',
+    category: 'engineering',
+    categoryLabel: 'فنی و مهندسی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'دست‌سازه هوشمند',
+    span: '2x2',
+    author: 'میکاییل کاوه',
+    tags: [
+      'پزشک گیاه',
+      'پزشک گلخانه',
+      'ربات کشاورزی',
+      'دست‌سازه',
+      'دست سازه',
+      'پایش سلامت گیاهان',
+      'تشخیص بیماری گیاهان',
+      'آفات',
+      'سم‌پاشی یکنواخت',
+      'کنترل با تلفن همراه',
+      'میکاییل کاوه',
+      'یازدهم ریاضی',
+      'فنی و مهندسی',
+    ],
+    detailHeading: 'پزشک گیاه — سامانه هوشمند پایش سلامت و سم‌پاشی گلخانه',
+    detailHook: 'یک ربات، هزاران انسان سالم‌تر در آینده',
+    overviewParagraphs: [
+      'پزشک گلخانه یک سامانه هوشمند برای مدیریت و پایش سلامت گیاهان است. این دستگاه با استفاده از دوربین و تصویربرداری از گیاهان، بیماری‌ها، آفات و وضعیت سلامت آن‌ها را شناسایی کرده و نتایج را به گلخانه‌دار اطلاع می‌دهد. همچنین قابلیت سم‌پاشی یکنواخت از مرحله نهال تا زمان برداشت محصول را در گلخانه‌ها و زمین‌های کشاورزی دارد. این سامانه علاوه بر عملکرد خودکار، امکان حرکت و کنترل دستی را نیز فراهم می‌کند و از طریق تلفن همراه قابل هدایت و مدیریت است. هدف این طرح افزایش بهره‌وری، کاهش مصرف سموم و کمک به حفظ سلامت محصولات کشاورزی است.',
+    ],
+    highlights: [
+      {
+        id: 'pd-vision-diagnosis',
+        title: 'پایش هوشمند و تشخیص سریع بیماری‌ها',
+        description:
+          'تصویربرداری از گیاهان با دوربین برای شناسایی سریع بیماری‌ها و آفات و اطلاع‌رسانی به گلخانه‌دار پیش از گسترش بیماری.',
+        icon: 'scanEye',
+      },
+      {
+        id: 'pd-uniform-spray',
+        title: 'سم‌پاشی یکنواخت از نهال تا برداشت',
+        description:
+          'قابلیت سم‌پاشی دقیق و یکنواخت در گلخانه‌ها و زمین‌های کشاورزی از مرحله نهال تا زمان برداشت محصول.',
+        icon: 'droplet',
+      },
+      {
+        id: 'pd-auto-mobile',
+        title: 'عملکرد خودکار و کنترل با تلفن همراه',
+        description:
+          'پشتیبانی از حرکت و عملکرد خودکار در کنار امکان حرکت و کنترل دستی از طریق تلفن همراه.',
+        icon: 'smartphone',
+      },
+      {
+        id: 'pd-less-pesticides',
+        title: 'افزایش بهره‌وری و کاهش مصرف سموم',
+        description:
+          'بهینه‌سازی مصرف سموم کشاورزی و کمک به حفظ سلامت محصولات و تغذیه سالم‌تر.',
+        icon: 'sprout',
+      },
+    ],
+    capabilities: [
+      'ربات دست‌سازه',
+      'پزشک گلخانه',
+      'پایش سلامت گیاه',
+      'تشخیص آفات',
+      'سم‌پاشی یکنواخت',
+      'کنترل با موبایل',
+    ],
+    creator: {
+      fullName: 'میکاییل کاوه',
+      monogram: 'م',
+      gradeAndMajor: 'یازدهم ریاضی',
+      festivalSection: 'دست‌سازه',
+      role: 'طراح و سازنده (اثر انفرادی)',
+      bio: '',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'plant-doctor-agritech',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #22D3EE 24%, #4ADE80 52%, #A7F3D0 78%, transparent 96%)',
+      primaryHex: '#4ADE80',
+      secondaryHex: '#22D3EE',
+      modalSurfaceClass:
+        'border-emerald-400/22 bg-[#04100C]/97 shadow-[0_32px_95px_rgba(2,10,7,0.92),0_0_54px_rgba(74,222,128,0.16),0_0_32px_rgba(34,211,238,0.12)]',
+      modalHeaderClass: 'bg-[#04100C]/94',
+      badgeClass:
+        'border-emerald-400/35 bg-emerald-500/14 text-emerald-100 shadow-[0_0_12px_rgba(74,222,128,0.18)]',
+      closeButtonClass:
+        'hover:border-emerald-400/50 hover:bg-emerald-500/14 focus-visible:ring-emerald-400/75',
+      hookTextClass: 'text-emerald-300',
+      highlightCardClass:
+        'border-emerald-300/[0.1] bg-[#081A14]/86 hover:border-cyan-300/42',
+      highlightIconBoxClass: 'border-emerald-400/25 bg-emerald-500/[0.09]',
+      creatorCardClass:
+        'border-emerald-400/22 bg-gradient-to-b from-[#091D16]/95 to-[#04100C]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(74,222,128,0.34) 0%, rgba(34,211,238,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-emerald-400/50 bg-gradient-to-br from-[#0F3F2B] to-[#082B36] shadow-[0_10px_28px_rgba(74,222,128,0.26)]',
+      metaIconPrimaryClass: 'text-emerald-300',
+      metaIconSecondaryClass: 'text-cyan-300',
+      activeTabClass:
+        'border-emerald-400/52 bg-gradient-to-l from-emerald-500/28 via-emerald-400/20 to-cyan-500/26 shadow-[0_0_22px_rgba(74,222,128,0.24)]',
+      videoEmptyClass:
+        'border-emerald-400/24 bg-gradient-to-b from-[#081B14] to-[#030C09]',
+      videoIconBoxClass:
+        'border-emerald-400/35 bg-emerald-500/14 text-emerald-200 shadow-[0_0_26px_rgba(74,222,128,0.22)]',
+      videoPathBadgeClass: 'border-cyan-300/30 text-emerald-200',
+      contactCardClass:
+        'border-emerald-300/[0.12] bg-[#071812]/90 hover:border-emerald-400/52 hover:bg-emerald-500/[0.09] hover:shadow-[0_0_26px_rgba(74,222,128,0.2)]',
+      contactIconBoxClass:
+        'border-cyan-300/25 bg-[#030C09]/80 text-emerald-300',
+      contactCopyBtnClass:
+        'border-emerald-300/[0.14] bg-[#030C09]/80 text-emerald-100/80 hover:border-emerald-400/48 hover:bg-emerald-500/16 hover:text-emerald-100 focus-visible:ring-emerald-400/75',
+      contactCopiedBtnClass:
+        'border-emerald-400/60 bg-emerald-500/22 text-emerald-50 shadow-[0_0_16px_rgba(74,222,128,0.24)]',
+      scrollbarClass: 'project-scroll-agritech',
+    },
+  },
+  {
+    id: 'liquid-density',
+    slug: 'liquid-density',
+    title: 'بررسی و محاسبه چگالی مایعات',
+    subtitle: 'از اندازه‌گیری تا کشف؛ بررسی علمی رفتار مایعات',
+    category: 'science-research',
+    categoryLabel: 'علمی و پژوهشی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'آزمایش فیزیک',
+    span: '2x2',
+    author: 'محمد مرادی حنیفقانی',
+    tags: [
+      'بررسی و محاسبه چگالی مایعات',
+      'چگالی مایعات',
+      'چگالی',
+      'آب و روغن',
+      'روغن روی سطح آب',
+      'جرم و حجم',
+      'روابط فیزیکی',
+      'رفتار مایعات',
+      'آزمایش فیزیک',
+      'فیزیک',
+      'محمد مرادی حنیفقانی',
+      'دهم ریاضی‌فیزیک',
+      'دهم ریاضی فیزیک',
+      'علمی و پژوهشی',
+    ],
+    detailHeading: 'بررسی و محاسبه چگالی مایعات با استفاده از روابط فیزیکی',
+    detailHook: 'از اندازه‌گیری تا کشف؛ بررسی علمی رفتار مایعات',
+    overviewParagraphs: [
+      'در این پروژه، چگالی دو مایع آب و روغن با اندازه‌گیری جرم و حجم و استفاده از رابطه فیزیکی چگالی محاسبه شده است. هدف آزمایش، شناخت رابطه میان جرم، حجم و چگالی و بررسی تأثیر تفاوت چگالی بر رفتار مایعات است.',
+      'با مقایسه چگالی آب و روغن، علت قرار گرفتن روغن روی سطح آب از نظر فیزیکی بررسی شده است. این پروژه نشان می‌دهد چگونه می‌توان با اندازه‌گیری‌های ساده و روابط علمی، پدیده‌های روزمره را توضیح داد.',
+    ],
+    highlights: [
+      {
+        id: 'ld-mass-volume',
+        title: 'اندازه‌گیری جرم و حجم مایعات',
+        description:
+          'سنجش دقیق جرم و حجم دو مایع آب و روغن به‌عنوان پایه علمی انجام آزمایش و ثبت داده‌های دقیق.',
+        icon: 'scale',
+      },
+      {
+        id: 'ld-density-calc',
+        title: 'محاسبه چگالی آب و روغن',
+        description:
+          'به‌کارگیری رابطه فیزیکی چگالی (ρ = m / V) برای محاسبه چگالی هر یک از دو مایع بر اساس داده‌های اندازه‌گیری‌شده.',
+        icon: 'flask',
+      },
+      {
+        id: 'ld-compare-liquids',
+        title: 'مقایسه چگالی دو مایع',
+        description:
+          'مقایسه علمی مقدار چگالی آب و روغن برای درک تفاوت میان چگالی مایعات و تأثیر آن بر رفتار فیزیکی آن‌ها.',
+        icon: 'arrowUpDown',
+      },
+      {
+        id: 'ld-oil-on-water',
+        title: 'بررسی رفتار روغن روی سطح آب',
+        description:
+          'تحلیل و تبیین علت قرار گرفتن روغن روی سطح آب با توجه به تفاوت چگالی دو مایع و پیوند علم با پدیده‌های روزمره.',
+        icon: 'droplet',
+      },
+    ],
+    capabilities: [
+      'چگالی مایعات',
+      'رابطه ρ = m / V',
+      'آب و روغن',
+      'جرم و حجم',
+      'آزمایش فیزیک',
+    ],
+    creator: {
+      fullName: 'محمد مرادی حنیفقانی',
+      monogram: 'م',
+      gradeAndMajor: 'دهم ریاضی‌فیزیک',
+      festivalSection: 'علمی و پژوهشی',
+      role: 'پژوهشگر و مجری آزمایش (اثر انفرادی)',
+      bio: '',
+    },
+    contactLinks: [],
+    mediaTabs: [],
+    theme: {
+      id: 'liquid-density-aqua-amber',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #0EA5E9 24%, #38BDF8 48%, #FBBF24 76%, transparent 96%)',
+      primaryHex: '#FBBF24',
+      secondaryHex: '#38BDF8',
+      modalSurfaceClass:
+        'border-sky-400/24 bg-[#04101E]/97 shadow-[0_32px_95px_rgba(2,8,18,0.92),0_0_54px_rgba(56,189,248,0.16),0_0_32px_rgba(251,191,36,0.12)]',
+      modalHeaderClass: 'bg-[#04101E]/94',
+      badgeClass:
+        'border-sky-400/35 bg-sky-500/14 text-sky-100 shadow-[0_0_12px_rgba(56,189,248,0.18)]',
+      closeButtonClass:
+        'hover:border-amber-300/50 hover:bg-amber-400/14 focus-visible:ring-amber-300/75',
+      hookTextClass: 'text-amber-300',
+      highlightCardClass:
+        'border-sky-300/[0.11] bg-[#08192C]/86 hover:border-amber-300/42',
+      highlightIconBoxClass: 'border-sky-400/25 bg-sky-500/[0.09]',
+      creatorCardClass:
+        'border-sky-400/22 bg-gradient-to-b from-[#091D32]/95 to-[#04101E]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(251,191,36,0.32) 0%, rgba(56,189,248,0.2) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-amber-300/50 bg-gradient-to-br from-[#2B220B] to-[#08243D] shadow-[0_10px_28px_rgba(251,191,36,0.22)]',
+      metaIconPrimaryClass: 'text-amber-300',
+      metaIconSecondaryClass: 'text-sky-300',
+      activeTabClass:
+        'border-amber-300/52 bg-gradient-to-l from-amber-500/26 via-sky-500/20 to-sky-600/28 shadow-[0_0_22px_rgba(251,191,36,0.22)]',
+      videoEmptyClass:
+        'border-sky-400/24 bg-gradient-to-b from-[#08192C] to-[#030B14]',
+      videoIconBoxClass:
+        'border-amber-300/35 bg-amber-400/14 text-amber-200 shadow-[0_0_26px_rgba(251,191,36,0.2)]',
+      videoPathBadgeClass: 'border-sky-300/30 text-sky-200',
+      contactCardClass:
+        'border-sky-300/[0.12] bg-[#071728]/90 hover:border-amber-300/50 hover:bg-amber-400/[0.08] hover:shadow-[0_0_26px_rgba(251,191,36,0.18)]',
+      contactIconBoxClass:
+        'border-sky-300/25 bg-[#030B14]/80 text-amber-300',
+      contactCopyBtnClass:
+        'border-sky-300/[0.14] bg-[#030B14]/80 text-sky-100/80 hover:border-amber-300/48 hover:bg-amber-400/16 hover:text-amber-100 focus-visible:ring-amber-300/75',
+      contactCopiedBtnClass:
+        'border-amber-300/60 bg-amber-400/22 text-amber-50 shadow-[0_0_16px_rgba(251,191,36,0.24)]',
+      scrollbarClass: 'project-scroll-density',
+    },
+  },
+  {
+    id: 'nexus',
+    slug: 'nexus',
+    title: 'نکسوس — پیام‌رسان و شبکه اجتماعی',
+    subtitle: 'گفت‌وگو کنید، به اشتراک بگذارید، کشف کنید.',
+    category: 'engineering',
+    categoryLabel: 'فنی و مهندسی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'شبکه اجتماعی',
+    span: '2x2',
+    author: 'مهراد برزه',
+    tags: [
+      'نکسوس',
+      'Nexus',
+      'نکسوس میت',
+      'Nexus Meet',
+      'پیام‌رسان',
+      'پیام رسان',
+      'شبکه اجتماعی',
+      'تماس تصویری',
+      'تماس صوتی',
+      'جلسه آنلاین',
+      'ویدیوی کوتاه',
+      'ریلز',
+      'استوری',
+      'اکسپلور',
+      'فلاتر',
+      'Flutter',
+      'کلادفلر ورکرز',
+      'Cloudflare Workers',
+      'D1',
+      'مهراد برزه',
+      'یازدهم ریاضی و فیزیک',
+      'فنی و مهندسی',
+    ],
+    detailHeading: 'نکسوس (Nexus) | پیام‌رسان و شبکه اجتماعی',
+    detailHook: 'گفت‌وگو کنید، به اشتراک بگذارید، کشف کنید.',
+    overviewParagraphs: [
+      'نکسوس یک پیام‌رسان و شبکه اجتماعی است که گفت‌وگوی خصوصی، ارتباط گروهی و انتشار عمومی محتوا را در یک حساب کاربری کنار هم می‌آورد. در طراحی آن، مهم‌ترین مسئله برایم این بود که کاربر بتواند خودش انتخاب کند چه چیزی را با چه کسانی به اشتراک بگذارد. مثلاً می‌تواند یک ویدیو را برای دوستی بفرستد، در یک گروه درباره‌اش گفت‌وگو کند یا آن را به‌صورت ریلز در صفحه خود منتشر کند.',
+      'بخش پیام‌رسان، گفت‌وگوهای شخصی، گروه‌ها و کانال‌ها را جدا نمایش می‌دهد و امکان ارسال پیام صوتی، عکس و فایل و ذخیره پیام‌های مهم را فراهم می‌کند. برای صحبت زنده، کاربران می‌توانند تماس صوتی یا تصویری بگیرند و در جلسات گروهی نکسوس میت صفحه‌نمایش خود را به اشتراک بگذارند. در بخش اجتماعی، کاربران از طریق اکسپلور و ویدیوهای کوتاه با افراد تازه آشنا می‌شوند، از روی هر پست به پروفایل سازنده می‌روند و با دنبال کردن او، پست‌ها و استوری‌های بعدی‌اش را می‌بینند.',
+    ],
+    highlights: [
+      {
+        id: 'nx-realtime-chat',
+        title: 'پیام‌رسانی لحظه‌ای و ذخیره پیام‌ها',
+        description:
+          'تفکیک گفت‌وگوهای شخصی، گروه‌ها و کانال‌ها همراه با امکان ارسال پیام صوتی، عکس، فایل و ذخیره پیام‌های مهم.',
+        icon: 'messageCircle',
+      },
+      {
+        id: 'nx-meet-calls',
+        title: 'تماس صوتی و تصویری و نکسوس میت',
+        description:
+          'برقراری تماس صوتی و تصویری زنده و برگزاری جلسات گروهی آنلاین در نکسوس میت با قابلیت اشتراک صفحه‌نمایش.',
+        icon: 'video',
+      },
+      {
+        id: 'nx-unified-publish',
+        title: 'انتشار پست، استوری و ویدیوی کوتاه',
+        description:
+          'انتشار عمومی محتوا در قالب پست، استوری و ریلز کنار پیام‌رسانی خصوصی و گروهی در یک حساب کاربری واحد.',
+        icon: 'film',
+      },
+      {
+        id: 'nx-explore-social',
+        title: 'کشف محتوا در اکسپلور و تعامل',
+        description:
+          'آشنایی با سازندگان تازه از طریق اکسپلور و ویدیوهای کوتاه، مشاهده پروفایل‌ها، دنبال کردن و ثبت نظر.',
+        icon: 'compass',
+      },
+    ],
+    capabilities: [
+      'پیام‌رسان',
+      'شبکه اجتماعی',
+      'تماس تصویری',
+      'جلسه آنلاین',
+      'ویدیوی کوتاه',
+    ],
+    creator: {
+      fullName: 'مهراد برزه',
+      monogram: 'م',
+      gradeAndMajor: 'یازدهم ریاضی و فیزیک',
+      festivalSection: 'فنی و مهندسی',
+      role: 'طراحی و برنامه‌نویسی (پروژه فردی)',
+      bio: '«نکسوس را با فلاتر توسعه داده‌ام و برای پردازش درخواست‌ها و ذخیره داده‌ها از کلادفلر ورکرز و پایگاه داده D1 استفاده کرده‌ام.»',
+    },
+    contactLinks: [
+      {
+        id: 'telegram',
+        label: 'تلگرام',
+        subLabel: '@mehradbmz',
+        href: 'https://t.me/mehradbmz',
+        copyValue: '@mehradbmz',
+      },
+    ],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'nexus-obsidian-cobalt',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #1D4ED8 24%, #3B82F6 50%, #93C5FD 78%, transparent 96%)',
+      primaryHex: '#3B82F6',
+      secondaryHex: '#60A5FA',
+      modalSurfaceClass:
+        'border-blue-500/26 bg-[#03060E]/97 shadow-[0_32px_95px_rgba(1,3,10,0.94),0_0_58px_rgba(59,130,246,0.2)]',
+      modalHeaderClass: 'bg-[#03060E]/94',
+      badgeClass:
+        'border-blue-500/40 bg-blue-600/18 text-blue-100 shadow-[0_0_12px_rgba(59,130,246,0.22)]',
+      closeButtonClass:
+        'hover:border-blue-400/55 hover:bg-blue-500/16 focus-visible:ring-blue-400/75',
+      hookTextClass: 'text-blue-300',
+      highlightCardClass:
+        'border-blue-400/[0.12] bg-[#070D1D]/88 hover:border-blue-400/45',
+      highlightIconBoxClass: 'border-blue-500/30 bg-blue-500/[0.1]',
+      creatorCardClass:
+        'border-blue-500/26 bg-gradient-to-b from-[#081024]/96 to-[#03060E]/96',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(59,130,246,0.38) 0%, rgba(29,78,216,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-blue-400/55 bg-gradient-to-br from-[#0F2454] to-[#040914] shadow-[0_10px_28px_rgba(59,130,246,0.3)]',
+      metaIconPrimaryClass: 'text-blue-400',
+      metaIconSecondaryClass: 'text-sky-300',
+      activeTabClass:
+        'border-blue-400/55 bg-gradient-to-l from-blue-600/34 via-blue-500/24 to-indigo-600/28 shadow-[0_0_22px_rgba(59,130,246,0.28)]',
+      videoEmptyClass:
+        'border-blue-500/26 bg-gradient-to-b from-[#070D1D] to-[#02040A]',
+      videoIconBoxClass:
+        'border-blue-400/40 bg-blue-500/16 text-blue-200 shadow-[0_0_26px_rgba(59,130,246,0.24)]',
+      videoPathBadgeClass: 'border-blue-400/32 text-blue-200',
+      contactCardClass:
+        'border-blue-400/[0.14] bg-[#060C1A]/92 hover:border-blue-400/55 hover:bg-blue-500/[0.1] hover:shadow-[0_0_26px_rgba(59,130,246,0.22)]',
+      contactIconBoxClass:
+        'border-blue-400/30 bg-[#02040A]/85 text-blue-300',
+      contactCopyBtnClass:
+        'border-blue-400/[0.16] bg-[#02040A]/85 text-blue-100/80 hover:border-blue-400/50 hover:bg-blue-500/18 hover:text-blue-100 focus-visible:ring-blue-400/75',
+      contactCopiedBtnClass:
+        'border-blue-400/65 bg-blue-500/24 text-blue-50 shadow-[0_0_16px_rgba(59,130,246,0.26)]',
+      scrollbarClass: 'project-scroll-nexus',
+    },
+  },
+  {
+    id: 'smart-home-energy',
+    slug: 'smart-home-energy',
+    title: 'سامانه هوشمند مدیریت انرژی خانگی',
+    subtitle: 'آب از باران، گرما به اندازه، انرژی پایدار.',
+    category: 'engineering',
+    categoryLabel: 'فنی و مهندسی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'خانه هوشمند',
+    span: '2x2',
+    author: 'ماهانه تهمتن',
+    tags: [
+      'سامانه هوشمند مدیریت انرژی خانگی',
+      'مدیریت انرژی',
+      'خانه هوشمند',
+      'آب باران',
+      'مخزن آب گرم',
+      'بهینه‌سازی مصرف',
+      'بهینه سازی مصرف',
+      'هشدار هوشمند',
+      'صرفه‌جویی',
+      'صرفه جویی',
+      'باتری پشتیبان',
+      'انرژی پایدار',
+      'ماهانه تهمتن',
+      'هشتم',
+      'دبیرستان علوم پزشکی',
+      'فنی و مهندسی',
+    ],
+    detailHeading: 'سامانه هوشمند مدیریت انرژی خانگی',
+    detailHook: 'آب از باران، گرما به اندازه، انرژی پایدار.',
+    overviewParagraphs: [
+      'این پروژه یک سامانه هوشمند برای مدیریت مصرف انرژی در خانه است. سامانه دمای مخزن آب گرم را اندازه‌گیری می‌کند و آب آن از باران پشت‌بام تأمین می‌شود. اگر دما از حد مجاز بالاتر برود یا پنجره باز باشد، سامانه هشدار می‌دهد و از هدررفت انرژی جلوگیری می‌کند. هدف این طرح، کمک به خانواده‌ها برای مصرف بهینه آب، برق و گاز است.',
+      'سامانه ساده، کاربردی و قابل استفاده در خانه‌ها و مدرسه‌هاست. در زمان قطع برق نیز با باتری پشتیبان کار می‌کند و هشدارها فعال می‌مانند. این طرح هم به کاهش هزینه‌های خانوار کمک می‌کند و هم به حفظ منابع آب و انرژی.',
+    ],
+    highlights: [
+      {
+        id: 'she-smart-temp',
+        title: 'مدیریت هوشمند دما',
+        description:
+          'دمای مخزن آب گرم را اندازه‌گیری می‌کند و در صورت بالا رفتن از حد مجاز، هشدار می‌دهد.',
+        icon: 'thermometer',
+      },
+      {
+        id: 'she-rainwater',
+        title: 'تأمین آب از باران',
+        description:
+          'آب مورد نیاز مخزن از باران پشت‌بام تأمین می‌شود و به صرفه‌جویی در مصرف آب کمک می‌کند.',
+        icon: 'droplet',
+      },
+      {
+        id: 'she-timely-alert',
+        title: 'هشدار به‌موقع',
+        description:
+          'در صورت باز بودن پنجره یا بالا رفتن دما، هشدار صوتی و نوری می‌دهد تا از هدررفت انرژی جلوگیری شود.',
+        icon: 'bell',
+      },
+      {
+        id: 'she-power-resilience',
+        title: 'تاب‌آوری در قطع برق',
+        description:
+          'با باتری پشتیبان، در زمان قطع برق هم هشدارها فعال می‌مانند و سامانه از کار نمی‌افتد.',
+        icon: 'batteryCharging',
+      },
+    ],
+    capabilities: [
+      'مدیریت انرژی',
+      'خانه هوشمند',
+      'آب باران',
+      'بهینه‌سازی مصرف',
+      'هشدار هوشمند',
+      'صرفه‌جویی',
+    ],
+    creator: {
+      fullName: 'ماهانه تهمتن',
+      monogram: 'م',
+      gradeAndMajor: 'هشتم — دبیرستان علوم پزشکی',
+      festivalSection: 'فنی و مهندسی',
+      role: 'ایده‌پرداز و طراح',
+      bio: '«به فناوری و صرفه‌جویی در انرژی علاقه دارم و دوست دارم طرح‌هایی بسازم که به خانواده‌ها کمک کند.»',
+    },
+    contactLinks: [],
+    mediaTabs: ['gallery'],
+    theme: {
+      id: 'smart-energy-thermal-rain',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #2DD4BF 24%, #FB923C 54%, #FDE047 80%, transparent 96%)',
+      primaryHex: '#FB923C',
+      secondaryHex: '#2DD4BF',
+      modalSurfaceClass:
+        'border-orange-400/24 bg-[#0D0A08]/97 shadow-[0_32px_95px_rgba(8,6,4,0.92),0_0_54px_rgba(251,146,60,0.16),0_0_32px_rgba(45,212,191,0.12)]',
+      modalHeaderClass: 'bg-[#0D0A08]/94',
+      badgeClass:
+        'border-orange-400/38 bg-orange-500/16 text-orange-100 shadow-[0_0_12px_rgba(251,146,60,0.2)]',
+      closeButtonClass:
+        'hover:border-teal-300/50 hover:bg-teal-400/14 focus-visible:ring-orange-400/75',
+      hookTextClass: 'text-teal-300',
+      highlightCardClass:
+        'border-orange-300/[0.11] bg-[#16110E]/86 hover:border-teal-300/42',
+      highlightIconBoxClass: 'border-orange-400/26 bg-orange-500/[0.1]',
+      creatorCardClass:
+        'border-orange-400/22 bg-gradient-to-b from-[#18120E]/95 to-[#0D0A08]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(251,146,60,0.34) 0%, rgba(45,212,191,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-orange-400/50 bg-gradient-to-br from-[#3D1D0D] to-[#0B282A] shadow-[0_10px_28px_rgba(251,146,60,0.24)]',
+      metaIconPrimaryClass: 'text-orange-300',
+      metaIconSecondaryClass: 'text-teal-300',
+      activeTabClass:
+        'border-orange-400/52 bg-gradient-to-l from-orange-500/30 via-amber-500/20 to-teal-500/24 shadow-[0_0_22px_rgba(251,146,60,0.24)]',
+      videoEmptyClass:
+        'border-orange-400/24 bg-gradient-to-b from-[#17110D] to-[#090807]',
+      videoIconBoxClass:
+        'border-orange-400/38 bg-orange-500/15 text-orange-200 shadow-[0_0_26px_rgba(251,146,60,0.22)]',
+      videoPathBadgeClass: 'border-teal-300/32 text-teal-200',
+      contactCardClass:
+        'border-orange-300/[0.12] bg-[#15100C]/90 hover:border-orange-400/52 hover:bg-orange-500/[0.09] hover:shadow-[0_0_26px_rgba(251,146,60,0.2)]',
+      contactIconBoxClass:
+        'border-teal-300/25 bg-[#090807]/80 text-orange-300',
+      contactCopyBtnClass:
+        'border-orange-300/[0.14] bg-[#090807]/80 text-orange-100/80 hover:border-orange-400/48 hover:bg-orange-500/16 hover:text-orange-100 focus-visible:ring-orange-400/75',
+      contactCopiedBtnClass:
+        'border-orange-400/60 bg-orange-500/22 text-orange-50 shadow-[0_0_16px_rgba(251,146,60,0.24)]',
+      scrollbarClass: 'project-scroll-smart-energy',
     },
   },
 ];

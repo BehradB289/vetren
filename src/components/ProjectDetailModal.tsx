@@ -6,16 +6,21 @@ import {
   ArrowUpDown,
   Atom,
   AudioLines,
+  BatteryCharging,
+  Bell,
   BookMarked,
   BookOpen,
   Box,
   BrainCircuit,
+  CarFront,
+  Clapperboard,
   Cloud,
   Cog,
   Compass,
   Cpu,
   Crosshair,
   Droplet,
+  Ear,
   Eye,
   FileText,
   Film,
@@ -32,11 +37,13 @@ import {
   Leaf,
   Lightbulb,
   ListChecks,
+  MessageCircle,
   Microscope,
   Moon,
   Orbit,
   Palette,
   PenTool,
+  Pill,
   Radio,
   Rocket,
   Scale,
@@ -45,11 +52,15 @@ import {
   Server,
   ShieldCheck,
   SlidersHorizontal,
+  Smartphone,
   Sparkles,
   Sprout,
   Telescope,
+  Thermometer,
   Trophy,
   User,
+  Video,
+  Waves,
   Wind,
   Workflow,
   Wrench,
@@ -63,6 +74,7 @@ import type {
 } from '../types/project';
 import { MediaShowcaseStage } from './projects/MediaShowcaseStage';
 import { ContactLinksRow } from './projects/ContactLinksRow';
+import { LiquidDensityShowcase } from './projects/LiquidDensityShowcase';
 
 interface ProjectDetailModalProps {
   project: ProjectItem | null;
@@ -247,6 +259,42 @@ function HighlightIcon({ icon }: { icon: ProjectHighlight['icon'] }) {
       return <Server size={18} className="text-emerald-300" aria-hidden="true" />;
     case 'gitBranch':
       return <GitBranch size={18} className="text-slate-200" aria-hidden="true" />;
+    case 'car':
+      return <CarFront size={18} className="text-amber-300" aria-hidden="true" />;
+    case 'pill':
+      return <Pill size={18} className="text-rose-300" aria-hidden="true" />;
+    case 'clapperboard':
+      return (
+        <Clapperboard size={18} className="text-teal-300" aria-hidden="true" />
+      );
+    case 'ear':
+      return <Ear size={18} className="text-orange-300" aria-hidden="true" />;
+    case 'waves':
+      return <Waves size={18} className="text-purple-300" aria-hidden="true" />;
+    case 'smartphone':
+      return (
+        <Smartphone size={18} className="text-cyan-300" aria-hidden="true" />
+      );
+    case 'messageCircle':
+      return (
+        <MessageCircle size={18} className="text-blue-300" aria-hidden="true" />
+      );
+    case 'video':
+      return <Video size={18} className="text-sky-300" aria-hidden="true" />;
+    case 'thermometer':
+      return (
+        <Thermometer size={18} className="text-orange-300" aria-hidden="true" />
+      );
+    case 'bell':
+      return <Bell size={18} className="text-amber-300" aria-hidden="true" />;
+    case 'batteryCharging':
+      return (
+        <BatteryCharging
+          size={18}
+          className="text-teal-300"
+          aria-hidden="true"
+        />
+      );
   }
 }
 
@@ -360,15 +408,20 @@ export function ProjectDetailModal({
               transition={{ duration: 0.34, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
               className={`${activeTheme.scrollbarClass} flex-1 space-y-7 sm:space-y-8 overflow-y-auto px-4 py-5 sm:px-7 sm:py-7 [scrollbar-gutter:stable]`}
             >
-              {/* A. TOP SECTION — MULTI-TAB MEDIA SHOWCASE STAGE */}
-              <MediaShowcaseStage
-                slug={project.slug}
-                projectTitle={project.title}
-                tabs={project.mediaTabs}
-                presentationFormat={project.presentationFormat}
-                previewTabLabel={project.previewTabLabel}
-                theme={activeTheme}
-              />
+              {/* A. TOP SECTION — MULTI-TAB MEDIA SHOWCASE STAGE (Omitted cleanly for text/science-only projects with mediaTabs: []) */}
+              {(project.mediaTabs === undefined || project.mediaTabs.length > 0) ? (
+                <MediaShowcaseStage
+                  slug={project.slug}
+                  projectTitle={project.title}
+                  tabs={project.mediaTabs}
+                  staticGalleryImages={project.staticGalleryImages}
+                  presentationFormat={project.presentationFormat}
+                  previewTabLabel={project.previewTabLabel}
+                  theme={activeTheme}
+                />
+              ) : project.slug === 'liquid-density' ? (
+                <LiquidDensityShowcase />
+              ) : null}
 
               {/* B. MIDDLE SECTION — TWO-COLUMN GRID (DESCRIPTION + STUDENT INFO) */}
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
@@ -528,10 +581,12 @@ export function ProjectDetailModal({
                     </div>
                   </dl>
 
-                  {/* Short Visionary Bio Line */}
-                  <p className="mt-5 border-t border-white/[0.08] pt-4 text-xs leading-relaxed text-slate-400">
-                    {project.creator.bio}
-                  </p>
+                  {/* Short Visionary Bio Line (only shown when provided) */}
+                  {project.creator.bio && (
+                    <p className="mt-5 border-t border-white/[0.08] pt-4 text-xs leading-relaxed text-slate-400">
+                      {project.creator.bio}
+                    </p>
+                  )}
                 </aside>
               </div>
 

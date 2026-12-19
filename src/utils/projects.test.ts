@@ -8,12 +8,16 @@ import {
   getBentoSpanClass,
   normalizeSearchText,
 } from './projects';
-import { buildProjectMediaManifest, getProjectMediaUrl } from './media';
+import {
+  buildProjectMediaManifest,
+  getProjectMediaUrl,
+  resolvePublicAssetUrl,
+} from './media';
 import { computeTransitionRadius, getInitialTheme } from './theme';
 import { isAndroidUserAgent, shouldShowAndroidTouchTip } from './device';
 
-test('PROJECTS registry contains all 14 projects with Behrad’s 5 flagships first and correct media tab order', () => {
-  assert.equal(PROJECTS.length, 14);
+test('PROJECTS registry contains all 21 projects with Behrad’s 5 flagships first and correct media tab order', () => {
+  assert.equal(PROJECTS.length, 21);
   assert.equal(PROJECTS[0].slug, 'mitrax');
   assert.equal(PROJECTS[1].slug, 'ocupilot-pro');
   assert.equal(PROJECTS[2].slug, 'neurospace-omega');
@@ -33,6 +37,13 @@ test('PROJECTS registry contains all 14 projects with Behrad’s 5 flagships fir
   const scienceHistory = PROJECTS.find((p) => p.slug === 'science-tech-history');
   const bodyFoods = PROJECTS.find((p) => p.slug === 'body-supporting-foods');
   const reactorModel = PROJECTS.find((p) => p.slug === 'nuclear-reactor-model');
+  const secretOfMotion = PROJECTS.find((p) => p.slug === 'secret-of-motion');
+  const microbialResistance = PROJECTS.find((p) => p.slug === 'microbial-resistance');
+  const earAnatomy = PROJECTS.find((p) => p.slug === 'ear-anatomy');
+  const plantDoctor = PROJECTS.find((p) => p.slug === 'plant-doctor');
+  const liquidDensity = PROJECTS.find((p) => p.slug === 'liquid-density');
+  const nexus = PROJECTS.find((p) => p.slug === 'nexus');
+  const smartHomeEnergy = PROJECTS.find((p) => p.slug === 'smart-home-energy');
   assert.ok(mitrax, 'Mitrax project must exist');
   assert.ok(ocuPilot, 'OcuPilot Pro project must exist');
   assert.ok(neuroSpace, 'NeuroSpace project must exist');
@@ -47,13 +58,20 @@ test('PROJECTS registry contains all 14 projects with Behrad’s 5 flagships fir
   assert.ok(scienceHistory, 'Science History project must exist');
   assert.ok(bodyFoods, 'Body-Supporting Foods project must exist');
   assert.ok(reactorModel, 'Nuclear Reactor Model project must exist');
+  assert.ok(secretOfMotion, 'Secret of Motion project must exist');
+  assert.ok(microbialResistance, 'Microbial Resistance project must exist');
+  assert.ok(earAnatomy, 'Ear Anatomy project must exist');
+  assert.ok(plantDoctor, 'Plant Doctor project must exist');
+  assert.ok(liquidDensity, 'Liquid Density project must exist');
+  assert.ok(nexus, 'Nexus project must exist');
+  assert.ok(smartHomeEnergy, 'Smart Home Energy project must exist');
 
   assert.equal(mitrax.category, 'ai');
   assert.equal(mitrax.categoryLabel, 'هوش مصنوعی');
   assert.equal(mitrax.gradeLevel, 'secondary');
   assert.equal(mitrax.creator.fullName, 'بهراد بشارتی');
   assert.equal(mitrax.creator.gradeAndMajor, '۱۱ تجربی');
-  assert.deepEqual(mitrax.mediaTabs, ['preview', 'video', 'gallery']);
+  assert.deepEqual(mitrax.mediaTabs, ['preview', 'video']);
   assert.equal(mitrax.theme?.id, 'mitrax-obsidian-blue');
 
   assert.equal(ocuPilot.title, 'OcuPilot Pro v5.0 — کنترل ماوس با چشم');
@@ -62,7 +80,7 @@ test('PROJECTS registry contains all 14 projects with Behrad’s 5 flagships fir
   assert.equal(ocuPilot.gradeLevel, 'secondary');
   assert.equal(ocuPilot.creator.fullName, 'بهراد بشارتی');
   assert.equal(ocuPilot.creator.gradeAndMajor, '۱۱ تجربی');
-  assert.deepEqual(ocuPilot.mediaTabs, ['gallery', 'video']);
+  assert.deepEqual(ocuPilot.mediaTabs, ['gallery']);
   assert.equal(ocuPilot.contactLinks.length, 4);
   assert.equal(ocuPilot.theme?.id, 'ocupilot-optic-mint');
 
@@ -72,7 +90,7 @@ test('PROJECTS registry contains all 14 projects with Behrad’s 5 flagships fir
   assert.equal(neuroSpace.gradeLevel, 'secondary');
   assert.equal(neuroSpace.creator.fullName, 'بهراد بشارتی');
   assert.equal(neuroSpace.creator.gradeAndMajor, '۱۱ تجربی');
-  assert.deepEqual(neuroSpace.mediaTabs, ['gallery', 'video']);
+  assert.deepEqual(neuroSpace.mediaTabs, ['gallery']);
   assert.equal(neuroSpace.contactLinks.length, 4);
   assert.equal(neuroSpace.theme?.id, 'neurospace-neural-neon');
 
@@ -82,7 +100,7 @@ test('PROJECTS registry contains all 14 projects with Behrad’s 5 flagships fir
   assert.equal(b2Translator.gradeLevel, 'secondary');
   assert.equal(b2Translator.creator.fullName, 'بهراد بشارتی');
   assert.equal(b2Translator.creator.gradeAndMajor, '۱۱ تجربی');
-  assert.deepEqual(b2Translator.mediaTabs, ['gallery', 'video']);
+  assert.deepEqual(b2Translator.mediaTabs, ['gallery']);
   assert.equal(b2Translator.contactLinks.length, 4);
   assert.equal(b2Translator.theme?.id, 'b2-literary-gold');
 
@@ -185,6 +203,91 @@ test('PROJECTS registry contains all 14 projects with Behrad’s 5 flagships fir
   assert.equal(reactorModel.theme?.id, 'reactor-cobalt-indigo');
   assert.ok(reactorModel.theme?.contactCardClass.includes('indigo'));
 
+  assert.equal(secretOfMotion.title, 'راز حرکت و سکون');
+  assert.equal(secretOfMotion.category, 'science-research');
+  assert.equal(secretOfMotion.categoryLabel, 'علمی و پژوهشی');
+  assert.equal(secretOfMotion.gradeLevel, 'secondary');
+  assert.equal(secretOfMotion.creator.fullName, 'پارسا مقبول و امیررضا مومن‌زاده');
+  assert.equal(secretOfMotion.creator.gradeAndMajor, 'دهم ریاضی یک');
+  assert.deepEqual(secretOfMotion.mediaTabs, ['gallery']);
+  assert.deepEqual(secretOfMotion.staticGalleryImages, [
+    '/assets/aistudio/p3_b1545bf0.png',
+  ]);
+  assert.equal(secretOfMotion.highlights.length, 4);
+  assert.equal(secretOfMotion.contactLinks.length, 0);
+  assert.equal(secretOfMotion.theme?.id, 'inertia-kinetic-amber');
+
+  assert.equal(microbialResistance.title, 'علوم آزمایشگاهی و مقاومت میکروبی');
+  assert.equal(microbialResistance.category, 'medical-bio');
+  assert.equal(microbialResistance.categoryLabel, 'پزشکی و زیست');
+  assert.equal(microbialResistance.gradeLevel, 'secondary');
+  assert.equal(
+    microbialResistance.creator.fullName,
+    'آریا اسلامی‌نسب و آراد اسلامی‌نسب',
+  );
+  assert.equal(microbialResistance.creator.gradeAndMajor, 'یازدهم رشته ریاضی');
+  assert.deepEqual(microbialResistance.mediaTabs, ['video']);
+  assert.equal(microbialResistance.highlights.length, 4);
+  assert.equal(microbialResistance.contactLinks.length, 0);
+  assert.equal(microbialResistance.theme?.id, 'microbial-coral-mint');
+
+  assert.equal(earAnatomy.title, 'آناتومی گوش');
+  assert.equal(earAnatomy.category, 'science-research');
+  assert.equal(earAnatomy.categoryLabel, 'علمی و پژوهشی');
+  assert.equal(earAnatomy.gradeLevel, 'kindergarten-elementary');
+  assert.equal(earAnatomy.creator.fullName, 'ماهان معماری و رهام معماری');
+  assert.equal(earAnatomy.creator.gradeAndMajor, 'پایه پنجم و پایه چهارم');
+  assert.deepEqual(earAnatomy.mediaTabs, ['video']);
+  assert.equal(earAnatomy.highlights.length, 4);
+  assert.equal(earAnatomy.contactLinks.length, 0);
+  assert.equal(earAnatomy.theme?.id, 'ear-acoustic-violet');
+
+  assert.equal(plantDoctor.title, 'پزشک گیاه');
+  assert.equal(plantDoctor.category, 'engineering');
+  assert.equal(plantDoctor.categoryLabel, 'فنی و مهندسی');
+  assert.equal(plantDoctor.gradeLevel, 'secondary');
+  assert.equal(plantDoctor.creator.fullName, 'میکاییل کاوه');
+  assert.equal(plantDoctor.creator.gradeAndMajor, 'یازدهم ریاضی');
+  assert.deepEqual(plantDoctor.mediaTabs, ['video']);
+  assert.equal(plantDoctor.highlights.length, 4);
+  assert.equal(plantDoctor.contactLinks.length, 0);
+  assert.equal(plantDoctor.theme?.id, 'plant-doctor-agritech');
+
+  assert.equal(liquidDensity.title, 'بررسی و محاسبه چگالی مایعات');
+  assert.equal(liquidDensity.category, 'science-research');
+  assert.equal(liquidDensity.categoryLabel, 'علمی و پژوهشی');
+  assert.equal(liquidDensity.gradeLevel, 'secondary');
+  assert.equal(liquidDensity.creator.fullName, 'محمد مرادی حنیفقانی');
+  assert.equal(liquidDensity.creator.gradeAndMajor, 'دهم ریاضی‌فیزیک');
+  assert.deepEqual(liquidDensity.mediaTabs, []);
+  assert.equal(liquidDensity.highlights.length, 4);
+  assert.equal(liquidDensity.contactLinks.length, 0);
+  assert.equal(liquidDensity.theme?.id, 'liquid-density-aqua-amber');
+
+  assert.equal(nexus.title, 'نکسوس — پیام‌رسان و شبکه اجتماعی');
+  assert.equal(nexus.category, 'engineering');
+  assert.equal(nexus.categoryLabel, 'فنی و مهندسی');
+  assert.equal(nexus.gradeLevel, 'secondary');
+  assert.equal(nexus.creator.fullName, 'مهراد برزه');
+  assert.equal(nexus.creator.gradeAndMajor, 'یازدهم ریاضی و فیزیک');
+  assert.deepEqual(nexus.mediaTabs, ['video']);
+  assert.equal(nexus.highlights.length, 4);
+  assert.equal(nexus.contactLinks.length, 1);
+  assert.equal(nexus.contactLinks[0].id, 'telegram');
+  assert.equal(nexus.contactLinks[0].subLabel, '@mehradbmz');
+  assert.equal(nexus.theme?.id, 'nexus-obsidian-cobalt');
+
+  assert.equal(smartHomeEnergy.title, 'سامانه هوشمند مدیریت انرژی خانگی');
+  assert.equal(smartHomeEnergy.category, 'engineering');
+  assert.equal(smartHomeEnergy.categoryLabel, 'فنی و مهندسی');
+  assert.equal(smartHomeEnergy.gradeLevel, 'secondary');
+  assert.equal(smartHomeEnergy.creator.fullName, 'ماهانه تهمتن');
+  assert.equal(smartHomeEnergy.creator.gradeAndMajor, 'هشتم — دبیرستان علوم پزشکی');
+  assert.deepEqual(smartHomeEnergy.mediaTabs, ['gallery']);
+  assert.equal(smartHomeEnergy.highlights.length, 4);
+  assert.equal(smartHomeEnergy.contactLinks.length, 0);
+  assert.equal(smartHomeEnergy.theme?.id, 'smart-energy-thermal-rain');
+
   const serialized = JSON.stringify(mitrax);
   const forbidden = [
     'Python',
@@ -226,12 +329,13 @@ test('CATEGORIES contains all 7 Persian categories including separate هوش م�
   assert.equal(CATEGORIES[3].id, 'coding');
 });
 
-test('filterProjects matches all 14 projects by category and Persian/English queries', () => {
-  assert.equal(filterProjects(PROJECTS, 'all', '').length, 14);
+test('filterProjects matches all 21 projects by category and Persian/English queries', () => {
+  assert.equal(filterProjects(PROJECTS, 'all', '').length, 21);
   assert.equal(filterProjects(PROJECTS, 'ai', '').length, 2);
   assert.equal(filterProjects(PROJECTS, 'coding', '').length, 1);
-  assert.equal(filterProjects(PROJECTS, 'science-research', '').length, 7);
-  assert.equal(filterProjects(PROJECTS, 'medical-bio', '').length, 3);
+  assert.equal(filterProjects(PROJECTS, 'engineering', '').length, 3);
+  assert.equal(filterProjects(PROJECTS, 'science-research', '').length, 10);
+  assert.equal(filterProjects(PROJECTS, 'medical-bio', '').length, 4);
   assert.equal(filterProjects(PROJECTS, 'art-design', '').length, 1);
 
   for (const query of ['میتراکس', 'Mitrax', 'دستیار']) {
@@ -321,6 +425,48 @@ test('filterProjects matches all 14 projects by category and Persian/English que
     assert.equal(results.length, 1, `Expected query "${query}" to match Nuclear Reactor Model`);
     assert.equal(results[0].id, 'nuclear-reactor-model');
   }
+
+  for (const query of ['راز حرکت و سکون', 'لختی', 'اینرسی', 'پارسا مقبول', 'امیررضا مومن']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Secret of Motion`);
+    assert.equal(results[0].id, 'secret-of-motion');
+  }
+
+  for (const query of ['مقاومت میکروبی', 'آنتی‌بیوتیک', 'آریا اسلامی', 'آراد اسلامی', 'انیمیشن']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Microbial Resistance`);
+    assert.equal(results[0].id, 'microbial-resistance');
+  }
+
+  for (const query of ['آناتومی گوش', 'گوش داخلی', 'ماهان معماری', 'رهام معماری', 'شنوایی']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Ear Anatomy`);
+    assert.equal(results[0].id, 'ear-anatomy');
+  }
+
+  for (const query of ['پزشک گیاه', 'پزشک گلخانه', 'میکاییل کاوه', 'سم‌پاشی', 'آفات']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Plant Doctor`);
+    assert.equal(results[0].id, 'plant-doctor');
+  }
+
+  for (const query of ['چگالی', 'آب و روغن', 'محمد مرادی حنیفقانی', 'رفتار مایعات', 'جرم و حجم']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Liquid Density`);
+    assert.equal(results[0].id, 'liquid-density');
+  }
+
+  for (const query of ['نکسوس', 'Nexus', 'مهراد برزه', 'فلاتر', 'نکسوس میت', 'کلادفلر']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Nexus`);
+    assert.equal(results[0].id, 'nexus');
+  }
+
+  for (const query of ['مدیریت انرژی خانگی', 'ماهانه تهمتن', 'آب باران', 'باتری پشتیبان', 'مخزن آب گرم']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Smart Home Energy`);
+    assert.equal(results[0].id, 'smart-home-energy');
+  }
 });
 
 test('normalizeSearchText handles Persian/Arabic character variants', () => {
@@ -382,6 +528,46 @@ test('getProjectMediaUrl and buildProjectMediaManifest handle local and GitHub P
       '/vetren/projects/nuclear-reactor-model/photo.jpg',
     ),
   );
+
+  const motionManifest = buildProjectMediaManifest('secret-of-motion', '/vetren/');
+  assert.equal(
+    motionManifest.demoVideo,
+    '/vetren/projects/secret-of-motion/demo.mp4',
+  );
+  assert.equal(
+    resolvePublicAssetUrl('/assets/aistudio/p3_b1545bf0.png', '/vetren/'),
+    '/vetren/assets/aistudio/p3_b1545bf0.png',
+  );
+
+  const microbialManifest = buildProjectMediaManifest('microbial-resistance', '/vetren/');
+  assert.equal(
+    microbialManifest.demoVideo,
+    '/vetren/projects/microbial-resistance/demo.mp4',
+  );
+
+  const earManifest = buildProjectMediaManifest('ear-anatomy', '/vetren/');
+  assert.equal(
+    earManifest.demoVideo,
+    '/vetren/projects/ear-anatomy/demo.mp4',
+  );
+
+  const plantManifest = buildProjectMediaManifest('plant-doctor', '/vetren/', [
+    'handbrake-5min.m4v',
+  ]);
+  assert.equal(
+    plantManifest.demoVideo,
+    '/vetren/projects/plant-doctor/handbrake-5min.m4v',
+  );
+  assert.ok(
+    plantManifest.videoCandidates.includes(
+      '/vetren/projects/plant-doctor/demo.mkv',
+    ),
+  );
+  assert.ok(
+    plantManifest.videoCandidates.includes(
+      '/vetren/projects/plant-doctor/demo.m4v',
+    ),
+  );
 });
 
 test('getBentoSpanClass maps responsive 2x2 featured card correctly', () => {
@@ -421,15 +607,15 @@ test('isAndroidUserAgent and shouldShowAndroidTouchTip target Android devices ac
   assert.equal(shouldShowAndroidTouchTip(desktopChrome, '?android=1'), true);
 });
 
-test('GRADE_LEVELS separates kindergarten-elementary (4) and secondary (10) stages accurately', () => {
+test('GRADE_LEVELS separates kindergarten-elementary (5) and secondary (16) stages accurately', () => {
   assert.deepEqual(
     GRADE_LEVELS.map((g) => g.label.fa),
     ['همه مقاطع', 'کودکستان و ابتدایی', 'متوسطه'],
   );
-  assert.equal(filterProjects(PROJECTS, 'all', '', 'all').length, 14);
+  assert.equal(filterProjects(PROJECTS, 'all', '', 'all').length, 21);
 
   const secondaryResults = filterProjects(PROJECTS, 'all', '', 'secondary');
-  assert.equal(secondaryResults.length, 10);
+  assert.equal(secondaryResults.length, 16);
   assert.deepEqual(
     secondaryResults.map((p) => p.slug),
     [
@@ -443,13 +629,19 @@ test('GRADE_LEVELS separates kindergarten-elementary (4) and secondary (10) stag
       'science-tech-history',
       'body-supporting-foods',
       'nuclear-reactor-model',
+      'secret-of-motion',
+      'microbial-resistance',
+      'plant-doctor',
+      'liquid-density',
+      'nexus',
+      'smart-home-energy',
     ],
   );
 
   const elementaryResults = filterProjects(PROJECTS, 'all', '', 'kindergarten-elementary');
-  assert.equal(elementaryResults.length, 4);
+  assert.equal(elementaryResults.length, 5);
   assert.deepEqual(
     elementaryResults.map((p) => p.slug),
-    ['new-horizons', 'yeast-bubble', 'red-cabbage', 'fiery-rocket'],
+    ['new-horizons', 'yeast-bubble', 'red-cabbage', 'fiery-rocket', 'ear-anatomy'],
   );
 });
