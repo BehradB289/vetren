@@ -150,6 +150,11 @@ export async function probeMediaAsset(url: string): Promise<boolean> {
     if (headRes.ok) {
       const contentType = (headRes.headers.get('content-type') ?? '').toLowerCase();
       if (contentType.includes('text/html')) return false;
+      const contentLength = headRes.headers.get('content-length');
+      if (contentLength !== null) {
+        const size = Number.parseInt(contentLength, 10);
+        if (Number.isFinite(size) && size < 32) return false;
+      }
       return true;
     }
     // 404 definitely does not exist; 405/403/501 may just disallow HEAD
@@ -166,6 +171,19 @@ export async function probeMediaAsset(url: string): Promise<boolean> {
     if (!rangeRes.ok && rangeRes.status !== 206) return false;
     const contentType = (rangeRes.headers.get('content-type') ?? '').toLowerCase();
     if (contentType.includes('text/html')) return false;
+    const contentRange = rangeRes.headers.get('content-range');
+    const totalMatch = contentRange?.match(/\/(\d+)$/);
+    if (totalMatch) {
+      const totalSize = Number.parseInt(totalMatch[1], 10);
+      if (Number.isFinite(totalSize) && totalSize < 32) {
+        try {
+          await rangeRes.body?.cancel();
+        } catch {
+          // ignore
+        }
+        return false;
+      }
+    }
     // Abort body stream immediately if server ignored Range and started full transfer
     try {
       await rangeRes.body?.cancel();

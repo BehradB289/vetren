@@ -280,6 +280,7 @@ export function MediaShowcaseStage({
                   onClearLocalFile={
                     localVideoFile ? () => setLocalVideoFile(null) : undefined
                   }
+                  onSelectLocalFile={setLocalVideoFile}
                 />
               ) : (
                 <div
@@ -301,7 +302,7 @@ export function MediaShowcaseStage({
                       ویدیوی معرفی پروژه آماده بارگذاری است
                     </p>
                     <p className="text-[11.5px] sm:text-[13px] leading-relaxed text-slate-400">
-                      فایل ویدیو با هر فرمتی (MP4, M4V, WebM, MKV, MOV) را در پوشه زیر قرار دهید تا پخش‌کننده هوشمند به‌صورت خودکار فعال شود:
+                      فایل ویدیو با هر فرمت و کدکی (MP4, M4V, MKV, WebM, MOV, AVI, WMV, H.265) را در پوشه زیر قرار دهید تا پخش‌کننده هوشمند به‌صورت خودکار فعال شود:
                     </p>
                   </div>
                   <span
@@ -315,7 +316,7 @@ export function MediaShowcaseStage({
                     <span>اجرای آزمایشی ویدیو از دستگاه</span>
                     <input
                       type="file"
-                      accept="video/*,.mp4,.m4v,.mkv,.webm,.mov,.ogv,.avi,.3gp"
+                      accept="video/*,.mp4,.m4v,.mkv,.webm,.mov,.ogv,.avi,.3gp,.wmv,.flv,.ts,.m2ts,.mpg,.mpeg"
                       className="sr-only"
                       onChange={(event) => {
                         const picked = event.target.files?.[0] ?? null;

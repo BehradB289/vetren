@@ -4,10 +4,24 @@ export type DetectedVideoContainer =
   | 'ogg'
   | 'avi'
   | 'flv'
+  | 'wmv'
   | 'mpegts'
+  | 'mpegps'
+  | 'zip-archive'
+  | 'pdf-document'
   | 'git-lfs-pointer'
   | 'html-fallback'
   | 'unknown';
+
+export interface VideoCodecHints {
+  hasHevc: boolean;
+  hasAvc: boolean;
+  hasMpeg4: boolean;
+  hasAc3OrDts: boolean;
+  isMatroska: boolean;
+}
+
+export type TranscodeStrategy = 'remux-then-transcode' | 'full-transcode';
 
 export const VIDEO_EXTENSIONS = [
   '.mp4',
@@ -23,6 +37,8 @@ export const VIDEO_EXTENSIONS = [
   '.m2ts',
   '.ts',
   '.wmv',
+  '.mpg',
+  '.mpeg',
 ] as const;
 
 export const IMAGE_EXTENSIONS = [
@@ -45,9 +61,11 @@ const VIDEO_EXTENSION_PRIORITY: Record<string, number> = {
   '.3gp': 8,
   '.ts': 9,
   '.m2ts': 10,
-  '.avi': 11,
-  '.flv': 12,
-  '.wmv': 13,
+  '.mpg': 11,
+  '.mpeg': 12,
+  '.avi': 13,
+  '.flv': 14,
+  '.wmv': 15,
 };
 
 export function getLowerExtension(filename: string): string {
@@ -65,6 +83,14 @@ export function isVideoFilename(filename: string): boolean {
 export function isImageFilename(filename: string): boolean {
   const ext = getLowerExtension(filename);
   return (IMAGE_EXTENSIONS as readonly string[]).includes(ext);
+}
+
+/**
+ * Checks whether a downloaded video buffer is an empty or truncated placeholder
+ * (for example a 2-byte CRLF file).
+ */
+export function isEmptyOrTruncatedVideoBytes(byteLength: number): boolean {
+  return byteLength < 32;
 }
 
 /**
@@ -101,6 +127,8 @@ export function getFallbackVideoFilenames(): string[] {
     'demo.mkv',
     'demo.mov',
     'demo.ogv',
+    'demo.avi',
+    'demo.wmv',
     'video.mp4',
     'video.m4v',
     'video.webm',
@@ -124,7 +152,8 @@ function asciiSlice(bytes: Uint8Array, start: number, length: number): string {
 /**
  * Inspects leading binary magic bytes of a video file to reliably classify the
  * real container format (even if the server sent application/octet-stream or
- * HandBrake used .m4v / .mkv) and detect broken HTML fallbacks or Git LFS pointers.
+ * HandBrake used .m4v / .mkv) and detect broken HTML fallbacks, misnamed archives,
+ * or Git LFS pointers.
  */
 export function detectVideoContainerFromBytes(
   bytes: Uint8Array,
@@ -137,6 +166,21 @@ export function detectVideoContainerFromBytes(
   }
   if (/^<(?:!doctype\s+html|html\b)/i.test(headText)) {
     return 'html-fallback';
+  }
+
+  // ZIP / PPTX / DOCX archive accidentally renamed to .mp4: PK\x03\x04
+  if (
+    bytes[0] === 0x50 &&
+    bytes[1] === 0x4b &&
+    bytes[2] === 0x03 &&
+    bytes[3] === 0x04
+  ) {
+    return 'zip-archive';
+  }
+
+  // PDF document accidentally renamed to .mp4: %PDF-
+  if (asciiSlice(bytes, 0, 5) === '%PDF-') {
+    return 'pdf-document';
   }
 
   // ISO Base Media File Format (MP4, M4V, MOV, 3GP): 'ftyp' at offset 4, or 'moov'/'mdat'/'wide'/'free'
@@ -177,9 +221,34 @@ export function detectVideoContainerFromBytes(
     return 'avi';
   }
 
+  // Windows Media / ASF container: 30 26 B2 75 8E 66 CF 11
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x30 &&
+    bytes[1] === 0x26 &&
+    bytes[2] === 0xb2 &&
+    bytes[3] === 0x75 &&
+    bytes[4] === 0x8e &&
+    bytes[5] === 0x66 &&
+    bytes[6] === 0xcf &&
+    bytes[7] === 0x11
+  ) {
+    return 'wmv';
+  }
+
   // Flash Video: 'FLV'
   if (asciiSlice(bytes, 0, 3) === 'FLV') {
     return 'flv';
+  }
+
+  // MPEG Program Stream (.mpg / .mpeg / .vob): 0x00 0x00 0x01 0xBA
+  if (
+    bytes[0] === 0x00 &&
+    bytes[1] === 0x00 &&
+    bytes[2] === 0x01 &&
+    bytes[3] === 0xba
+  ) {
+    return 'mpegps';
   }
 
   // MPEG-TS sync byte 0x47 every 188 bytes
@@ -191,6 +260,76 @@ export function detectVideoContainerFromBytes(
   }
 
   return 'unknown';
+}
+
+/**
+ * Scans the leading and trailing metadata windows (up to 64KB each, covering
+ * both faststart and end-of-file moov atoms) for common video/audio codec FourCCs.
+ */
+export function detectCodecHintsFromBytes(bytes: Uint8Array): VideoCodecHints {
+  const windowSize = 65536;
+  const headText = asciiSlice(bytes, 0, Math.min(bytes.length, windowSize));
+  const tailStart = Math.max(windowSize, bytes.length - windowSize);
+  const tailText =
+    tailStart < bytes.length
+      ? asciiSlice(bytes, tailStart, bytes.length - tailStart)
+      : '';
+  const sample = `${headText}\n${tailText}`;
+
+  return {
+    hasHevc: /hvc1|hev1|V_MPEGH\/ISO\/HEVC/i.test(sample),
+    hasAvc: /avc1|avc3|V_MPEG4\/ISO\/AVC/i.test(sample),
+    hasMpeg4: /mp4v|V_MPEG4\/ISO\/ASP|XVID|DIVX|DX50|FMP4/.test(sample),
+    hasAc3OrDts: /ac-3|ec-3|A_AC3|A_EAC3|A_DTS/.test(sample),
+    isMatroska: /matroska/i.test(headText.slice(0, 256)),
+  };
+}
+
+/**
+ * Decides whether the in-browser FFmpeg engine should try an ultra-fast video
+ * stream copy remux (`-c:v copy -c:a aac`) first, or jump directly to full H.264
+ * software transcoding (e.g., for HEVC/H.265, Xvid/MPEG-4, AVI, WMV, or audio-only failure).
+ */
+export function chooseTranscodeStrategy(
+  container: DetectedVideoContainer,
+  hints: VideoCodecHints,
+  hadAudioOnly: boolean,
+): TranscodeStrategy {
+  if (hadAudioOnly) return 'full-transcode';
+  if (hints.hasHevc && !hints.hasAvc) return 'full-transcode';
+  if (hints.hasMpeg4 && !hints.hasAvc) return 'full-transcode';
+  if (container === 'avi' || container === 'wmv' || container === 'mpegps') {
+    return 'full-transcode';
+  }
+  return 'remux-then-transcode';
+}
+
+/**
+ * Parses `Duration: HH:MM:SS.xx` from an FFmpeg log line into seconds.
+ */
+export function parseFfmpegDurationSeconds(logLine: string): number | null {
+  const match = logLine.match(/Duration:\s*(\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?/);
+  if (!match) return null;
+  const hours = Number.parseInt(match[1], 10);
+  const minutes = Number.parseInt(match[2], 10);
+  const seconds = Number.parseInt(match[3], 10);
+  const frac = match[4] ? Number.parseFloat(`0.${match[4]}`) : 0;
+  const total = hours * 3600 + minutes * 60 + seconds + frac;
+  return Number.isFinite(total) && total > 0 ? total : null;
+}
+
+/**
+ * Parses `time=HH:MM:SS.xx` from an FFmpeg progress log line into seconds.
+ */
+export function parseFfmpegProgressTimeSeconds(logLine: string): number | null {
+  const match = logLine.match(/time=(\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?/);
+  if (!match) return null;
+  const hours = Number.parseInt(match[1], 10);
+  const minutes = Number.parseInt(match[2], 10);
+  const seconds = Number.parseInt(match[3], 10);
+  const frac = match[4] ? Number.parseFloat(`0.${match[4]}`) : 0;
+  const total = hours * 3600 + minutes * 60 + seconds + frac;
+  return Number.isFinite(total) && total >= 0 ? total : null;
 }
 
 /**
@@ -209,7 +348,9 @@ export function inferPlayableMimeType(
     if (detected === 'webm') return 'video/webm';
     if (detected === 'ogg') return 'video/ogg';
     if (detected === 'avi') return 'video/x-msvideo';
+    if (detected === 'wmv') return 'video/x-ms-wmv';
     if (detected === 'mpegts') return 'video/mp2t';
+    if (detected === 'mpegps') return 'video/mpeg';
   }
 
   const ext = getLowerExtension(filenameOrUrl);
@@ -227,9 +368,14 @@ export function inferPlayableMimeType(
       return 'video/ogg';
     case '.avi':
       return 'video/x-msvideo';
+    case '.wmv':
+      return 'video/x-ms-wmv';
     case '.ts':
     case '.m2ts':
       return 'video/mp2t';
+    case '.mpg':
+    case '.mpeg':
+      return 'video/mpeg';
     default:
       return 'video/mp4';
   }
