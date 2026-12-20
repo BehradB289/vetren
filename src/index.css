@@ -888,6 +888,347 @@ html::-webkit-scrollbar-corner,
   background: transparent;
 }
 
+.project-scroll-crochet {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 113, 133, 0.42) transparent;
+}
+
+.project-scroll-crochet::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-crochet::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-crochet::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(253, 186, 116, 0.34);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-crochet::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(251, 113, 133, 0.82);
+}
+
+.project-scroll-crochet::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.project-scroll-periodic {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 184, 166, 0.44) transparent;
+}
+
+.project-scroll-periodic::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-periodic::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-periodic::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(56, 189, 248, 0.34);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-periodic::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(20, 184, 166, 0.82);
+}
+
+.project-scroll-periodic::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.project-scroll-citadel {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.44) transparent;
+}
+
+.project-scroll-citadel::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-citadel::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-citadel::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(251, 191, 36, 0.34);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-citadel::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(168, 85, 247, 0.82);
+}
+
+.project-scroll-citadel::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.project-scroll-brainscan {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.44) transparent;
+}
+
+.project-scroll-brainscan::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-brainscan::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-brainscan::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(59, 130, 246, 0.36);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-brainscan::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(34, 211, 238, 0.82);
+}
+
+.project-scroll-brainscan::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.project-scroll-eagle {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 158, 11, 0.44) transparent;
+}
+
+.project-scroll-eagle::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-eagle::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-eagle::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(56, 189, 248, 0.34);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-eagle::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(245, 158, 11, 0.82);
+}
+
+.project-scroll-eagle::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.project-scroll-quail {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(52, 211, 153, 0.44) transparent;
+}
+
+.project-scroll-quail::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-quail::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-quail::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(251, 191, 36, 0.34);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-quail::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(52, 211, 153, 0.82);
+}
+
+.project-scroll-quail::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.project-scroll-pepper {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.44) transparent;
+}
+
+.project-scroll-pepper::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-pepper::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-pepper::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(45, 212, 191, 0.36);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-pepper::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(56, 189, 248, 0.82);
+}
+
+.project-scroll-pepper::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.project-scroll-daynight {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(129, 140, 248, 0.44) transparent;
+}
+
+.project-scroll-daynight::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-daynight::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-daynight::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(251, 191, 36, 0.36);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-daynight::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(129, 140, 248, 0.82);
+}
+
+.project-scroll-daynight::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.project-scroll-solarsystem {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 158, 11, 0.44) transparent;
+}
+
+.project-scroll-solarsystem::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-solarsystem::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-solarsystem::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(56, 189, 248, 0.36);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-solarsystem::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(245, 158, 11, 0.82);
+}
+
+.project-scroll-solarsystem::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.project-scroll-podcast {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 158, 11, 0.38) transparent;
+}
+
+.project-scroll-podcast::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-podcast::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-podcast::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(148, 163, 184, 0.34);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-podcast::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(245, 158, 11, 0.78);
+}
+
+.project-scroll-podcast::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.project-scroll-cipherlab {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 185, 129, 0.44) transparent;
+}
+
+.project-scroll-cipherlab::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.project-scroll-cipherlab::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.project-scroll-cipherlab::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(6, 182, 212, 0.36);
+  transition: background-color 0.2s ease;
+}
+
+.project-scroll-cipherlab::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(16, 185, 129, 0.82);
+}
+
+.project-scroll-cipherlab::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 /* Desktop / Laptop Fine-Pointer Custom Cursor Support (never affects touch or narrow mobile devices) */
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
   html.has-custom-cursor,

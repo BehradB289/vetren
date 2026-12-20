@@ -2743,4 +2743,1402 @@ export const PROJECTS: ProjectItem[] = [
       scrollbarClass: 'project-scroll-smart-energy',
     },
   },
+  {
+    id: 'fantasy-crochet-crafts',
+    slug: 'fantasy-crochet-crafts',
+    title: 'هنر خلق دست‌سازه‌های فانتزی',
+    subtitle: 'با کاموا و قلاب به ایده‌ها جان می‌بخشم.',
+    category: 'art-design',
+    categoryLabel: 'هنر و طراحی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'قلاب‌بافی و دست‌سازه',
+    span: '2x2',
+    author: 'رستا معینی',
+    tags: [
+      'هنر خلق دست‌سازه‌های فانتزی',
+      'هنر خلق دست سازه های فانتزی',
+      'قلاب‌بافی',
+      'قلاب بافی',
+      'بافتنی',
+      'دست‌بافته',
+      'دست بافته',
+      'هنرهای دستی',
+      'خلاقیت',
+      'دست‌سازه‌های هنری',
+      'دست سازه های هنری',
+      'عروسک‌بافی',
+      'عروسک بافی',
+      'کاموا',
+      'رستا معینی',
+      'پایه هفتم',
+      'هنر و طراحی',
+    ],
+    detailHeading: 'هنر خلق دست‌سازه‌های فانتزی',
+    detailHook: 'با کاموا و قلاب به ایده‌ها جان می‌بخشم.',
+    overviewParagraphs: [
+      'این پروژه با هدف طراحی و تولید محصولات هنری دست‌ساز با استفاده از هنر قلاب‌بافی اجرا شده است. در این مجموعه، با بهره‌گیری از نخ‌های رنگارنگ و تکنیک‌های مختلف بافت، محصولات متنوعی از جمله عروسک‌های فانتزی، جاکلیدی، اکسسوری‌های مو، دستکش‌های تزئینی و وسایل دکوراتیو تولید شده‌اند.',
+      'در این فعالیت، با ترکیب خلاقیت، مهارت‌های هنری و دقت در اجرا، طرح‌های ذهنی به محصولات کاربردی و تزئینی تبدیل شده است.',
+    ],
+    highlights: [
+      {
+        id: 'fcc-handmade-products',
+        title: 'طراحی و تولید محصولات دست‌ساز',
+        description:
+          'طراحی و تولید محصولات متنوع و دست‌ساز با قلاب‌بافی.',
+        icon: 'penTool',
+      },
+      {
+        id: 'fcc-colorful-designs',
+        title: 'طرح‌های فانتزی و رنگارنگ',
+        description:
+          'خلق طرح‌های فانتزی و خلاقانه با استفاده از ترکیب رنگ‌ها و فرم‌های مختلف.',
+        icon: 'palette',
+      },
+      {
+        id: 'fcc-practical-craft',
+        title: 'تبدیل مهارت هنری به محصول کاربردی',
+        description:
+          'تبدیل یک مهارت هنری به محصولات کاربردی و قابل عرضه.',
+        icon: 'sparkles',
+      },
+      {
+        id: 'fcc-creativity-patience',
+        title: 'تقویت خلاقیت و مهارت‌های عملی',
+        description:
+          'تقویت خلاقیت، ظرافت، صبر و مهارت‌های عملی.',
+        icon: 'lightbulb',
+      },
+      {
+        id: 'fcc-art-business',
+        title: 'ظرفیت کسب‌وکارهای هنری',
+        description:
+          'امکان توسعه فعالیت در زمینه کسب‌وکارهای هنری و تولید محصولات دست‌ساز.',
+        icon: 'trophy',
+      },
+    ],
+    capabilities: [
+      'قلاب‌بافی',
+      'هنرهای دستی',
+      'خلاقیت',
+      'دست‌سازه‌های هنری',
+      'عروسک‌بافی',
+    ],
+    creator: {
+      fullName: 'رستا معینی',
+      monogram: 'ر',
+      gradeAndMajor: 'پایه هفتم',
+      festivalSection: 'هنر و طراحی',
+      role: 'طراح و هنرمند دست‌سازه',
+      bio: 'علاقه‌مند به هنرهای دستی و خلق آثار خلاقانه هستم و از تبدیل نخ‌های ساده به دست‌سازه‌های رنگارنگ و منحصربه‌فرد لذت می‌برم.',
+    },
+    contactLinks: [],
+    mediaTabs: ['gallery'],
+    theme: {
+      id: 'crochet-warm-yarn',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #FB7185 26%, #FDBA74 54%, #C084FC 80%, transparent 96%)',
+      primaryHex: '#FB7185',
+      secondaryHex: '#FDBA74',
+      modalSurfaceClass:
+        'border-rose-400/24 bg-[#10090E]/97 shadow-[0_32px_95px_rgba(10,5,9,0.92),0_0_54px_rgba(251,113,133,0.16),0_0_32px_rgba(253,186,116,0.12)]',
+      modalHeaderClass: 'bg-[#10090E]/94',
+      badgeClass:
+        'border-rose-400/38 bg-rose-500/16 text-rose-100 shadow-[0_0_12px_rgba(251,113,133,0.2)]',
+      closeButtonClass:
+        'hover:border-amber-300/50 hover:bg-amber-400/14 focus-visible:ring-rose-400/75',
+      hookTextClass: 'text-amber-200',
+      highlightCardClass:
+        'border-rose-300/[0.11] bg-[#190F17]/86 hover:border-amber-300/42',
+      highlightIconBoxClass: 'border-rose-400/26 bg-rose-500/[0.1]',
+      creatorCardClass:
+        'border-rose-400/22 bg-gradient-to-b from-[#1B1018]/95 to-[#10090E]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(251,113,133,0.34) 0%, rgba(253,186,116,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-rose-400/50 bg-gradient-to-br from-[#3D1224] to-[#3B1F0F] shadow-[0_10px_28px_rgba(251,113,133,0.24)]',
+      metaIconPrimaryClass: 'text-rose-300',
+      metaIconSecondaryClass: 'text-amber-300',
+      activeTabClass:
+        'border-rose-400/52 bg-gradient-to-l from-rose-500/30 via-amber-400/20 to-purple-500/22 shadow-[0_0_22px_rgba(251,113,133,0.24)]',
+      videoEmptyClass:
+        'border-rose-400/24 bg-gradient-to-b from-[#180E16] to-[#0B070A]',
+      videoIconBoxClass:
+        'border-rose-400/38 bg-rose-500/15 text-rose-200 shadow-[0_0_26px_rgba(251,113,133,0.22)]',
+      videoPathBadgeClass: 'border-amber-300/32 text-amber-200',
+      contactCardClass:
+        'border-rose-300/[0.12] bg-[#170D15]/90 hover:border-rose-400/52 hover:bg-rose-500/[0.09] hover:shadow-[0_0_26px_rgba(251,113,133,0.2)]',
+      contactIconBoxClass:
+        'border-amber-300/25 bg-[#0B070A]/80 text-rose-300',
+      contactCopyBtnClass:
+        'border-rose-300/[0.14] bg-[#0B070A]/80 text-rose-100/80 hover:border-rose-400/48 hover:bg-rose-500/16 hover:text-rose-100 focus-visible:ring-rose-400/75',
+      contactCopiedBtnClass:
+        'border-rose-400/60 bg-rose-500/22 text-rose-50 shadow-[0_0_16px_rgba(251,113,133,0.24)]',
+      scrollbarClass: 'project-scroll-crochet',
+    },
+  },
+  {
+    id: 'smart-periodic-table',
+    slug: 'smart-periodic-table',
+    title: 'اپلیکیشن هوشمند جدول تناوبی',
+    subtitle: 'دنیای عناصر همیشه در دسترس تو',
+    category: 'ai',
+    categoryLabel: 'هوش مصنوعی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'اپلیکیشن آموزشی',
+    span: '2x2',
+    author: 'آوینا خفاجیان و هلینا ادهمی',
+    tags: [
+      'اپلیکیشن هوشمند جدول تناوبی',
+      'اپلیکیشن',
+      'جدول تناوبی',
+      'عناصر شیمیایی',
+      'آموزش دیجیتال',
+      'شیمی',
+      'شماره اتمی',
+      'نماد شیمیایی',
+      'آوینا خفاجیان',
+      'هلینا ادهمی',
+      'پایه هفتم',
+      'هوش مصنوعی',
+    ],
+    detailHeading: 'اپلیکیشن هوشمند جدول تناوبی',
+    detailHook: 'دنیای عناصر همیشه در دسترس تو',
+    overviewParagraphs: [
+      'این پروژه با هدف طراحی و توسعه یک اپلیکیشن آموزشی برای معرفی و شناخت جدول تناوبی عناصر شیمیایی انجام شده است. این اپلیکیشن با فراهم کردن دسترسی آسان و ساختاریافته به اطلاعات عناصر، به کاربران کمک می‌کند تا با مشخصات، نمادهای شیمیایی، شماره اتمی، ویژگی‌ها و جایگاه عناصر در جدول تناوبی آشنا شوند.',
+      'این برنامه با رویکرد آموزش دیجیتال و ساده‌سازی دسترسی به اطلاعات علمی، تلاش می‌کند یادگیری شیمی را جذاب‌تر، کاربردی‌تر و تعاملی‌تر کند.',
+    ],
+    highlights: [
+      {
+        id: 'spt-dedicated-app',
+        title: 'اپلیکیشن اختصاصی جدول تناوبی',
+        description:
+          'طراحی یک اپلیکیشن اختصاصی برای آموزش جدول تناوبی.',
+        icon: 'smartphone',
+      },
+      {
+        id: 'spt-fast-access',
+        title: 'دسترسی سریع به اطلاعات عناصر',
+        description:
+          'دسترسی سریع به اطلاعات عناصر شیمیایی و معرفی ویژگی‌ها و مشخصات علمی عناصر.',
+        icon: 'atom',
+      },
+      {
+        id: 'spt-categories-position',
+        title: 'شناخت دسته‌بندی و جایگاه عناصر',
+        description:
+          'کمک به شناخت دسته‌بندی‌ها و موقعیت عناصر در جدول تناوبی.',
+        icon: 'layers',
+      },
+      {
+        id: 'spt-digital-resource',
+        title: 'منبع علمی دیجیتال و در دسترس',
+        description:
+          'تبدیل یک منبع علمی آموزشی به ابزاری دیجیتال و قابل دسترس.',
+        icon: 'bookOpen',
+      },
+      {
+        id: 'spt-chemistry-review',
+        title: 'تسهیل یادگیری و مرور شیمی',
+        description:
+          'تسهیل فرایند یادگیری و مرور مفاهیم شیمی.',
+        icon: 'flask',
+      },
+    ],
+    capabilities: [
+      'اپلیکیشن',
+      'جدول تناوبی',
+      'عناصر شیمیایی',
+      'آموزش دیجیتال',
+    ],
+    creator: {
+      fullName: 'آوینا خفاجیان و هلینا ادهمی',
+      monogram: 'آ',
+      gradeAndMajor: 'پایه هفتم',
+      festivalSection: 'هوش مصنوعی',
+      role: 'طراحان و توسعه‌دهندگان اپلیکیشن',
+      bio: 'علاقه‌مند به طراحی ابزارهای آموزشی دیجیتال هستیم.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'periodic-teal-cyan',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #14B8A6 25%, #38BDF8 54%, #F59E0B 82%, transparent 96%)',
+      primaryHex: '#14B8A6',
+      secondaryHex: '#38BDF8',
+      modalSurfaceClass:
+        'border-teal-400/24 bg-[#060C14]/97 shadow-[0_32px_95px_rgba(3,8,15,0.94),0_0_54px_rgba(20,184,166,0.16),0_0_32px_rgba(56,189,248,0.12)]',
+      modalHeaderClass: 'bg-[#060C14]/94',
+      badgeClass:
+        'border-teal-400/38 bg-teal-500/16 text-teal-100 shadow-[0_0_12px_rgba(20,184,166,0.2)]',
+      closeButtonClass:
+        'hover:border-sky-400/50 hover:bg-sky-500/14 focus-visible:ring-teal-400/75',
+      hookTextClass: 'text-sky-300',
+      highlightCardClass:
+        'border-teal-300/[0.11] bg-[#0B141F]/86 hover:border-sky-400/42',
+      highlightIconBoxClass: 'border-teal-400/26 bg-teal-500/[0.1]',
+      creatorCardClass:
+        'border-teal-400/22 bg-gradient-to-b from-[#0C1622]/95 to-[#060C14]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(20,184,166,0.34) 0%, rgba(56,189,248,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-teal-400/50 bg-gradient-to-br from-[#0A2E30] to-[#0C243D] shadow-[0_10px_28px_rgba(20,184,166,0.24)]',
+      metaIconPrimaryClass: 'text-teal-300',
+      metaIconSecondaryClass: 'text-sky-300',
+      activeTabClass:
+        'border-teal-400/52 bg-gradient-to-l from-teal-500/30 via-sky-500/20 to-amber-500/18 shadow-[0_0_22px_rgba(20,184,166,0.24)]',
+      videoEmptyClass:
+        'border-teal-400/24 bg-gradient-to-b from-[#091420] to-[#04080E]',
+      videoIconBoxClass:
+        'border-teal-400/38 bg-teal-500/15 text-teal-200 shadow-[0_0_26px_rgba(20,184,166,0.22)]',
+      videoPathBadgeClass: 'border-sky-400/32 text-sky-200',
+      contactCardClass:
+        'border-teal-300/[0.12] bg-[#0A131E]/90 hover:border-teal-400/52 hover:bg-teal-500/[0.09] hover:shadow-[0_0_26px_rgba(20,184,166,0.2)]',
+      contactIconBoxClass:
+        'border-sky-400/25 bg-[#04080E]/80 text-teal-300',
+      contactCopyBtnClass:
+        'border-teal-300/[0.14] bg-[#04080E]/80 text-teal-100/80 hover:border-teal-400/48 hover:bg-teal-500/16 hover:text-teal-100 focus-visible:ring-teal-400/75',
+      contactCopiedBtnClass:
+        'border-teal-400/60 bg-teal-500/22 text-teal-50 shadow-[0_0_16px_rgba(20,184,166,0.24)]',
+      scrollbarClass: 'project-scroll-periodic',
+    },
+  },
+  {
+    id: 'citadel-of-magic-knowledge',
+    slug: 'citadel-of-magic-knowledge',
+    title: 'ارگ جادو و دانش',
+    subtitle: 'بازی کن، یاد بگیر و با دانش بدرخش!',
+    category: 'coding',
+    categoryLabel: 'کدنویسی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'بازی آموزشی',
+    span: '2x2',
+    author: 'رونیکا طیبی',
+    tags: [
+      'ارگ جادو و دانش',
+      'بازی آموزشی',
+      'کدنویسی',
+      'یادگیری تعاملی',
+      'متوسطه اول',
+      'مرور درس‌ها',
+      'مرور درس ها',
+      'بازی و آموزش',
+      'رونیکا طیبی',
+      'پایه هفتم',
+      'انفرادی',
+    ],
+    detailHeading: 'ارگ جادو و دانش',
+    detailHook: 'بازی کن، یاد بگیر و با دانش بدرخش!',
+    overviewParagraphs: [
+      '«ارگ جادو و دانش» یک بازی آموزشی با محوریت یادگیری و مرور درس‌هاست که با هدف ایجاد فضایی سرگرم‌کننده و هیجان‌انگیز برای دانش‌آموزان طراحی و ساخته شده است. این پروژه تلاش می‌کند یادگیری را از حالت یکنواخت و خسته‌کننده خارج کند و با ترکیب بازی و آموزش، علاقه دانش‌آموزان را به مطالعه افزایش دهد. این برنامه با استفاده از لپ‌تاپ اجرا می‌شود و برای دانش‌آموزان پایه‌های هفتم، هشتم و نهم دوره متوسطه اول در نظر گرفته شده است.',
+      'هدف اصلی پروژه، کمک به مرور و یادگیری مطالب درسی از طریق بازی است. دانش‌آموز با اجرای برنامه روی لپ‌تاپ، در قالب یک تجربه بازی‌محور با محتوای آموزشی تعامل می‌کند و درس‌ها را همراه با هیجان مرور می‌کند.',
+    ],
+    highlights: [
+      {
+        id: 'cmk-motivation',
+        title: 'افزایش انگیزه یادگیری',
+        description:
+          'افزایش علاقه‌مندی و انگیزه دانش‌آموزان برای یادگیری درس‌ها.',
+        icon: 'sparkles',
+      },
+      {
+        id: 'cmk-fun-review',
+        title: 'مرور سرگرم‌کننده درس‌ها',
+        description:
+          'مرور مطالب درسی در فضایی سرگرم‌کننده و دور از خستگی و یکنواختی.',
+        icon: 'compass',
+      },
+      {
+        id: 'cmk-deep-understanding',
+        title: 'درک بهتر و تقویت یادگیری',
+        description:
+          'کمک به درک بهتر مطالب و تقویت یادگیری.',
+        icon: 'bookOpen',
+      },
+      {
+        id: 'cmk-game-education',
+        title: 'ترکیب آموزش و بازی',
+        description:
+          'ترکیب آموزش و بازی برای ایجاد تجربه‌ای جذاب‌تر از مطالعه.',
+        icon: 'zap',
+      },
+    ],
+    capabilities: [
+      'بازی آموزشی',
+      'کدنویسی',
+      'یادگیری تعاملی',
+      'متوسطه اول',
+      'مرور درس‌ها',
+    ],
+    creator: {
+      fullName: 'رونیکا طیبی',
+      monogram: 'ر',
+      gradeAndMajor: 'پایه هفتم',
+      festivalSection: 'کدنویسی',
+      role: 'طراح و سازنده بازی (اثر انفرادی)',
+      bio: 'به موضوعات علمی‌تخیلی و کار با هوش مصنوعی علاقه‌مند است؛ از نگاه او همراه شدن درس خواندن با بازی و هیجان می‌تواند به یادگیری عمیق‌تر کمک کند.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'citadel-violet-gold',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #A855F7 26%, #FBBF24 54%, #818CF8 82%, transparent 96%)',
+      primaryHex: '#A855F7',
+      secondaryHex: '#FBBF24',
+      modalSurfaceClass:
+        'border-purple-400/24 bg-[#0B0714]/97 shadow-[0_32px_95px_rgba(7,4,15,0.94),0_0_54px_rgba(168,85,247,0.18),0_0_32px_rgba(251,191,36,0.12)]',
+      modalHeaderClass: 'bg-[#0B0714]/94',
+      badgeClass:
+        'border-purple-400/38 bg-purple-500/16 text-purple-100 shadow-[0_0_12px_rgba(168,85,247,0.22)]',
+      closeButtonClass:
+        'hover:border-amber-300/50 hover:bg-amber-400/14 focus-visible:ring-purple-400/75',
+      hookTextClass: 'text-amber-300',
+      highlightCardClass:
+        'border-purple-300/[0.11] bg-[#140D24]/86 hover:border-amber-300/42',
+      highlightIconBoxClass: 'border-purple-400/26 bg-purple-500/[0.1]',
+      creatorCardClass:
+        'border-purple-400/22 bg-gradient-to-b from-[#170F29]/95 to-[#0B0714]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(168,85,247,0.34) 0%, rgba(251,191,36,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-purple-400/50 bg-gradient-to-br from-[#2C144D] to-[#3B2A0C] shadow-[0_10px_28px_rgba(168,85,247,0.24)]',
+      metaIconPrimaryClass: 'text-purple-300',
+      metaIconSecondaryClass: 'text-amber-300',
+      activeTabClass:
+        'border-purple-400/52 bg-gradient-to-l from-purple-500/32 via-amber-400/20 to-indigo-500/24 shadow-[0_0_22px_rgba(168,85,247,0.26)]',
+      videoEmptyClass:
+        'border-purple-400/24 bg-gradient-to-b from-[#130C22] to-[#07050D]',
+      videoIconBoxClass:
+        'border-purple-400/38 bg-purple-500/15 text-purple-200 shadow-[0_0_26px_rgba(168,85,247,0.24)]',
+      videoPathBadgeClass: 'border-amber-300/32 text-amber-200',
+      contactCardClass:
+        'border-purple-300/[0.12] bg-[#120B20]/90 hover:border-purple-400/52 hover:bg-purple-500/[0.09] hover:shadow-[0_0_26px_rgba(168,85,247,0.22)]',
+      contactIconBoxClass:
+        'border-amber-300/25 bg-[#07050D]/80 text-purple-300',
+      contactCopyBtnClass:
+        'border-purple-300/[0.14] bg-[#07050D]/80 text-purple-100/80 hover:border-purple-400/48 hover:bg-purple-500/16 hover:text-purple-100 focus-visible:ring-purple-400/75',
+      contactCopiedBtnClass:
+        'border-purple-400/60 bg-purple-500/22 text-purple-50 shadow-[0_0_16px_rgba(168,85,247,0.24)]',
+      scrollbarClass: 'project-scroll-citadel',
+    },
+  },
+  {
+    id: 'brain-mri-ct-analyzer',
+    slug: 'brain-mri-ct-analyzer',
+    title: 'طراحی برنامه تحلیل ام‌آر‌آی و سی‌تی‌اسکن مغز',
+    subtitle: 'از تصویر تا تشخیص',
+    category: 'ai',
+    categoryLabel: 'هوش مصنوعی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'هوش مصنوعی و پزشکی',
+    span: '2x2',
+    author: 'رزا فرمانی، فاطمه شیبانی و پرنا فخرایی',
+    tags: [
+      'طراحی برنامه تحلیل ام آر آی و سی تی اسکن مغز',
+      'ام آر آی',
+      'ام‌آر‌آی',
+      'MRI',
+      'سی تی اسکن',
+      'سی‌تی‌اسکن',
+      'CT Scan',
+      'مغز',
+      'تحلیل تصاویر پزشکی',
+      'PHP',
+      'JavaScript',
+      'هوش مصنوعی',
+      'کدنویسی',
+      'رزا فرمانی',
+      'فاطمه شیبانی',
+      'پرنا فخرایی',
+      'پایه هشتم',
+    ],
+    detailHeading: 'طراحی برنامه تحلیل ام‌آر‌آی و سی‌تی‌اسکن مغز',
+    detailHook: 'از تصویر تا تشخیص',
+    overviewParagraphs: [
+      'این پروژه با هدف طراحی و توسعه یک سامانه هوشمند برای کمک به تحلیل تصاویر پزشکی مغز، به‌ویژه تصاویر MRI و CT Scan، توسط دانش‌آموزان طراحی و پیاده‌سازی شده است. در این سامانه، با استفاده از زبان‌های برنامه‌نویسی PHP و JavaScript، بستری نرم‌افزاری برای دریافت، پردازش و تحلیل تصاویر پزشکی و همچنین بررسی و تحلیل اسناد و اطلاعات مرتبط با پرونده‌های پزشکی ایجاد شده است.',
+      'یکی از بخش‌های اصلی پروژه، بهره‌گیری از فناوری هوش مصنوعی برای بررسی تصاویر مغزی و استخراج اطلاعات و الگوهای قابل تحلیل از آن‌هاست. همچنین سامانه امکان استفاده از اطلاعات و مستندات پزشکی را فراهم می‌کند تا تحلیل تصاویر در کنار داده‌های متنی و سوابق پزشکی انجام شود. هدف اصلی این طرح، توسعه ابزاری فناورانه در حوزه پزشکی هوشمند و کمک به ارتقای سرعت، دقت و انسجام فرایند بررسی اطلاعات پزشکی است.',
+    ],
+    highlights: [
+      {
+        id: 'bmri-ai-vision',
+        title: 'تحلیل هوشمند تصاویر پزشکی',
+        description:
+          'استفاده از هوش مصنوعی برای پردازش و تحلیل تصاویر MRI و CT Scan مغز.',
+        icon: 'brainCircuit',
+      },
+      {
+        id: 'bmri-docs-fusion',
+        title: 'ترکیب تحلیل تصویر و اسناد پزشکی',
+        description:
+          'امکان بررسی همزمان تصاویر پزشکی و مستندات متنی مرتبط با بیمار با هدف ارائه تحلیل جامع‌تر.',
+        icon: 'fileText',
+      },
+      {
+        id: 'bmri-web-stack',
+        title: 'توسعه نرم‌افزار با فناوری‌های وب',
+        description:
+          'طراحی بستر نرم‌افزاری با استفاده از PHP و JavaScript.',
+        icon: 'cpu',
+      },
+      {
+        id: 'bmri-multimodal-data',
+        title: 'رویکرد چندمنظوره در تحلیل داده‌های پزشکی',
+        description:
+          'تلاش برای ایجاد ارتباط میان داده‌های تصویری و اطلاعات متنی پزشکی در یک سامانه واحد.',
+        icon: 'layers',
+      },
+      {
+        id: 'bmri-healthcare-ai',
+        title: 'کاربرد هوش مصنوعی در حوزه سلامت',
+        description:
+          'به‌کارگیری فناوری‌های نوین هوش مصنوعی در یکی از حوزه‌های مهم و تخصصی علوم پزشکی.',
+        icon: 'activity',
+      },
+      {
+        id: 'bmri-student-innovation',
+        title: 'توسعه راهکار فناورانه دانش‌آموزی',
+        description:
+          'تجربه عملی در تلفیق برنامه‌نویسی، هوش مصنوعی، پردازش تصویر و علوم پزشکی.',
+        icon: 'scanEye',
+      },
+    ],
+    capabilities: [
+      'ام آر آی',
+      'سی تی اسکن',
+      'هوش مصنوعی',
+      'کدنویسی',
+      'PHP و JavaScript',
+    ],
+    creator: {
+      fullName: 'رزا فرمانی، فاطمه شیبانی و پرنا فخرایی',
+      monogram: 'ر',
+      gradeAndMajor: 'پایه هشتم',
+      festivalSection: 'هوش مصنوعی و فنی و مهندسی',
+      role: 'تیم طراحی، برنامه‌نویسی و هوش مصنوعی',
+      bio: 'علاقه‌مند به تلفیق برنامه‌نویسی و هوش مصنوعی با علوم پزشکی و توسعه فناوری‌های نوین برای کمک به تشخیص و تحلیل دقیق‌تر بیماری‌ها.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'brain-scan-ice-blue',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #22D3EE 26%, #3B82F6 54%, #67E8F9 82%, transparent 96%)',
+      primaryHex: '#22D3EE',
+      secondaryHex: '#3B82F6',
+      modalSurfaceClass:
+        'border-cyan-400/24 bg-[#050A14]/97 shadow-[0_32px_95px_rgba(2,6,15,0.94),0_0_54px_rgba(34,211,238,0.16),0_0_32px_rgba(59,130,246,0.14)]',
+      modalHeaderClass: 'bg-[#050A14]/94',
+      badgeClass:
+        'border-cyan-400/38 bg-cyan-500/16 text-cyan-100 shadow-[0_0_12px_rgba(34,211,238,0.2)]',
+      closeButtonClass:
+        'hover:border-blue-400/50 hover:bg-blue-500/14 focus-visible:ring-cyan-400/75',
+      hookTextClass: 'text-cyan-300',
+      highlightCardClass:
+        'border-cyan-300/[0.11] bg-[#0A1324]/86 hover:border-blue-400/42',
+      highlightIconBoxClass: 'border-cyan-400/26 bg-cyan-500/[0.1]',
+      creatorCardClass:
+        'border-cyan-400/22 bg-gradient-to-b from-[#0B1528]/95 to-[#050A14]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(34,211,238,0.34) 0%, rgba(59,130,246,0.2) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-cyan-400/50 bg-gradient-to-br from-[#0A2C3D] to-[#11234A] shadow-[0_10px_28px_rgba(34,211,238,0.24)]',
+      metaIconPrimaryClass: 'text-cyan-300',
+      metaIconSecondaryClass: 'text-blue-300',
+      activeTabClass:
+        'border-cyan-400/52 bg-gradient-to-l from-cyan-500/30 via-blue-500/22 to-sky-500/22 shadow-[0_0_22px_rgba(34,211,238,0.24)]',
+      videoEmptyClass:
+        'border-cyan-400/24 bg-gradient-to-b from-[#081222] to-[#03060C]',
+      videoIconBoxClass:
+        'border-cyan-400/38 bg-cyan-500/15 text-cyan-200 shadow-[0_0_26px_rgba(34,211,238,0.22)]',
+      videoPathBadgeClass: 'border-blue-400/32 text-blue-200',
+      contactCardClass:
+        'border-cyan-300/[0.12] bg-[#091222]/90 hover:border-cyan-400/52 hover:bg-cyan-500/[0.09] hover:shadow-[0_0_26px_rgba(34,211,238,0.2)]',
+      contactIconBoxClass:
+        'border-blue-400/25 bg-[#03060C]/80 text-cyan-300',
+      contactCopyBtnClass:
+        'border-cyan-300/[0.14] bg-[#03060C]/80 text-cyan-100/80 hover:border-cyan-400/48 hover:bg-cyan-500/16 hover:text-cyan-100 focus-visible:ring-cyan-400/75',
+      contactCopiedBtnClass:
+        'border-cyan-400/60 bg-cyan-500/22 text-cyan-50 shadow-[0_0_16px_rgba(34,211,238,0.24)]',
+      scrollbarClass: 'project-scroll-brainscan',
+    },
+  },
+  {
+    id: 'eagle-characteristics',
+    slug: 'eagle-characteristics',
+    title: 'ویژگی‌های عقاب',
+    subtitle: 'آشنایی با سلطان آسمان؛ بینایی تیز، بال‌های نیرومند و زندگی عقاب‌ها',
+    category: 'medical-bio',
+    categoryLabel: 'پزشکی و زیست',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'جانورشناسی کودکستان',
+    span: '2x2',
+    author: 'اوین سلطانی',
+    tags: [
+      'ویژگی‌های عقاب',
+      'ویژگی های عقاب',
+      'عقاب',
+      'اوین سلطانی',
+      'کودکستان',
+      'پرندگان شکاری',
+      'جانورشناسی',
+      'زیست‌شناسی',
+      'پاورپوینت',
+      'ویدیو',
+    ],
+    detailHeading: 'ویژگی‌های عقاب',
+    detailHook: 'آشنایی با سلطان آسمان؛ بینایی تیز، بال‌های نیرومند و زندگی عقاب‌ها',
+    overviewParagraphs: [
+      'در این پروژه کودکستانی، نوآموز با دنیای شگفت‌انگیز عقاب‌ها به‌عنوان یکی از قدرتمندترین پرندگان شکاری طبیعت آشنا می‌شود. در این ارائه و ویدیو، ویژگی‌های ظاهری و زیستی عقاب شامل بینایی بسیار تیز، بال‌های گسترده برای اوج گرفتن در ارتفاع بالا، منقار خمیده و چنگال‌های نیرومند به زبانی ساده و قابل فهم معرفی می‌شود.',
+      'هدف این طرح، تقویت کنجکاوی علمی در سنین کودکستان، آشنایی با زیستگاه کوهستانی و شیوه لانه‌سازی عقاب‌ها و درک نقش ارزشمند پرندگان در حفظ تعادل طبیعت است.',
+    ],
+    highlights: [
+      {
+        id: 'ec-sharp-vision',
+        title: 'بینایی فوق‌العاده تیز',
+        description:
+          'آشنایی با قدرت دید چشم عقاب در تشخیص اهداف از فاصله‌های بسیار دور در آسمان.',
+        icon: 'scanEye',
+      },
+      {
+        id: 'ec-powerful-wings',
+        title: 'بال‌های نیرومند و اوج‌گیری',
+        description:
+          'بررسی ساختار بال‌های گسترده عقاب برای پرواز طولانی و اوج گرفتن در جریان‌های هوا.',
+        icon: 'wind',
+      },
+      {
+        id: 'ec-mountain-habitat',
+        title: 'زیستگاه و لانه‌سازی در ارتفاعات',
+        description:
+          'شناخت شیوه ساخت لانه‌های بزرگ عقاب بر فراز صخره‌های بلند و درختان مرتفع.',
+        icon: 'compass',
+      },
+      {
+        id: 'ec-dual-media',
+        title: 'ارائه دوگانه با پاورپوینت و ویدیو',
+        description:
+          'ترکیب اسلایدهای مصور و ویدیوی معرفی برای بیان جذاب و کودک‌پسند ویژگی‌های عقاب.',
+        icon: 'sparkles',
+      },
+    ],
+    capabilities: [
+      'ویژگی‌های عقاب',
+      'جانورشناسی',
+      'پرندگان شکاری',
+      'پروژه کودکستان',
+      'پاورپوینت و ویدیو',
+    ],
+    creator: {
+      fullName: 'اوین سلطانی',
+      monogram: 'ا',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'پزشکی و زیست',
+      role: 'نوآموز پژوهشگر',
+      bio: 'نوآموز کنجکاو کودکستان، علاقه‌مند به شناخت حیوانات، پرندگان و شگفتی‌های طبیعت.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video', 'presentation'],
+    presentationFormat: 'pptx',
+    theme: {
+      id: 'eagle-golden-sky',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #F59E0B 26%, #FDE047 52%, #38BDF8 82%, transparent 96%)',
+      primaryHex: '#F59E0B',
+      secondaryHex: '#38BDF8',
+      modalSurfaceClass:
+        'border-amber-400/24 bg-[#0D0B09]/97 shadow-[0_32px_95px_rgba(8,6,4,0.94),0_0_54px_rgba(245,158,11,0.16),0_0_32px_rgba(56,189,248,0.12)]',
+      modalHeaderClass: 'bg-[#0D0B09]/94',
+      badgeClass:
+        'border-amber-400/38 bg-amber-500/16 text-amber-100 shadow-[0_0_12px_rgba(245,158,11,0.2)]',
+      closeButtonClass:
+        'hover:border-sky-400/50 hover:bg-sky-500/14 focus-visible:ring-amber-400/75',
+      hookTextClass: 'text-amber-300',
+      highlightCardClass:
+        'border-amber-300/[0.11] bg-[#16120D]/86 hover:border-sky-400/42',
+      highlightIconBoxClass: 'border-amber-400/26 bg-amber-500/[0.1]',
+      creatorCardClass:
+        'border-amber-400/22 bg-gradient-to-b from-[#18130D]/95 to-[#0D0B09]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(245,158,11,0.34) 0%, rgba(56,189,248,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-amber-400/50 bg-gradient-to-br from-[#3D260A] to-[#0E283D] shadow-[0_10px_28px_rgba(245,158,11,0.24)]',
+      metaIconPrimaryClass: 'text-amber-300',
+      metaIconSecondaryClass: 'text-sky-300',
+      activeTabClass:
+        'border-amber-400/52 bg-gradient-to-l from-amber-500/30 via-yellow-500/18 to-sky-500/22 shadow-[0_0_22px_rgba(245,158,11,0.24)]',
+      videoEmptyClass:
+        'border-amber-400/24 bg-gradient-to-b from-[#15110B] to-[#080706]',
+      videoIconBoxClass:
+        'border-amber-400/38 bg-amber-500/15 text-amber-200 shadow-[0_0_26px_rgba(245,158,11,0.22)]',
+      videoPathBadgeClass: 'border-sky-400/32 text-sky-200',
+      contactCardClass:
+        'border-amber-300/[0.12] bg-[#14100B]/90 hover:border-amber-400/52 hover:bg-amber-500/[0.09] hover:shadow-[0_0_26px_rgba(245,158,11,0.2)]',
+      contactIconBoxClass:
+        'border-sky-400/25 bg-[#080706]/80 text-amber-300',
+      contactCopyBtnClass:
+        'border-amber-300/[0.14] bg-[#080706]/80 text-amber-100/80 hover:border-amber-400/48 hover:bg-amber-500/16 hover:text-amber-100 focus-visible:ring-amber-400/75',
+      contactCopiedBtnClass:
+        'border-amber-400/60 bg-amber-500/22 text-amber-50 shadow-[0_0_16px_rgba(245,158,11,0.24)]',
+      scrollbarClass: 'project-scroll-eagle',
+    },
+  },
+  {
+    id: 'quail-life',
+    slug: 'quail-life',
+    title: 'آشنایی با زندگی بلدرچین',
+    subtitle: 'سفری شیرین به دنیای پرنده کوچک طبیعت؛ از تخم و جوجه تا تغذیه و زیستگاه',
+    category: 'medical-bio',
+    categoryLabel: 'پزشکی و زیست',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'زیست‌شناسی کودکستان',
+    span: '2x2',
+    author: 'دانیال ودیعه صفت شیرازی',
+    tags: [
+      'آشنایی با زندگی بلدرچین',
+      'زندگی بلدرچین',
+      'بلدرچین',
+      'دانیال ودیعه صفت شیرازی',
+      'کودکستان',
+      'پرندگان',
+      'تخم بلدرچین',
+      'زیست‌شناسی',
+      'پاورپوینت',
+    ],
+    detailHeading: 'آشنایی با زندگی بلدرچین',
+    detailHook: 'سفری شیرین به دنیای پرنده کوچک طبیعت؛ از تخم و جوجه تا تغذیه و زیستگاه',
+    overviewParagraphs: [
+      'این پروژه کودکستانی به معرفی ساده، جذاب و مصور زندگی پرنده بلدرچین می‌پردازد. در اسلایدهای این پاورپوینت، نوآموز ویژگی‌های ظاهری این پرنده کوچک و سریع، رنگ‌بندی خاص پرها برای استتار در طبیعت، شیوه تغذیه از دانه‌ها و حشرات کوچک و چرخه رشد از تخم خال‌دار تا جوجه‌آوری را روایت می‌کند.',
+      'آشنایی کودکان با پرندگان بومی و نحوه زندگی و مراقبت از آن‌ها، علاوه بر گسترش دانش زیستی، حس مهربانی با حیوانات و احترام به محیط زیست را از سنین پایین پرورش می‌دهد.',
+    ],
+    highlights: [
+      {
+        id: 'ql-appearance',
+        title: 'ویژگی‌های ظاهری و استتار',
+        description:
+          'معرفی جثه کوچک، پرهای نقش‌دار و توانایی استتار بلدرچین در میان بوته‌ها و مزارع.',
+        icon: 'leaf',
+      },
+      {
+        id: 'ql-lifecycle',
+        title: 'چرخه زندگی؛ از تخم تا جوجه',
+        description:
+          'آشنایی کودک‌پسند با تخم‌های خال‌دار بلدرچین و مراحل رشد جوجه‌ها.',
+        icon: 'sprout',
+      },
+      {
+        id: 'ql-diet-habitat',
+        title: 'تغذیه و زیستگاه طبیعی',
+        description:
+          'شناخت محل زندگی، دانه‌خواری و عادت‌های روزمره بلدرچین در طبیعت.',
+        icon: 'bookOpen',
+      },
+      {
+        id: 'ql-slide-story',
+        title: 'ارائه مصور در قالب پاورپوینت',
+        description:
+          'نمایش اسلایدهای رنگی و منظم برای آموزش شاد و قابل فهم به همسالان.',
+        icon: 'sparkles',
+      },
+    ],
+    capabilities: [
+      'زندگی بلدرچین',
+      'زیست‌شناسی کودکستان',
+      'پرندگان و طبیعت',
+      'پاورپوینت آموزشی',
+    ],
+    creator: {
+      fullName: 'دانیال ودیعه صفت شیرازی',
+      monogram: 'د',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'پزشکی و زیست',
+      role: 'نوآموز پژوهشگر',
+      bio: 'نوآموز علاقه‌مند به دنیای پرندگان، طبیعت و کشف نحوه زندگی جانداران کوچک.',
+    },
+    contactLinks: [],
+    mediaTabs: ['presentation'],
+    presentationFormat: 'pptx',
+    theme: {
+      id: 'quail-meadow-warm',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #34D399 26%, #FBBF24 54%, #6EE7B7 82%, transparent 96%)',
+      primaryHex: '#34D399',
+      secondaryHex: '#FBBF24',
+      modalSurfaceClass:
+        'border-emerald-400/24 bg-[#090D0A]/97 shadow-[0_32px_95px_rgba(4,8,5,0.94),0_0_54px_rgba(52,211,153,0.16),0_0_32px_rgba(251,191,36,0.12)]',
+      modalHeaderClass: 'bg-[#090D0A]/94',
+      badgeClass:
+        'border-emerald-400/38 bg-emerald-500/16 text-emerald-100 shadow-[0_0_12px_rgba(52,211,153,0.2)]',
+      closeButtonClass:
+        'hover:border-amber-300/50 hover:bg-amber-400/14 focus-visible:ring-emerald-400/75',
+      hookTextClass: 'text-amber-300',
+      highlightCardClass:
+        'border-emerald-300/[0.11] bg-[#101712]/86 hover:border-amber-300/42',
+      highlightIconBoxClass: 'border-emerald-400/26 bg-emerald-500/[0.1]',
+      creatorCardClass:
+        'border-emerald-400/22 bg-gradient-to-b from-[#121A14]/95 to-[#090D0A]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(52,211,153,0.34) 0%, rgba(251,191,36,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-emerald-400/50 bg-gradient-to-br from-[#0F3323] to-[#3B2A0C] shadow-[0_10px_28px_rgba(52,211,153,0.24)]',
+      metaIconPrimaryClass: 'text-emerald-300',
+      metaIconSecondaryClass: 'text-amber-300',
+      activeTabClass:
+        'border-emerald-400/52 bg-gradient-to-l from-emerald-500/30 via-amber-400/20 to-teal-500/22 shadow-[0_0_22px_rgba(52,211,153,0.24)]',
+      videoEmptyClass:
+        'border-emerald-400/24 bg-gradient-to-b from-[#0E1610] to-[#060907]',
+      videoIconBoxClass:
+        'border-emerald-400/38 bg-emerald-500/15 text-emerald-200 shadow-[0_0_26px_rgba(52,211,153,0.22)]',
+      videoPathBadgeClass: 'border-amber-300/32 text-amber-200',
+      contactCardClass:
+        'border-emerald-300/[0.12] bg-[#0F1510]/90 hover:border-emerald-400/52 hover:bg-emerald-500/[0.09] hover:shadow-[0_0_26px_rgba(52,211,153,0.2)]',
+      contactIconBoxClass:
+        'border-amber-300/25 bg-[#060907]/80 text-emerald-300',
+      contactCopyBtnClass:
+        'border-emerald-300/[0.14] bg-[#060907]/80 text-emerald-100/80 hover:border-emerald-400/48 hover:bg-emerald-500/16 hover:text-emerald-100 focus-visible:ring-emerald-400/75',
+      contactCopiedBtnClass:
+        'border-emerald-400/60 bg-emerald-500/22 text-emerald-50 shadow-[0_0_16px_rgba(52,211,153,0.24)]',
+      scrollbarClass: 'project-scroll-quail',
+    },
+  },
+  {
+    id: 'escaping-pepper',
+    slug: 'escaping-pepper',
+    title: 'فلفل‌های فراری',
+    subtitle: 'آزمایش آب، فلفل سیاه و مایع دست‌شویی؛ چرا میکروب‌ها از صابون فرار می‌کنند؟',
+    category: 'science-research',
+    categoryLabel: 'علمی و پژوهشی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'آزمایش علمی کودکستان',
+    span: '2x2',
+    author: 'ماهان فلامک',
+    tags: [
+      'فلفل‌های فراری',
+      'فلفل های فراری',
+      'فلفل سیاه',
+      'مایع دست‌شویی',
+      'مایع دست',
+      'میکروب',
+      'کشش سطحی آب',
+      'آزمایش علمی',
+      'بهداشت دست',
+      'ماهان فلامک',
+      'کودکستان',
+    ],
+    detailHeading: 'فلفل‌های فراری',
+    detailHook: 'آزمایش آب، فلفل سیاه و مایع دست‌شویی؛ چرا میکروب‌ها از صابون فرار می‌کنند؟',
+    overviewParagraphs: [
+      'در این آزمایش علمی و کاربردی، نوآموز در ظرفی آب می‌ریزد و مقداری فلفل سیاه روی سطح آن می‌پاشد؛ سپس سر انگشت خود را به مایع دست‌شویی آغشته کرده و وارد آب می‌کند. در این نمایش، ذرات فلفل سیاه در نقش میکروب‌ها قرار می‌گیرند و به‌محض وارد شدن مایع دست‌شویی به آب، به‌سرعت از مرکز ظرف به اطراف پراکنده و فراری می‌شوند.',
+      'این آزمایش ساده و هیجان‌انگیز با استفاده از پدیده علمی کاهش کشش سطحی آب توسط شوینده‌ها، به شکلی کاملاً ملموس به کودکان نشان می‌دهد که شست‌وشوی مرتب دست‌ها با آب و مایع دست‌شویی چه نقش مهمی در دور کردن میکروب‌ها و حفظ سلامت دارد.',
+    ],
+    highlights: [
+      {
+        id: 'ep-microbe-model',
+        title: 'فلفل سیاه در نقش میکروب‌ها',
+        description:
+          'پاشیدن ذرات فلفل سیاه روی سطح آب برای شبیه‌سازی دیداری و قابل فهم آلودگی‌ها و میکروب‌ها.',
+        icon: 'microscope',
+      },
+      {
+        id: 'ep-soap-scatter',
+        title: 'پراکندگی فوری با مایع دست‌شویی',
+        description:
+          'آغشته کردن سر انگشت به مایع دست‌شویی و مشاهده فرار ناگهانی فلفل‌ها به‌سمت لبه‌های ظرف.',
+        icon: 'droplet',
+      },
+      {
+        id: 'ep-surface-tension',
+        title: 'آشنایی با کشش سطحی آب',
+        description:
+          'تجربه عملی اثر شوینده‌ها در کاهش کشش سطحی آب به زبانی ساده و کودک‌پسند.',
+        icon: 'waves',
+      },
+      {
+        id: 'ep-hygiene-habit',
+        title: 'آموزش شیرین بهداشت فردی',
+        description:
+          'تشویق کودکان به شست‌وشوی منظم و صحیح دست‌ها برای پیشگیری از بیماری‌ها.',
+        icon: 'shield',
+      },
+    ],
+    capabilities: [
+      'فلفل‌های فراری',
+      'آزمایش علمی',
+      'کشش سطحی آب',
+      'بهداشت دست',
+      'پروژه کودکستان',
+    ],
+    creator: {
+      fullName: 'ماهان فلامک',
+      monogram: 'م',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'علمی و پژوهشی',
+      role: 'نوآموز آزمایشگر',
+      bio: 'نوآموز کنجکاو و علاقه‌مند به انجام آزمایش‌های علمی جذاب و یادگیری اصول بهداشت از طریق تجربه عملی.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'pepper-aqua-bubble',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #38BDF8 26%, #2DD4BF 54%, #7DD3FC 82%, transparent 96%)',
+      primaryHex: '#38BDF8',
+      secondaryHex: '#2DD4BF',
+      modalSurfaceClass:
+        'border-sky-400/24 bg-[#050C14]/97 shadow-[0_32px_95px_rgba(3,8,15,0.94),0_0_54px_rgba(56,189,248,0.16),0_0_32px_rgba(45,212,191,0.12)]',
+      modalHeaderClass: 'bg-[#050C14]/94',
+      badgeClass:
+        'border-sky-400/38 bg-sky-500/16 text-sky-100 shadow-[0_0_12px_rgba(56,189,248,0.2)]',
+      closeButtonClass:
+        'hover:border-teal-300/50 hover:bg-teal-400/14 focus-visible:ring-sky-400/75',
+      hookTextClass: 'text-teal-300',
+      highlightCardClass:
+        'border-sky-300/[0.11] bg-[#0A1520]/86 hover:border-teal-300/42',
+      highlightIconBoxClass: 'border-sky-400/26 bg-sky-500/[0.1]',
+      creatorCardClass:
+        'border-sky-400/22 bg-gradient-to-b from-[#0B1724]/95 to-[#050C14]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(56,189,248,0.34) 0%, rgba(45,212,191,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-sky-400/50 bg-gradient-to-br from-[#0B2A42] to-[#0A3030] shadow-[0_10px_28px_rgba(56,189,248,0.24)]',
+      metaIconPrimaryClass: 'text-sky-300',
+      metaIconSecondaryClass: 'text-teal-300',
+      activeTabClass:
+        'border-sky-400/52 bg-gradient-to-l from-sky-500/30 via-teal-400/22 to-cyan-500/22 shadow-[0_0_22px_rgba(56,189,248,0.24)]',
+      videoEmptyClass:
+        'border-sky-400/24 bg-gradient-to-b from-[#081320] to-[#04080E]',
+      videoIconBoxClass:
+        'border-sky-400/38 bg-sky-500/15 text-sky-200 shadow-[0_0_26px_rgba(56,189,248,0.22)]',
+      videoPathBadgeClass: 'border-teal-300/32 text-teal-200',
+      contactCardClass:
+        'border-sky-300/[0.12] bg-[#09141F]/90 hover:border-sky-400/52 hover:bg-sky-500/[0.09] hover:shadow-[0_0_26px_rgba(56,189,248,0.2)]',
+      contactIconBoxClass:
+        'border-teal-300/25 bg-[#04080E]/80 text-sky-300',
+      contactCopyBtnClass:
+        'border-sky-300/[0.14] bg-[#04080E]/80 text-sky-100/80 hover:border-sky-400/48 hover:bg-sky-500/16 hover:text-sky-100 focus-visible:ring-sky-400/75',
+      contactCopiedBtnClass:
+        'border-sky-400/60 bg-sky-500/22 text-sky-50 shadow-[0_0_16px_rgba(56,189,248,0.24)]',
+      scrollbarClass: 'project-scroll-pepper',
+    },
+  },
+  {
+    id: 'day-and-night',
+    slug: 'day-and-night',
+    title: 'شب و روز',
+    subtitle: 'چگونه خورشید و چرخش زمین، روشنایی روز و آرامش شب را می‌سازند؟',
+    category: 'science-research',
+    categoryLabel: 'علمی و پژوهشی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'نجوم کودکستان',
+    span: '2x2',
+    author: 'مدیسا رخشان',
+    tags: [
+      'شب و روز',
+      'روز و شب',
+      'چرخش زمین',
+      'خورشید',
+      'ماه و ستاره',
+      'نجوم کودکستان',
+      'مدیسا رخشان',
+      'کودکستان',
+    ],
+    detailHeading: 'شب و روز',
+    detailHook: 'چگونه خورشید و چرخش زمین، روشنایی روز و آرامش شب را می‌سازند؟',
+    overviewParagraphs: [
+      'طرح «شب و روز» یک پروژه علمی کودکستانی است که یکی از ملموس‌ترین پدیده‌های طبیعت، یعنی پیدایش روز و شب را به زبانی شیرین و تصویری توضیح می‌دهد. در این ویدیو نشان داده می‌شود که با چرخش کره زمین به دور محور خودش، بخشی از زمین که رو به خورشید قرار می‌گیرد روشن و روز می‌شود و بخش پشت به خورشید در تاریکی شب فرو می‌رود.',
+      'این پروژه به کودکان کمک می‌کند تفاوت آسمان روز و شب، نقش خورشید به‌عنوان منبع نور و گرما، و حضور ماه و ستارگان در شب را درک کنند و پیوند آن را با نظم زندگی روزمره، فعالیت و استراحت بشناسند.',
+    ],
+    highlights: [
+      {
+        id: 'dn-earth-spin',
+        title: 'چرخش زمین به دور خود',
+        description:
+          'آشنایی ساده با حرکت وضعی زمین به‌عنوان دلیل اصلی تغییر پیوسته روز و شب.',
+        icon: 'orbit',
+      },
+      {
+        id: 'dn-sunlight',
+        title: 'خورشید؛ منبع نور و گرمای روز',
+        description:
+          'درک نقش تابش نور خورشید در روشن شدن نیمکره روز و ایجاد گرما برای موجودات زنده.',
+        icon: 'lightbulb',
+      },
+      {
+        id: 'dn-night-sky',
+        title: 'آسمان شب، ماه و ستارگان',
+        description:
+          'شناخت جلوه آسمان در هنگام شب و تفاوت‌های دیداری روز و شب در طبیعت.',
+        icon: 'moons',
+      },
+      {
+        id: 'dn-daily-rhythm',
+        title: 'نظم طبیعی شبانه‌روز',
+        description:
+          'آشنایی با گردش زمان و پیوند آن با فعالیت و یادگیری در روز و استراحت در شب.',
+        icon: 'hourglass',
+      },
+    ],
+    capabilities: [
+      'شب و روز',
+      'چرخش زمین',
+      'خورشید و ماه',
+      'نجوم کودکستان',
+      'پروژه کودکستان',
+    ],
+    creator: {
+      fullName: 'مدیسا رخشان',
+      monogram: 'م',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'علمی و پژوهشی',
+      role: 'نوآموز پژوهشگر',
+      bio: 'نوآموز کنجکاو کودکستان، علاقه‌مند به آسمان، خورشید، ماه و شناخت چرایی پدیده‌های روزمره طبیعت.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'day-night-duality',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #FBBF24 26%, #FB923C 48%, #818CF8 78%, transparent 96%)',
+      primaryHex: '#FBBF24',
+      secondaryHex: '#818CF8',
+      modalSurfaceClass:
+        'border-indigo-400/24 bg-[#090B17]/97 shadow-[0_32px_95px_rgba(5,6,15,0.94),0_0_54px_rgba(251,191,36,0.14),0_0_34px_rgba(129,140,248,0.16)]',
+      modalHeaderClass: 'bg-[#090B17]/94',
+      badgeClass:
+        'border-indigo-400/38 bg-indigo-500/16 text-indigo-100 shadow-[0_0_12px_rgba(129,140,248,0.2)]',
+      closeButtonClass:
+        'hover:border-amber-300/50 hover:bg-amber-400/14 focus-visible:ring-indigo-400/75',
+      hookTextClass: 'text-amber-300',
+      highlightCardClass:
+        'border-indigo-300/[0.11] bg-[#111428]/86 hover:border-amber-300/42',
+      highlightIconBoxClass: 'border-indigo-400/26 bg-indigo-500/[0.1]',
+      creatorCardClass:
+        'border-indigo-400/22 bg-gradient-to-b from-[#13172C]/95 to-[#090B17]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(251,191,36,0.32) 0%, rgba(129,140,248,0.22) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-amber-300/50 bg-gradient-to-br from-[#3D2B0B] to-[#1D224D] shadow-[0_10px_28px_rgba(129,140,248,0.24)]',
+      metaIconPrimaryClass: 'text-amber-300',
+      metaIconSecondaryClass: 'text-indigo-300',
+      activeTabClass:
+        'border-indigo-400/52 bg-gradient-to-l from-amber-500/26 via-indigo-500/26 to-purple-500/22 shadow-[0_0_22px_rgba(129,140,248,0.24)]',
+      videoEmptyClass:
+        'border-indigo-400/24 bg-gradient-to-b from-[#101325] to-[#060711]',
+      videoIconBoxClass:
+        'border-amber-300/38 bg-amber-400/15 text-amber-200 shadow-[0_0_26px_rgba(251,191,36,0.22)]',
+      videoPathBadgeClass: 'border-indigo-400/32 text-indigo-200',
+      contactCardClass:
+        'border-indigo-300/[0.12] bg-[#0F1224]/90 hover:border-amber-300/52 hover:bg-indigo-500/[0.09] hover:shadow-[0_0_26px_rgba(129,140,248,0.2)]',
+      contactIconBoxClass:
+        'border-amber-300/25 bg-[#060711]/80 text-amber-300',
+      contactCopyBtnClass:
+        'border-indigo-300/[0.14] bg-[#060711]/80 text-indigo-100/80 hover:border-amber-300/48 hover:bg-indigo-500/16 hover:text-indigo-100 focus-visible:ring-indigo-400/75',
+      contactCopiedBtnClass:
+        'border-indigo-400/60 bg-indigo-500/22 text-indigo-50 shadow-[0_0_16px_rgba(129,140,248,0.24)]',
+      scrollbarClass: 'project-scroll-daynight',
+    },
+  },
+  {
+    id: 'solar-system-kids',
+    slug: 'solar-system-kids',
+    title: 'منظومه شمسی',
+    subtitle: 'سفر به دنیای شگفت‌انگیز خورشید و هشت سیاره در مدارهای کیهانی',
+    category: 'science-research',
+    categoryLabel: 'علمی و پژوهشی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'نجوم کودکستان',
+    span: '2x2',
+    author: 'هومان سیروس',
+    tags: [
+      'منظومه شمسی',
+      'خورشید',
+      'سیاره‌ها',
+      'سیاره ها',
+      'عطارد',
+      'زهره',
+      'زمین',
+      'مریخ',
+      'مشتری',
+      'زحل',
+      'اورانوس',
+      'نپتون',
+      'فضا و نجوم',
+      'هومان سیروس',
+      'هرمان سیروس',
+      'کودکستان',
+    ],
+    detailHeading: 'منظومه شمسی',
+    detailHook: 'سفر به دنیای شگفت‌انگیز خورشید و هشت سیاره در مدارهای کیهانی',
+    overviewParagraphs: [
+      'پروژه «منظومه شمسی» سفری آموزنده و جذاب به فضای بیکران برای آشنایی با خورشید و سیاره‌هایی است که در مدارهای منظم به دور آن می‌چرخند. در این ویدیو، نوآموز با زبانی کودکانه و دقیق، ستاره درخشان خورشید و هشت سیاره منظومه شمسی (عطارد، زهره، زمین، مریخ، مشتری، زحل، اورانوس و نپتون) و ویژگی‌های برجسته هرکدام را معرفی می‌کند.',
+      'این طرح با هدف شکوفایی علاقه به علم نجوم در دوره کودکستان، به کودکان نشان می‌دهد که سیاره آبی ما «زمین» در چه جایگاه ویژه‌ای نسبت به خورشید قرار گرفته و چگونه نظم شگفت‌انگیز منظومه شمسی امکان زندگی را فراهم کرده است.',
+    ],
+    highlights: [
+      {
+        id: 'ss-sun-center',
+        title: 'خورشید در مرکز منظومه',
+        description:
+          'معرفی خورشید به‌عنوان ستاره مرکزی که با نور و گرمای خود به تمام سیاره‌ها انرژی می‌بخشد.',
+        icon: 'flame',
+      },
+      {
+        id: 'ss-eight-planets',
+        title: 'شناخت هشت سیاره و ترتیب مدارها',
+        description:
+          'آشنایی با نام، اندازه و جایگاه هشت سیاره از نزدیک‌ترین سیاره (عطارد) تا دوردست‌ترین (نپتون).',
+        icon: 'orbit',
+      },
+      {
+        id: 'ss-planet-wonders',
+        title: 'ویژگی‌های شگفت‌انگیز سیاره‌ها',
+        description:
+          'مرور نکات جذاب فضایی مانند سیاره سرخ مریخ، بزرگی مشتری و حلقه‌های زیبای زحل.',
+        icon: 'telescope',
+      },
+      {
+        id: 'ss-earth-home',
+        title: 'جایگاه ویژه سیاره زمین',
+        description:
+          'درک اهمیت کره زمین به‌عنوان خانه سرسبز و پرآب انسان‌ها و جانداران در منظومه شمسی.',
+        icon: 'planet',
+      },
+    ],
+    capabilities: [
+      'منظومه شمسی',
+      'خورشید و سیاره‌ها',
+      'نجوم کودکستان',
+      'فضا و کیهان',
+      'پروژه کودکستان',
+    ],
+    creator: {
+      fullName: 'هومان سیروس',
+      monogram: 'ه',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'علمی و پژوهشی',
+      role: 'نوآموز پژوهشگر',
+      bio: 'نوآموز علاقه‌مند به فضا، سیاره‌ها و کشف شگفتی‌های منظومه شمسی و آسمان شب.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'solar-system-cosmos',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #F59E0B 26%, #38BDF8 54%, #F472B6 82%, transparent 96%)',
+      primaryHex: '#F59E0B',
+      secondaryHex: '#38BDF8',
+      modalSurfaceClass:
+        'border-amber-400/24 bg-[#050813]/97 shadow-[0_32px_95px_rgba(3,5,13,0.94),0_0_54px_rgba(245,158,11,0.16),0_0_32px_rgba(56,189,248,0.14)]',
+      modalHeaderClass: 'bg-[#050813]/94',
+      badgeClass:
+        'border-amber-400/38 bg-amber-500/16 text-amber-100 shadow-[0_0_12px_rgba(245,158,11,0.2)]',
+      closeButtonClass:
+        'hover:border-sky-400/50 hover:bg-sky-500/14 focus-visible:ring-amber-400/75',
+      hookTextClass: 'text-sky-300',
+      highlightCardClass:
+        'border-amber-300/[0.11] bg-[#0B1022]/86 hover:border-sky-400/42',
+      highlightIconBoxClass: 'border-amber-400/26 bg-amber-500/[0.1]',
+      creatorCardClass:
+        'border-amber-400/22 bg-gradient-to-b from-[#0D1326]/95 to-[#050813]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(245,158,11,0.34) 0%, rgba(56,189,248,0.2) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-amber-400/50 bg-gradient-to-br from-[#3D2508] to-[#0B2340] shadow-[0_10px_28px_rgba(245,158,11,0.24)]',
+      metaIconPrimaryClass: 'text-amber-300',
+      metaIconSecondaryClass: 'text-sky-300',
+      activeTabClass:
+        'border-amber-400/52 bg-gradient-to-l from-amber-500/30 via-sky-500/22 to-pink-500/20 shadow-[0_0_22px_rgba(245,158,11,0.24)]',
+      videoEmptyClass:
+        'border-amber-400/24 bg-gradient-to-b from-[#0A0F20] to-[#04060E]',
+      videoIconBoxClass:
+        'border-amber-400/38 bg-amber-500/15 text-amber-200 shadow-[0_0_26px_rgba(245,158,11,0.22)]',
+      videoPathBadgeClass: 'border-sky-400/32 text-sky-200',
+      contactCardClass:
+        'border-amber-300/[0.12] bg-[#0A0E1E]/90 hover:border-amber-400/52 hover:bg-amber-500/[0.09] hover:shadow-[0_0_26px_rgba(245,158,11,0.2)]',
+      contactIconBoxClass:
+        'border-sky-400/25 bg-[#04060E]/80 text-amber-300',
+      contactCopyBtnClass:
+        'border-amber-300/[0.14] bg-[#04060E]/80 text-amber-100/80 hover:border-amber-400/48 hover:bg-amber-500/16 hover:text-amber-100 focus-visible:ring-amber-400/75',
+      contactCopiedBtnClass:
+        'border-amber-400/60 bg-amber-500/22 text-amber-50 shadow-[0_0_16px_rgba(245,158,11,0.24)]',
+      scrollbarClass: 'project-scroll-solarsystem',
+    },
+  },
+  {
+    id: 'persian-voice-podcast',
+    slug: 'persian-voice-podcast',
+    title: 'پادکست هوشمند با صدای نویسنده',
+    subtitle: 'زنده نگه‌داشتن صدای اصیل',
+    category: 'ai',
+    categoryLabel: 'هوش مصنوعی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'هوش مصنوعی و ادبیات',
+    span: '2x2',
+    author: 'ماهان فاموری، یاسین هنر و رهام آقابیگی',
+    tags: [
+      'پادکست هوشمند با صدای نویسنده',
+      'تبدیل متن نویسنده به صدای نویسنده',
+      'صدای اصیل',
+      'پادکست',
+      'ادبیات',
+      'هوش مصنوعی',
+      'نویسندگان و شاعران',
+      'ماهان فاموری',
+      'یاسین هنر',
+      'رهام آقابیگی',
+      'رهام آقا بیگی',
+      'پایه هشتم',
+    ],
+    detailHeading: 'پادکست هوشمند با صدای نویسنده',
+    detailHook: 'زنده نگه‌داشتن صدای اصیل',
+    overviewParagraphs: [
+      'این پروژه با کمک هوش مصنوعی طراحی شده و هدف آن تبدیل متن نویسنده به صدای نویسنده در قالب پادکست است تا آثار ادبی با صدای اصیل خالق اثر شنیده شوند.',
+      'تمرکز این طرح بر زنده نگه‌داشتن صدای اصیل پارسی و تولید پادکست از آثار شاعران و نویسندگان با بهره‌گیری از فناوری هوش مصنوعی است.',
+    ],
+    highlights: [
+      {
+        id: 'pvp-authentic-voice',
+        title: 'زنده نگه‌داشتن صدای اصیل شاعران و نویسندگان',
+        description:
+          'حفظ و بازآفرینی صدای اصیل پارسی برای آشنایی بیشتر با آثار شاعران و نویسندگان.',
+        icon: 'audio',
+      },
+      {
+        id: 'pvp-author-podcast',
+        title: 'پادکست با صدای نویسنده',
+        description:
+          'تبدیل متن نویسنده به صدای نویسنده به‌صورت پادکست شنیداری.',
+        icon: 'radio',
+      },
+      {
+        id: 'pvp-ai-generation',
+        title: 'ساخت پادکست با هوش مصنوعی',
+        description:
+          'بهره‌گیری از فناوری هوش مصنوعی برای تولید صدا و آماده‌سازی قسمت‌های پادکست.',
+        icon: 'cpu',
+      },
+      {
+        id: 'pvp-first-experience',
+        title: 'تجربه پیوند ادبیات و فناوری',
+        description:
+          'ایده‌ای برای پیوند ادبیات فارسی با ابزارهای نوین تولید محتوای صوتی.',
+        icon: 'bookOpen',
+      },
+    ],
+    capabilities: [
+      'صدای اصیل',
+      'پادکست',
+      'ادبیات',
+      'هوش مصنوعی',
+      'نویسندگان و شاعران',
+    ],
+    creator: {
+      fullName: 'ماهان فاموری، یاسین هنر و رهام آقابیگی',
+      monogram: 'م',
+      gradeAndMajor: 'پایه هشتم — هوش مصنوعی و ادبیات',
+      festivalSection: 'هوش مصنوعی',
+      role: 'ماهان فاموری (سرگروه و پژوهش صدا)، یاسین هنر (ساخت صدا و فناوری)، رهام آقابیگی (تکمیل پادکست‌ها)',
+      bio: 'گروه دانش‌آموزی پایه هشتم علاقه‌مند به هوش مصنوعی و ادبیات فارسی با هدف زنده نگه‌داشتن صدای اصیل پارسی.',
+    },
+    contactLinks: [],
+    mediaTabs: [],
+    theme: {
+      id: 'persian-podcast-slate',
+      rimGradient:
+        'linear-gradient(90deg, transparent 6%, #F59E0B 38%, #CBD5E1 68%, transparent 94%)',
+      primaryHex: '#F59E0B',
+      secondaryHex: '#94A3B8',
+      modalSurfaceClass:
+        'border-amber-400/20 bg-[#0D0C0F]/97 shadow-[0_32px_95px_rgba(6,6,8,0.92),0_0_44px_rgba(245,158,11,0.12)]',
+      modalHeaderClass: 'bg-[#0D0C0F]/94',
+      badgeClass:
+        'border-amber-400/34 bg-amber-500/14 text-amber-100',
+      closeButtonClass:
+        'hover:border-amber-400/48 hover:bg-amber-500/12 focus-visible:ring-amber-400/75',
+      hookTextClass: 'text-amber-300',
+      highlightCardClass:
+        'border-white/[0.09] bg-[#151318]/86 hover:border-amber-400/38',
+      highlightIconBoxClass: 'border-amber-400/24 bg-amber-500/[0.09]',
+      creatorCardClass:
+        'border-amber-400/18 bg-gradient-to-b from-[#16141A]/95 to-[#0D0C0F]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(245,158,11,0.28) 0%, rgba(148,163,184,0.14) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-amber-400/44 bg-gradient-to-br from-[#34230B] to-[#1E222A] shadow-[0_10px_26px_rgba(245,158,11,0.18)]',
+      metaIconPrimaryClass: 'text-amber-300',
+      metaIconSecondaryClass: 'text-slate-300',
+      activeTabClass:
+        'border-amber-400/48 bg-amber-500/20 shadow-[0_0_18px_rgba(245,158,11,0.2)]',
+      videoEmptyClass:
+        'border-amber-400/20 bg-gradient-to-b from-[#151318] to-[#0A090C]',
+      videoIconBoxClass:
+        'border-amber-400/34 bg-amber-500/12 text-amber-200',
+      videoPathBadgeClass: 'border-slate-400/30 text-slate-200',
+      contactCardClass:
+        'border-white/[0.1] bg-[#141217]/90 hover:border-amber-400/45 hover:bg-amber-500/[0.08]',
+      contactIconBoxClass:
+        'border-slate-400/25 bg-[#0A090C]/80 text-amber-300',
+      contactCopyBtnClass:
+        'border-white/[0.12] bg-[#0A090C]/80 text-slate-200/80 hover:border-amber-400/45 hover:bg-amber-500/14 hover:text-amber-100 focus-visible:ring-amber-400/75',
+      contactCopiedBtnClass:
+        'border-amber-400/55 bg-amber-500/20 text-amber-50',
+      scrollbarClass: 'project-scroll-podcast',
+    },
+  },
+  {
+    id: 'cipherlab-pro',
+    slug: 'cipherlab-pro',
+    title: 'CipherLab Pro',
+    subtitle: 'بومی‌سازی‌شده و رایگان — ابزار حرفه‌ای رمزنگاری و تحلیل داده',
+    category: 'coding',
+    categoryLabel: 'کدنویسی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'امنیت و رمزنگاری',
+    span: '2x2',
+    author: 'طاها ظهرابی',
+    tags: [
+      'CipherLab Pro',
+      'CipherLab',
+      'طاها ظهرابی',
+      'پایه نهم',
+      'رمزنگاری',
+      'تحلیل داده',
+      'AES',
+      'XOR',
+      'Hex',
+      'Hash',
+      'q-bit',
+      'aec',
+      'analyzer',
+      'anlazer',
+      'امنیت اطلاعات',
+      'بومی‌سازی‌شده',
+      'رایگان',
+      'کدنویسی',
+    ],
+    detailHeading: 'CipherLab Pro',
+    detailHook: 'بومی‌سازی‌شده و رایگان — محیط یکپارچه رمزنگاری و تحلیل داده‌های رمزنگاری‌شده',
+    overviewParagraphs: [
+      'CipherLab Pro یک ابزار حرفه‌ای رمزنگاری و تحلیل داده است که امکاناتی مانند رمزنگاری AES، تحلیل XOR، پردازش Hex، تولید هش و رمزگذاری و رمزگشایی اطلاعات را در یک محیط یکپارچه ارائه می‌دهد. هدف آن فراهم‌کردن محیطی کاربردی برای یادگیری، آزمایش و بررسی الگوریتم‌های رمزنگاری است.',
+      'همچنین CipherLab Pro با طراحی ماژولار و رابط کاربری ساده، امکان دسترسی سریع به ابزارهای مختلف رمزنگاری را فراهم می‌کند. این پروژه با هدف افزایش امنیت اطلاعات، شناخت بهتر الگوریتم‌ها و ساده‌سازی فرایند تحلیل داده‌های رمزنگاری‌شده توسعه یافته است.',
+    ],
+    highlights: [
+      {
+        id: 'clp-free',
+        title: 'رایگان و در دسترس',
+        description:
+          'ارائه کامل ابزارهای رمزنگاری و تحلیل داده به‌صورت کاملاً رایگان برای یادگیری و آزمایش.',
+        icon: 'sparkles',
+      },
+      {
+        id: 'clp-localized',
+        title: 'بومی‌سازی‌شده',
+        description:
+          'طراحی و پیاده‌سازی بومی‌سازی‌شده متناسب با نیاز کاربران و علاقه‌مندان به امنیت اطلاعات.',
+        icon: 'shield',
+      },
+      {
+        id: 'clp-easy-decrypt',
+        title: 'رمزگشای ساده و یکپارچه',
+        description:
+          'رمزگذاری و رمزگشایی سریع با پشتیبانی از AES، تحلیل XOR، پردازش Hex و تولید هش.',
+        icon: 'cpu',
+      },
+      {
+        id: 'clp-modular-ui',
+        title: 'طراحی ماژولار و بدون دردسر',
+        description:
+          'رابط کاربری ساده و ماژولار برای دسترسی فوری و بی‌دردسر به ابزارهای تحلیل داده‌های رمزنگاری‌شده.',
+        icon: 'layers',
+      },
+    ],
+    capabilities: [
+      'AES',
+      'XOR',
+      'Hex',
+      'Q-Bit & Hash',
+      'تحلیل داده',
+      'بومی‌سازی‌شده و رایگان',
+    ],
+    creator: {
+      fullName: 'طاها ظهرابی',
+      monogram: 'ط',
+      gradeAndMajor: 'پایه نهم',
+      festivalSection: 'کدنویسی',
+      role: 'طراح و توسعه‌دهنده CipherLab Pro',
+      bio: 'دانش‌آموز پایه نهم و توسعه‌دهنده ابزار رایگان و بومی‌سازی‌شده CipherLab Pro در حوزه رمزنگاری، امنیت اطلاعات و تحلیل داده.',
+    },
+    contactLinks: [
+      {
+        id: 'github',
+        label: 'مخزن گیت‌هاب',
+        subLabel: 'github.com/tahazo2012/CipherLab-Pro',
+        href: 'https://github.com/tahazo2012/CipherLab-Pro',
+        copyValue: 'https://github.com/tahazo2012/CipherLab-Pro',
+      },
+      {
+        id: 'website',
+        label: 'دیاگرام معماری (GitDiagram)',
+        subLabel: 'gitdiagram.com/tahazo2012/cipherlab-pro',
+        href: 'https://gitdiagram.com/tahazo2012/cipherlab-pro',
+        copyValue: 'https://gitdiagram.com/tahazo2012/cipherlab-pro',
+      },
+      {
+        id: 'phone',
+        label: 'شماره تماس',
+        subLabel: '09339396956',
+        href: 'tel:09339396956',
+        copyValue: '09339396956',
+      },
+      {
+        id: 'telegram',
+        label: 'تلگرام',
+        subLabel: '@tahazo26',
+        href: 'https://t.me/tahazo26',
+        copyValue: '@tahazo26',
+      },
+    ],
+    mediaTabs: ['gallery'],
+    theme: {
+      id: 'cipherlab-matrix-emerald',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #10B981 26%, #06B6D4 54%, #6EE7B7 82%, transparent 96%)',
+      primaryHex: '#10B981',
+      secondaryHex: '#06B6D4',
+      modalSurfaceClass:
+        'border-emerald-400/24 bg-[#050C0D]/97 shadow-[0_32px_95px_rgba(2,10,9,0.94),0_0_54px_rgba(16,185,129,0.16),0_0_32px_rgba(6,182,212,0.12)]',
+      modalHeaderClass: 'bg-[#050C0D]/94',
+      badgeClass:
+        'border-emerald-400/38 bg-emerald-500/16 text-emerald-100 shadow-[0_0_12px_rgba(16,185,129,0.2)]',
+      closeButtonClass:
+        'hover:border-cyan-400/50 hover:bg-cyan-500/14 focus-visible:ring-emerald-400/75',
+      hookTextClass: 'text-cyan-300',
+      highlightCardClass:
+        'border-emerald-300/[0.11] bg-[#0A1617]/86 hover:border-cyan-400/42',
+      highlightIconBoxClass: 'border-emerald-400/26 bg-emerald-500/[0.1]',
+      creatorCardClass:
+        'border-emerald-400/22 bg-gradient-to-b from-[#0B1819]/95 to-[#050C0D]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(16,185,129,0.34) 0%, rgba(6,182,212,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-emerald-400/50 bg-gradient-to-br from-[#0A3327] to-[#0B2A38] shadow-[0_10px_28px_rgba(16,185,129,0.24)]',
+      metaIconPrimaryClass: 'text-emerald-300',
+      metaIconSecondaryClass: 'text-cyan-300',
+      activeTabClass:
+        'border-emerald-400/52 bg-gradient-to-l from-emerald-500/30 via-cyan-500/22 to-teal-500/22 shadow-[0_0_22px_rgba(16,185,129,0.24)]',
+      videoEmptyClass:
+        'border-emerald-400/24 bg-gradient-to-b from-[#081516] to-[#030709]',
+      videoIconBoxClass:
+        'border-emerald-400/38 bg-emerald-500/15 text-emerald-200 shadow-[0_0_26px_rgba(16,185,129,0.22)]',
+      videoPathBadgeClass: 'border-cyan-400/32 text-cyan-200',
+      contactCardClass:
+        'border-emerald-300/[0.12] bg-[#091516]/90 hover:border-emerald-400/52 hover:bg-emerald-500/[0.09] hover:shadow-[0_0_26px_rgba(16,185,129,0.2)]',
+      contactIconBoxClass:
+        'border-cyan-400/25 bg-[#030709]/80 text-emerald-300',
+      contactCopyBtnClass:
+        'border-emerald-300/[0.14] bg-[#030709]/80 text-emerald-100/80 hover:border-emerald-400/48 hover:bg-emerald-500/16 hover:text-emerald-100 focus-visible:ring-emerald-400/75',
+      contactCopiedBtnClass:
+        'border-emerald-400/60 bg-emerald-500/22 text-emerald-50 shadow-[0_0_16px_rgba(16,185,129,0.24)]',
+      scrollbarClass: 'project-scroll-cipherlab',
+    },
+  },
 ];

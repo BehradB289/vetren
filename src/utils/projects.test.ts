@@ -16,8 +16,8 @@ import {
 import { computeTransitionRadius, getInitialTheme } from './theme';
 import { isAndroidUserAgent, shouldShowAndroidTouchTip } from './device';
 
-test('PROJECTS registry contains all 21 projects with Behrad’s 5 flagships first and correct media tab order', () => {
-  assert.equal(PROJECTS.length, 21);
+test('PROJECTS registry contains all 32 projects with Behrad’s 5 flagships first and correct media tab order', () => {
+  assert.equal(PROJECTS.length, 32);
   assert.equal(PROJECTS[0].slug, 'mitrax');
   assert.equal(PROJECTS[1].slug, 'ocupilot-pro');
   assert.equal(PROJECTS[2].slug, 'neurospace-omega');
@@ -44,6 +44,17 @@ test('PROJECTS registry contains all 21 projects with Behrad’s 5 flagships fir
   const liquidDensity = PROJECTS.find((p) => p.slug === 'liquid-density');
   const nexus = PROJECTS.find((p) => p.slug === 'nexus');
   const smartHomeEnergy = PROJECTS.find((p) => p.slug === 'smart-home-energy');
+  const fantasyCrochet = PROJECTS.find((p) => p.slug === 'fantasy-crochet-crafts');
+  const smartPeriodicTable = PROJECTS.find((p) => p.slug === 'smart-periodic-table');
+  const citadelGame = PROJECTS.find((p) => p.slug === 'citadel-of-magic-knowledge');
+  const brainMriAnalyzer = PROJECTS.find((p) => p.slug === 'brain-mri-ct-analyzer');
+  const eagleCharacteristics = PROJECTS.find((p) => p.slug === 'eagle-characteristics');
+  const quailLife = PROJECTS.find((p) => p.slug === 'quail-life');
+  const escapingPepper = PROJECTS.find((p) => p.slug === 'escaping-pepper');
+  const dayAndNight = PROJECTS.find((p) => p.slug === 'day-and-night');
+  const solarSystemKids = PROJECTS.find((p) => p.slug === 'solar-system-kids');
+  const persianPodcast = PROJECTS.find((p) => p.slug === 'persian-voice-podcast');
+  const cipherLabPro = PROJECTS.find((p) => p.slug === 'cipherlab-pro');
   assert.ok(mitrax, 'Mitrax project must exist');
   assert.ok(ocuPilot, 'OcuPilot Pro project must exist');
   assert.ok(neuroSpace, 'NeuroSpace project must exist');
@@ -65,6 +76,17 @@ test('PROJECTS registry contains all 21 projects with Behrad’s 5 flagships fir
   assert.ok(liquidDensity, 'Liquid Density project must exist');
   assert.ok(nexus, 'Nexus project must exist');
   assert.ok(smartHomeEnergy, 'Smart Home Energy project must exist');
+  assert.ok(fantasyCrochet, 'Fantasy Crochet Crafts project must exist');
+  assert.ok(smartPeriodicTable, 'Smart Periodic Table project must exist');
+  assert.ok(citadelGame, 'Citadel of Magic & Knowledge project must exist');
+  assert.ok(brainMriAnalyzer, 'Brain MRI & CT Analyzer project must exist');
+  assert.ok(eagleCharacteristics, 'Eagle Characteristics project must exist');
+  assert.ok(quailLife, 'Quail Life project must exist');
+  assert.ok(escapingPepper, 'Escaping Pepper project must exist');
+  assert.ok(dayAndNight, 'Day and Night project must exist');
+  assert.ok(solarSystemKids, 'Solar System Kids project must exist');
+  assert.ok(persianPodcast, 'Persian Voice Podcast project must exist');
+  assert.ok(cipherLabPro, 'CipherLab Pro project must exist');
 
   assert.equal(mitrax.category, 'ai');
   assert.equal(mitrax.categoryLabel, 'هوش مصنوعی');
@@ -288,6 +310,116 @@ test('PROJECTS registry contains all 21 projects with Behrad’s 5 flagships fir
   assert.equal(smartHomeEnergy.contactLinks.length, 0);
   assert.equal(smartHomeEnergy.theme?.id, 'smart-energy-thermal-rain');
 
+  assert.equal(fantasyCrochet.title, 'هنر خلق دست‌سازه‌های فانتزی');
+  assert.equal(fantasyCrochet.category, 'art-design');
+  assert.equal(fantasyCrochet.categoryLabel, 'هنر و طراحی');
+  assert.equal(fantasyCrochet.gradeLevel, 'secondary');
+  assert.equal(fantasyCrochet.creator.fullName, 'رستا معینی');
+  assert.equal(fantasyCrochet.creator.gradeAndMajor, 'پایه هفتم');
+  assert.deepEqual(fantasyCrochet.mediaTabs, ['gallery']);
+  assert.equal(fantasyCrochet.highlights.length, 5);
+  assert.equal(fantasyCrochet.contactLinks.length, 0);
+  assert.equal(fantasyCrochet.theme?.id, 'crochet-warm-yarn');
+
+  assert.equal(smartPeriodicTable.title, 'اپلیکیشن هوشمند جدول تناوبی');
+  assert.equal(smartPeriodicTable.category, 'ai');
+  assert.equal(smartPeriodicTable.categoryLabel, 'هوش مصنوعی');
+  assert.equal(smartPeriodicTable.gradeLevel, 'secondary');
+  assert.equal(smartPeriodicTable.creator.fullName, 'آوینا خفاجیان و هلینا ادهمی');
+  assert.equal(smartPeriodicTable.creator.gradeAndMajor, 'پایه هفتم');
+  assert.deepEqual(smartPeriodicTable.mediaTabs, ['video']);
+  assert.equal(smartPeriodicTable.highlights.length, 5);
+  assert.equal(smartPeriodicTable.contactLinks.length, 0);
+  assert.equal(smartPeriodicTable.theme?.id, 'periodic-teal-cyan');
+
+  assert.equal(citadelGame.title, 'ارگ جادو و دانش');
+  assert.equal(citadelGame.category, 'coding');
+  assert.equal(citadelGame.categoryLabel, 'کدنویسی');
+  assert.equal(citadelGame.gradeLevel, 'secondary');
+  assert.equal(citadelGame.creator.fullName, 'رونیکا طیبی');
+  assert.equal(citadelGame.creator.gradeAndMajor, 'پایه هفتم');
+  assert.deepEqual(citadelGame.mediaTabs, ['video']);
+  assert.equal(citadelGame.highlights.length, 4);
+  assert.equal(citadelGame.contactLinks.length, 0);
+  assert.equal(citadelGame.theme?.id, 'citadel-violet-gold');
+
+  assert.equal(brainMriAnalyzer.title, 'طراحی برنامه تحلیل ام‌آر‌آی و سی‌تی‌اسکن مغز');
+  assert.equal(brainMriAnalyzer.category, 'ai');
+  assert.equal(brainMriAnalyzer.categoryLabel, 'هوش مصنوعی');
+  assert.equal(brainMriAnalyzer.gradeLevel, 'secondary');
+  assert.equal(
+    brainMriAnalyzer.creator.fullName,
+    'رزا فرمانی، فاطمه شیبانی و پرنا فخرایی',
+  );
+  assert.equal(brainMriAnalyzer.creator.gradeAndMajor, 'پایه هشتم');
+  assert.deepEqual(brainMriAnalyzer.mediaTabs, ['video']);
+  assert.equal(brainMriAnalyzer.highlights.length, 6);
+  assert.equal(brainMriAnalyzer.contactLinks.length, 0);
+  assert.equal(brainMriAnalyzer.theme?.id, 'brain-scan-ice-blue');
+
+  assert.equal(eagleCharacteristics.title, 'ویژگی‌های عقاب');
+  assert.equal(eagleCharacteristics.category, 'medical-bio');
+  assert.equal(eagleCharacteristics.gradeLevel, 'kindergarten-elementary');
+  assert.equal(eagleCharacteristics.creator.fullName, 'اوین سلطانی');
+  assert.equal(eagleCharacteristics.creator.gradeAndMajor, 'کودکستان');
+  assert.deepEqual(eagleCharacteristics.mediaTabs, ['video', 'presentation']);
+  assert.equal(eagleCharacteristics.presentationFormat, 'pptx');
+  assert.equal(eagleCharacteristics.theme?.id, 'eagle-golden-sky');
+
+  assert.equal(quailLife.title, 'آشنایی با زندگی بلدرچین');
+  assert.equal(quailLife.category, 'medical-bio');
+  assert.equal(quailLife.gradeLevel, 'kindergarten-elementary');
+  assert.equal(quailLife.creator.fullName, 'دانیال ودیعه صفت شیرازی');
+  assert.equal(quailLife.creator.gradeAndMajor, 'کودکستان');
+  assert.deepEqual(quailLife.mediaTabs, ['presentation']);
+  assert.equal(quailLife.presentationFormat, 'pptx');
+  assert.equal(quailLife.theme?.id, 'quail-meadow-warm');
+
+  assert.equal(escapingPepper.title, 'فلفل‌های فراری');
+  assert.equal(escapingPepper.category, 'science-research');
+  assert.equal(escapingPepper.gradeLevel, 'kindergarten-elementary');
+  assert.equal(escapingPepper.creator.fullName, 'ماهان فلامک');
+  assert.equal(escapingPepper.creator.gradeAndMajor, 'کودکستان');
+  assert.deepEqual(escapingPepper.mediaTabs, ['video']);
+  assert.equal(escapingPepper.theme?.id, 'pepper-aqua-bubble');
+
+  assert.equal(dayAndNight.title, 'شب و روز');
+  assert.equal(dayAndNight.category, 'science-research');
+  assert.equal(dayAndNight.gradeLevel, 'kindergarten-elementary');
+  assert.equal(dayAndNight.creator.fullName, 'مدیسا رخشان');
+  assert.equal(dayAndNight.creator.gradeAndMajor, 'کودکستان');
+  assert.deepEqual(dayAndNight.mediaTabs, ['video']);
+  assert.equal(dayAndNight.theme?.id, 'day-night-duality');
+
+  assert.equal(solarSystemKids.title, 'منظومه شمسی');
+  assert.equal(solarSystemKids.category, 'science-research');
+  assert.equal(solarSystemKids.gradeLevel, 'kindergarten-elementary');
+  assert.equal(solarSystemKids.creator.fullName, 'هومان سیروس');
+  assert.equal(solarSystemKids.creator.gradeAndMajor, 'کودکستان');
+  assert.deepEqual(solarSystemKids.mediaTabs, ['video']);
+  assert.equal(solarSystemKids.theme?.id, 'solar-system-cosmos');
+
+  assert.equal(persianPodcast.title, 'پادکست هوشمند با صدای نویسنده');
+  assert.equal(persianPodcast.category, 'ai');
+  assert.equal(persianPodcast.gradeLevel, 'secondary');
+  assert.equal(persianPodcast.creator.fullName, 'ماهان فاموری، یاسین هنر و رهام آقابیگی');
+  assert.deepEqual(persianPodcast.mediaTabs, []);
+  assert.equal(persianPodcast.contactLinks.length, 0);
+  assert.equal(persianPodcast.theme?.id, 'persian-podcast-slate');
+
+  assert.equal(cipherLabPro.title, 'CipherLab Pro');
+  assert.equal(cipherLabPro.category, 'coding');
+  assert.equal(cipherLabPro.gradeLevel, 'secondary');
+  assert.equal(cipherLabPro.creator.fullName, 'طاها ظهرابی');
+  assert.equal(cipherLabPro.creator.gradeAndMajor, 'پایه نهم');
+  assert.deepEqual(cipherLabPro.mediaTabs, ['gallery']);
+  assert.equal(cipherLabPro.contactLinks.length, 4);
+  assert.equal(cipherLabPro.contactLinks[0].href, 'https://github.com/tahazo2012/CipherLab-Pro');
+  assert.equal(cipherLabPro.contactLinks[1].href, 'https://gitdiagram.com/tahazo2012/cipherlab-pro');
+  assert.equal(cipherLabPro.contactLinks[2].copyValue, '09339396956');
+  assert.equal(cipherLabPro.contactLinks[3].subLabel, '@tahazo26');
+  assert.equal(cipherLabPro.theme?.id, 'cipherlab-matrix-emerald');
+
   const serialized = JSON.stringify(mitrax);
   const forbidden = [
     'Python',
@@ -329,14 +461,14 @@ test('CATEGORIES contains all 7 Persian categories including separate هوش م�
   assert.equal(CATEGORIES[3].id, 'coding');
 });
 
-test('filterProjects matches all 21 projects by category and Persian/English queries', () => {
-  assert.equal(filterProjects(PROJECTS, 'all', '').length, 21);
-  assert.equal(filterProjects(PROJECTS, 'ai', '').length, 2);
-  assert.equal(filterProjects(PROJECTS, 'coding', '').length, 1);
+test('filterProjects matches all 32 projects by category and Persian/English queries', () => {
+  assert.equal(filterProjects(PROJECTS, 'all', '').length, 32);
+  assert.equal(filterProjects(PROJECTS, 'ai', '').length, 5);
+  assert.equal(filterProjects(PROJECTS, 'coding', '').length, 3);
   assert.equal(filterProjects(PROJECTS, 'engineering', '').length, 3);
-  assert.equal(filterProjects(PROJECTS, 'science-research', '').length, 10);
-  assert.equal(filterProjects(PROJECTS, 'medical-bio', '').length, 4);
-  assert.equal(filterProjects(PROJECTS, 'art-design', '').length, 1);
+  assert.equal(filterProjects(PROJECTS, 'science-research', '').length, 13);
+  assert.equal(filterProjects(PROJECTS, 'medical-bio', '').length, 6);
+  assert.equal(filterProjects(PROJECTS, 'art-design', '').length, 2);
 
   for (const query of ['میتراکس', 'Mitrax', 'دستیار']) {
     const results = filterProjects(PROJECTS, 'all', query);
@@ -466,6 +598,76 @@ test('filterProjects matches all 21 projects by category and Persian/English que
     const results = filterProjects(PROJECTS, 'all', query);
     assert.equal(results.length, 1, `Expected query "${query}" to match Smart Home Energy`);
     assert.equal(results[0].id, 'smart-home-energy');
+  }
+
+  for (const query of ['رستا معینی', 'قلاب‌بافی', 'عروسک‌بافی', 'دست‌سازه‌های فانتزی']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Fantasy Crochet Crafts`);
+    assert.equal(results[0].id, 'fantasy-crochet-crafts');
+  }
+
+  for (const query of ['جدول تناوبی', 'آوینا خفاجیان', 'هلینا ادهمی', 'عناصر شیمیایی']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Smart Periodic Table`);
+    assert.equal(results[0].id, 'smart-periodic-table');
+  }
+
+  for (const query of ['ارگ جادو و دانش', 'رونیکا طیبی', 'بازی آموزشی']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Citadel of Magic & Knowledge`);
+    assert.equal(results[0].id, 'citadel-of-magic-knowledge');
+  }
+
+  for (const query of ['ام آر آی', 'سی تی اسکن', 'رزا فرمانی', 'فاطمه شیبانی', 'پرنا فخرایی', 'PHP']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Brain MRI & CT Analyzer`);
+    assert.equal(results[0].id, 'brain-mri-ct-analyzer');
+  }
+
+  for (const query of ['اوین سلطانی', 'ویژگی‌های عقاب', 'عقاب']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Eagle Characteristics`);
+    assert.equal(results[0].id, 'eagle-characteristics');
+  }
+
+  for (const query of ['دانیال ودیعه صفت شیرازی', 'بلدرچین', 'زندگی بلدرچین']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Quail Life`);
+    assert.equal(results[0].id, 'quail-life');
+  }
+
+  for (const query of ['ماهان فلامک', 'فلفل‌های فراری', 'فلفل سیاه', 'کشش سطحی']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Escaping Pepper`);
+    assert.equal(results[0].id, 'escaping-pepper');
+  }
+
+  for (const query of ['مدیسا رخشان', 'شب و روز', 'چرخش زمین']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Day and Night`);
+    assert.equal(results[0].id, 'day-and-night');
+  }
+
+  for (const query of ['هومان سیروس', 'هرمان سیروس', 'زحل', 'عطارد']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Solar System Kids`);
+    assert.equal(results[0].id, 'solar-system-kids');
+  }
+  assert.ok(
+    filterProjects(PROJECTS, 'all', 'منظومه شمسی').some((p) => p.id === 'solar-system-kids'),
+    'Expected query "منظومه شمسی" to include Solar System Kids',
+  );
+
+  for (const query of ['ماهان فاموری', 'یاسین هنر', 'رهام آقابیگی', 'صدای اصیل']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Persian Voice Podcast`);
+    assert.equal(results[0].id, 'persian-voice-podcast');
+  }
+
+  for (const query of ['CipherLab Pro', 'طاها ظهرابی', 'XOR', 'AES']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match CipherLab Pro`);
+    assert.equal(results[0].id, 'cipherlab-pro');
   }
 });
 
@@ -607,15 +809,15 @@ test('isAndroidUserAgent and shouldShowAndroidTouchTip target Android devices ac
   assert.equal(shouldShowAndroidTouchTip(desktopChrome, '?android=1'), true);
 });
 
-test('GRADE_LEVELS separates kindergarten-elementary (5) and secondary (16) stages accurately', () => {
+test('GRADE_LEVELS separates kindergarten-elementary (10) and secondary (22) stages accurately', () => {
   assert.deepEqual(
     GRADE_LEVELS.map((g) => g.label.fa),
     ['همه مقاطع', 'کودکستان و ابتدایی', 'متوسطه'],
   );
-  assert.equal(filterProjects(PROJECTS, 'all', '', 'all').length, 21);
+  assert.equal(filterProjects(PROJECTS, 'all', '', 'all').length, 32);
 
   const secondaryResults = filterProjects(PROJECTS, 'all', '', 'secondary');
-  assert.equal(secondaryResults.length, 16);
+  assert.equal(secondaryResults.length, 22);
   assert.deepEqual(
     secondaryResults.map((p) => p.slug),
     [
@@ -635,13 +837,30 @@ test('GRADE_LEVELS separates kindergarten-elementary (5) and secondary (16) stag
       'liquid-density',
       'nexus',
       'smart-home-energy',
+      'fantasy-crochet-crafts',
+      'smart-periodic-table',
+      'citadel-of-magic-knowledge',
+      'brain-mri-ct-analyzer',
+      'persian-voice-podcast',
+      'cipherlab-pro',
     ],
   );
 
   const elementaryResults = filterProjects(PROJECTS, 'all', '', 'kindergarten-elementary');
-  assert.equal(elementaryResults.length, 5);
+  assert.equal(elementaryResults.length, 10);
   assert.deepEqual(
     elementaryResults.map((p) => p.slug),
-    ['new-horizons', 'yeast-bubble', 'red-cabbage', 'fiery-rocket', 'ear-anatomy'],
+    [
+      'new-horizons',
+      'yeast-bubble',
+      'red-cabbage',
+      'fiery-rocket',
+      'ear-anatomy',
+      'eagle-characteristics',
+      'quail-life',
+      'escaping-pepper',
+      'day-and-night',
+      'solar-system-kids',
+    ],
   );
 });

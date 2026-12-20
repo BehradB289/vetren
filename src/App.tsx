@@ -48,6 +48,17 @@ import { PlantDoctorCard } from './components/projects/PlantDoctorCard';
 import { LiquidDensityCard } from './components/projects/LiquidDensityCard';
 import { NexusCard } from './components/projects/NexusCard';
 import { SmartHomeEnergyCard } from './components/projects/SmartHomeEnergyCard';
+import { FantasyCrochetCard } from './components/projects/FantasyCrochetCard';
+import { SmartPeriodicTableCard } from './components/projects/SmartPeriodicTableCard';
+import { CitadelGameCard } from './components/projects/CitadelGameCard';
+import { BrainMriAnalyzerCard } from './components/projects/BrainMriAnalyzerCard';
+import { EagleCharacteristicsCard } from './components/projects/EagleCharacteristicsCard';
+import { QuailLifeCard } from './components/projects/QuailLifeCard';
+import { EscapingPepperCard } from './components/projects/EscapingPepperCard';
+import { DayAndNightCard } from './components/projects/DayAndNightCard';
+import { SolarSystemKidsCard } from './components/projects/SolarSystemKidsCard';
+import { PersianVoicePodcastCard } from './components/projects/PersianVoicePodcastCard';
+import { CipherLabProCard } from './components/projects/CipherLabProCard';
 import { CustomCursor } from './components/CustomCursor';
 
 function shouldSkipPreloader(): boolean {
@@ -272,6 +283,59 @@ export default function App() {
                   return (
                     <SmartHomeEnergyCard project={project} onOpen={onOpen} />
                   );
+                }
+                if (project.slug === 'fantasy-crochet-crafts') {
+                  return (
+                    <FantasyCrochetCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'smart-periodic-table') {
+                  return (
+                    <SmartPeriodicTableCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'citadel-of-magic-knowledge') {
+                  return <CitadelGameCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'brain-mri-ct-analyzer') {
+                  return (
+                    <BrainMriAnalyzerCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'eagle-characteristics') {
+                  return (
+                    <EagleCharacteristicsCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'quail-life') {
+                  return <QuailLifeCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'escaping-pepper') {
+                  return (
+                    <EscapingPepperCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'day-and-night') {
+                  return <DayAndNightCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'solar-system-kids') {
+                  return (
+                    <SolarSystemKidsCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'persian-voice-podcast') {
+                  return (
+                    <PersianVoicePodcastCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'cipherlab-pro') {
+                  return <CipherLabProCard project={project} onOpen={onOpen} />;
                 }
                 return null;
               }}
