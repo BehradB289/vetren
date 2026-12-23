@@ -107,7 +107,7 @@ export const PROJECTS: ProjectItem[] = [
         copyValue: '09929782732',
       },
     ],
-    mediaTabs: ['preview', 'video'],
+    mediaTabs: ['preview'],
     previewTabLabel: 'پیش‌نمایش زنده',
     theme: {
       id: 'mitrax-obsidian-blue',
@@ -2833,6 +2833,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     contactLinks: [],
     mediaTabs: ['gallery'],
+    gallerySlots: 5,
     theme: {
       id: 'crochet-warm-yarn',
       rimGradient:
@@ -4139,6 +4140,2240 @@ export const PROJECTS: ProjectItem[] = [
       contactCopiedBtnClass:
         'border-emerald-400/60 bg-emerald-500/22 text-emerald-50 shadow-[0_0_16px_rgba(16,185,129,0.24)]',
       scrollbarClass: 'project-scroll-cipherlab',
+    },
+  },
+  {
+    id: 'nasa-asteroid-search',
+    slug: 'nasa-asteroid-search',
+    title: 'پویش سیارکی ناسا — کشف جرم مشکوک به سیارک',
+    subtitle: 'گامی در مسیر شناخت جهان — همکاری علمی در کمپین بین‌المللی IASC',
+    category: 'science-research',
+    categoryLabel: 'علمی و پژوهشی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'نجوم رصدی · IASC',
+    span: '2x2',
+    author:
+      'رزا فرمانی، مرسانا اینالو، مبینا حمیدی‌پور، الیانا سالاری، ساینا رحمانی، ترمه رعنایی و فاطیما صفوی',
+    tags: [
+      'پویش سیارکی ناسا',
+      'پویش سیارکی',
+      'ناسا',
+      'NASA',
+      'IASC',
+      'AsteroidHunter',
+      'سیارک',
+      'نجوم رصدی',
+      'همکاری علمی بین‌المللی',
+      'تلسکوپ روباتیک',
+      'رزا فرمانی',
+      'مرسانا اینالو',
+      'مبینا حمیدی‌پور',
+      'مبینا حمیدی پور',
+      'الیانا سالاری',
+      'ساینا رحمانی',
+      'ترمه رعنایی',
+      'فاطیما صفوی',
+      'دبیرستان دخترانه علوم پزشکی شیراز',
+      'پایه هشتم و نهم',
+    ],
+    detailHeading:
+      'کشف و ثبت یک جرم مشکوک به سیارک به نام مجتمع آموزشی علوم پزشکی شیراز در کمپین پویش سیارکی ناسا',
+    detailHook: 'گامی در مسیر شناخت جهان',
+    overviewParagraphs: [
+      'پروژه جست‌وجوی سیارکی ناسا یک برنامه علمی و آموزشی بین‌المللی است که با همکاری مؤسسه بین‌المللی جست‌وجوی نجوم (IASC) برگزار می‌شود و فرصتی را برای دانش‌آموزان فراهم می‌کند تا در یک فعالیت پژوهشی واقعی در حوزه نجوم مشارکت داشته باشند. در این پروژه، شرکت‌کنندگان با استفاده از نرم‌افزار تخصصی AsteroidHunter و تحلیل تصاویر تهیه‌شده توسط تلسکوپ‌های روباتیک، به بررسی میدان‌های ستاره‌ای می‌پردازند و تلاش می‌کنند اجرام متحرک احتمالی از جمله سیارک‌ها را شناسایی کنند. داده‌های شناسایی‌شده پس از تحلیل و بررسی، برای ارزیابی و تأیید به مراجع علمی مربوط ارسال می‌شوند.',
+      'در این برنامه، ۷ نفر از دانش‌آموزان دبیرستان دخترانه علوم پزشکی شیراز در قالب یک تیم پژوهشی شرکت کردند و ضمن آموزش مبانی شناسایی اجرام منظومه شمسی، با روش تحلیل تصاویر نجومی، ثبت داده‌ها و فرایند گزارش‌دهی علمی آشنا شدند.',
+      'دستاورد پروژه: این گروه موفق به شناسایی و ثبت یک جرم مشکوک به سیارک به نام مجتمع آموزشی علوم پزشکی شیراز شد که مورد تأیید اولیه کمپین پویش سیارکی ناسا قرار گرفت. همچنین برای هر هفت دانش‌آموز، گواهی رسمی شرکت در کمپین از سوی مؤسسه IASC صادر شد.',
+    ],
+    highlights: [
+      {
+        id: 'nas-campaign',
+        title: 'مشارکت ۷ دانش‌آموز در کمپین ناسا',
+        description:
+          'مشارکت تیم پژوهشی ۷ نفره دبیرستان دخترانه علوم پزشکی شیراز در کمپین بین‌المللی جست‌وجوی سیارک ناسا (IASC).',
+        icon: 'planet',
+      },
+      {
+        id: 'nas-real-data',
+        title: 'کار با تصاویر واقعی تلسکوپ‌های روباتیک',
+        description:
+          'بررسی میدان‌های ستاره‌ای و تحلیل داده‌ها و تصاویر واقعی نجومی ثبت‌شده توسط تلسکوپ‌های رصدی.',
+        icon: 'telescope',
+      },
+      {
+        id: 'nas-software',
+        title: 'نرم‌افزار تخصصی AsteroidHunter',
+        description:
+          'آموزش و به‌کارگیری نرم‌افزار تخصصی AsteroidHunter برای کشف و پایش اجرام متحرک در آسمان شب.',
+        icon: 'scanEye',
+      },
+      {
+        id: 'nas-astrometry',
+        title: 'اندازه‌گیری موقعیت و حرکت اجرام',
+        description:
+          'کسب تجربه عملی در تحلیل تصاویر نجومی، اندازه‌گیری موقعیت اجرام و بررسی حرکت آن‌ها میان فریم‌های متوالی.',
+        icon: 'orbit',
+      },
+      {
+        id: 'nas-discovery',
+        title: 'ثبت آشکارسازی مقدماتی سیارک',
+        description:
+          'شناسایی و ثبت یک جرم مشکوک به سیارک به نام مجتمع آموزشی علوم پزشکی شیراز با تأیید اولیه کمپین ناسا.',
+        icon: 'trophy',
+      },
+      {
+        id: 'nas-certificates',
+        title: 'صدور گواهی بین‌المللی IASC',
+        description:
+          'دریافت گواهی رسمی مشارکت در کمپین پویش سیارکی از سوی مؤسسه بین‌المللی IASC برای هر هفت دانش‌آموز.',
+        icon: 'sparkles',
+      },
+    ],
+    capabilities: [
+      'پویش سیارکی',
+      'IASC',
+      'نجوم رصدی',
+      'همکاری علمی بین‌المللی',
+      'AsteroidHunter',
+      'تحلیل تصاویر نجومی',
+    ],
+    creator: {
+      fullName:
+        'رزا فرمانی، مرسانا اینالو، مبینا حمیدی‌پور، الیانا سالاری، ساینا رحمانی، ترمه رعنایی و فاطیما صفوی',
+      monogram: 'ر',
+      gradeAndMajor: 'پایه هشتم و نهم — دبیرستان دخترانه علوم پزشکی شیراز',
+      festivalSection: 'علمی و پژوهشی',
+      role: 'تیم پژوهشی ۷ نفره پویش سیارکی ناسا',
+      bio: 'علاقه‌مند به پژوهش در حوزه نجوم و مشارکت در پروژه‌های علمی بین‌المللی هستیم.',
+    },
+    contactLinks: [],
+    mediaTabs: ['gallery'],
+    gallerySlots: 5,
+    theme: {
+      id: 'nasa-asteroid-cobalt',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #38BDF8 26%, #F59E0B 54%, #6366F1 82%, transparent 96%)',
+      primaryHex: '#38BDF8',
+      secondaryHex: '#F59E0B',
+      modalSurfaceClass:
+        'border-sky-400/24 bg-[#050914]/97 shadow-[0_32px_95px_rgba(2,6,18,0.94),0_0_54px_rgba(56,189,248,0.16),0_0_32px_rgba(245,158,11,0.12)]',
+      modalHeaderClass: 'bg-[#050914]/94',
+      badgeClass:
+        'border-sky-400/38 bg-sky-500/16 text-sky-100 shadow-[0_0_12px_rgba(56,189,248,0.2)]',
+      closeButtonClass:
+        'hover:border-amber-400/50 hover:bg-amber-500/14 focus-visible:ring-sky-400/75',
+      hookTextClass: 'text-amber-300',
+      highlightCardClass:
+        'border-sky-300/[0.11] bg-[#0B1224]/86 hover:border-amber-400/42',
+      highlightIconBoxClass: 'border-sky-400/26 bg-sky-500/[0.1]',
+      creatorCardClass:
+        'border-sky-400/22 bg-gradient-to-b from-[#0C1428]/95 to-[#050914]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(56,189,248,0.34) 0%, rgba(245,158,11,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-sky-400/50 bg-gradient-to-br from-[#0B2948] to-[#3B2609] shadow-[0_10px_28px_rgba(56,189,248,0.24)]',
+      metaIconPrimaryClass: 'text-sky-300',
+      metaIconSecondaryClass: 'text-amber-300',
+      activeTabClass:
+        'border-sky-400/52 bg-gradient-to-l from-sky-500/30 via-amber-500/20 to-indigo-500/22 shadow-[0_0_22px_rgba(56,189,248,0.24)]',
+      videoEmptyClass:
+        'border-sky-400/24 bg-gradient-to-b from-[#091224] to-[#03050C]',
+      videoIconBoxClass:
+        'border-sky-400/38 bg-sky-500/15 text-sky-200 shadow-[0_0_26px_rgba(56,189,248,0.22)]',
+      videoPathBadgeClass: 'border-amber-400/32 text-amber-200',
+      contactCardClass:
+        'border-sky-300/[0.12] bg-[#0A1122]/90 hover:border-sky-400/52 hover:bg-sky-500/[0.09] hover:shadow-[0_0_26px_rgba(56,189,248,0.2)]',
+      contactIconBoxClass:
+        'border-amber-400/25 bg-[#03050C]/80 text-sky-300',
+      contactCopyBtnClass:
+        'border-sky-300/[0.14] bg-[#03050C]/80 text-sky-100/80 hover:border-sky-400/48 hover:bg-sky-500/16 hover:text-sky-100 focus-visible:ring-sky-400/75',
+      contactCopiedBtnClass:
+        'border-sky-400/60 bg-sky-500/22 text-sky-50 shadow-[0_0_16px_rgba(56,189,248,0.24)]',
+      scrollbarClass: 'project-scroll-asteroid',
+    },
+  },
+  {
+    id: 'pangolin-life',
+    slug: 'pangolin-life',
+    title: 'آشنایی با زندگی پانگولین',
+    subtitle:
+      'سفری شگفت‌انگیز به دنیای پستاندار زره‌پوش طبیعت؛ از فلس‌های محافظ تا نقش آن در اکوسیستم',
+    category: 'medical-bio',
+    categoryLabel: 'پزشکی و زیست',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'جانورشناسی کودکستان',
+    span: '2x2',
+    author: 'دلسا دلدار',
+    tags: [
+      'آشنایی با زندگی پانگولین',
+      'پانگولین',
+      'زندگی پانگولین',
+      'دلسا دلدار',
+      'کودکستان',
+      'جانورشناسی',
+      'پزشکی و زیست',
+      'حیات‌وحش',
+      'حیات وحش',
+      'طبیعت',
+    ],
+    detailHeading: 'آشنایی با زندگی پانگولین',
+    detailHook:
+      'سفری شگفت‌انگیز به دنیای پستاندار زره‌پوش طبیعت؛ از فلس‌های محافظ تا نقش آن در اکوسیستم',
+    overviewParagraphs: [
+      'این طرح کودکستانی به معرفی پانگولین، یکی از شگفت‌انگیزترین پستانداران جهان، می‌پردازد. نوآموز در قالب ویدیوی آموزشی ویژگی‌های ظاهری خاص این جانور از جمله پوشش فلس‌دار مقاوم و شیوه زندگی آن در طبیعت را به‌زبانی ساده و کودکانه معرفی می‌کند.',
+      'آشنایی با نوع تغذیه، رفتار دفاعی منحصر‌به‌فرد (گلوله شدن هنگام خطر) و اهمیت حفاظت از گونه‌های نادر حیات‌وحش، حس کنجکاوی و دوستی با طبیعت را در کودکان تقویت می‌کند.',
+    ],
+    highlights: [
+      {
+        id: 'pg-scales',
+        title: 'زره طبیعی از فلس‌های کراتینی',
+        description:
+          'پانگولین تنها پستانداری است که بدنش با فلس‌های منظم و محافظ پوشیده شده است.',
+        icon: 'shield',
+      },
+      {
+        id: 'pg-defense',
+        title: 'دفاع هوشمندانه به شکل توپ',
+        description:
+          'هنگام احساس خطر به‌سرعت خود را مانند یک توپ محکم جمع می‌کند تا از خود محافظت نماید.',
+        icon: 'orbit',
+      },
+      {
+        id: 'pg-diet',
+        title: 'نقش مفید در تعادل طبیعت',
+        description:
+          'با تغذیه از مورچه‌ها و موریانه‌ها به حفظ سلامت جنگل‌ها و خاک کمک می‌کند.',
+        icon: 'leaf',
+      },
+      {
+        id: 'pg-conservation',
+        title: 'حفاظت از گونه‌های نادر',
+        description:
+          'ترویج مهربانی با حیوانات و آشنایی کودکان با ضرورت مراقبت از حیات‌وحش.',
+        icon: 'sparkles',
+      },
+    ],
+    capabilities: [
+      'پانگولین',
+      'جانورشناسی کودکستان',
+      'حیات‌وحش',
+      'محیط‌زیست',
+      'ویدیوی آموزشی',
+    ],
+    creator: {
+      fullName: 'دلسا دلدار',
+      monogram: 'د',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'پزشکی و زیست',
+      role: 'ارائه‌دهنده طرح کودکستان',
+      bio: 'نوآموز کودکستان و علاقه‌مند به شناخت حیوانات شگفت‌انگیز و دنیای طبیعت.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'pangolin-amber-terra',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #F59E0B 28%, #84CC16 58%, #FBBF24 84%, transparent 96%)',
+      primaryHex: '#F59E0B',
+      secondaryHex: '#84CC16',
+      modalSurfaceClass:
+        'border-amber-400/24 bg-[#0E0B07]/97 shadow-[0_32px_95px_rgba(12,8,4,0.94),0_0_54px_rgba(245,158,11,0.16),0_0_32px_rgba(132,204,22,0.12)]',
+      modalHeaderClass: 'bg-[#0E0B07]/94',
+      badgeClass:
+        'border-amber-400/38 bg-amber-500/16 text-amber-100 shadow-[0_0_12px_rgba(245,158,11,0.2)]',
+      closeButtonClass:
+        'hover:border-lime-400/50 hover:bg-lime-500/14 focus-visible:ring-amber-400/75',
+      hookTextClass: 'text-lime-300',
+      highlightCardClass:
+        'border-amber-300/[0.11] bg-[#18120B]/86 hover:border-lime-400/42',
+      highlightIconBoxClass: 'border-amber-400/26 bg-amber-500/[0.1]',
+      creatorCardClass:
+        'border-amber-400/22 bg-gradient-to-b from-[#1A140C]/95 to-[#0E0B07]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(245,158,11,0.34) 0%, rgba(132,204,22,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-amber-400/50 bg-gradient-to-br from-[#3D2708] to-[#1D310B] shadow-[0_10px_28px_rgba(245,158,11,0.24)]',
+      metaIconPrimaryClass: 'text-amber-300',
+      metaIconSecondaryClass: 'text-lime-300',
+      activeTabClass:
+        'border-amber-400/52 bg-gradient-to-l from-amber-500/30 via-lime-500/20 to-yellow-500/22 shadow-[0_0_22px_rgba(245,158,11,0.24)]',
+      videoEmptyClass:
+        'border-amber-400/24 bg-gradient-to-b from-[#16110A] to-[#080604]',
+      videoIconBoxClass:
+        'border-amber-400/38 bg-amber-500/15 text-amber-200 shadow-[0_0_26px_rgba(245,158,11,0.22)]',
+      videoPathBadgeClass: 'border-lime-400/32 text-lime-200',
+      contactCardClass:
+        'border-amber-300/[0.12] bg-[#16100A]/90 hover:border-amber-400/52 hover:bg-amber-500/[0.09]',
+      contactIconBoxClass:
+        'border-lime-400/25 bg-[#080604]/80 text-amber-300',
+      contactCopyBtnClass:
+        'border-amber-300/[0.14] bg-[#080604]/80 text-amber-100/80 hover:border-amber-400/48 hover:bg-amber-500/16',
+      contactCopiedBtnClass:
+        'border-amber-400/60 bg-amber-500/22 text-amber-50',
+      scrollbarClass: 'project-scroll-pangolin',
+    },
+  },
+  {
+    id: 'recycled-science-inventions',
+    slug: 'recycled-science-inventions',
+    title: 'دست‌ساخته‌های علمی با مواد بازیافتی',
+    subtitle:
+      'ساخت وسایل کاربردی مانند بادسنج، زیبابین، تلفن بی‌سیم و دوربین زیردریایی با مواد بازیافتی',
+    category: 'science-research',
+    categoryLabel: 'علمی و پژوهشی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'خلاقیت علمی کودکستان',
+    span: '2x2',
+    author: 'آوینا حیدرزاده و ویانا حیدرزاده',
+    tags: [
+      'دست‌ساخته‌های علمی',
+      'دست ساخته های علمی',
+      'مواد بازیافتی',
+      'آوینا حیدرزاده',
+      'ویانا حیدرزاده',
+      'آوینا و ویانا حیدرزاده',
+      'بادسنج',
+      'زیبابین',
+      'تلفن بی‌سیم',
+      'تلفن بی سیمی',
+      'دوربین زیردریایی',
+      'پریسکوپ',
+      'لیوان یکبار مصرف',
+      'لوله پولیکا',
+      'کودکستان',
+    ],
+    detailHeading: 'دست‌ساخته‌های علمی با مواد بازیافتی',
+    detailHook:
+      'تبدیل لیوان یک‌بارمصرف، لوله پولیکا و مواد بازیافتی به ابزارهای علمی کاربردی',
+    overviewParagraphs: [
+      'نوآموزان در این ویدیو نشان می‌دهند که چگونه با مواد بازیافتی ساده مانند لیوان یک‌بارمصرف، لوله پولیکا و وسایل در دسترس می‌توان وسایل علمی و کاربردی شگفت‌انگیزی ساخت.',
+      'در این مجموعه خلاقانه، ابزارهای متنوعی از جمله بادسنج، زیبابین، تلفن بی‌سیمی و دوربین زیردریایی ساخته شده و کاربرد علمی هر یک به‌صورت عملی و جذاب نمایش داده می‌شود.',
+    ],
+    highlights: [
+      {
+        id: 'rsi-anemometer',
+        title: 'بادسنج دست‌ساز',
+        description:
+          'ساخت بادسنج با لیوان‌های یک‌بارمصرف برای مشاهده حرکت باد و سرعت چرخش در برابر جریان هوا.',
+        icon: 'wind',
+      },
+      {
+        id: 'rsi-kaleidoscope',
+        title: 'زیبابین (کالیدوسکوپ)',
+        description:
+          'آشنایی کودکانه با بازتاب نور، تقارن و ساخت نقش‌های رنگارنگ هندسی.',
+        icon: 'sparkles',
+      },
+      {
+        id: 'rsi-phone',
+        title: 'تلفن بی‌سیمی دست‌ساز',
+        description:
+          'تجربه ساده انتقال صدا و ارتعاش از طریق لیوان‌های بازیافتی و بازی علمی گروهی.',
+        icon: 'radio',
+      },
+      {
+        id: 'rsi-periscope',
+        title: 'دوربین زیردریایی (پریسکوپ)',
+        description:
+          'ساخت دوربین زیردریایی با لوله پولیکا و آینه برای دیدن اجسام پشت موانع با بازتاب نور.',
+        icon: 'eye',
+      },
+    ],
+    capabilities: [
+      'مواد بازیافتی',
+      'بادسنج',
+      'زیبابین',
+      'تلفن دست‌ساز',
+      'دوربین زیردریایی',
+      'کودکستان',
+    ],
+    creator: {
+      fullName: 'آوینا حیدرزاده و ویانا حیدرزاده',
+      monogram: 'آ',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'علمی و پژوهشی',
+      role: 'سازندگان دست‌ساخته‌های علمی',
+      bio: 'نوآموزان خلاق کودکستان و علاقه‌مند به ساخت وسایل علمی کاربردی با مواد بازیافتی.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'recycled-teal-lime',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #10B981 26%, #FBBF24 54%, #2DD4BF 82%, transparent 96%)',
+      primaryHex: '#10B981',
+      secondaryHex: '#FBBF24',
+      modalSurfaceClass:
+        'border-emerald-400/24 bg-[#050E0D]/97 shadow-[0_32px_95px_rgba(2,12,10,0.94),0_0_54px_rgba(16,185,129,0.16),0_0_32px_rgba(251,191,36,0.12)]',
+      modalHeaderClass: 'bg-[#050E0D]/94',
+      badgeClass:
+        'border-emerald-400/38 bg-emerald-500/16 text-emerald-100 shadow-[0_0_12px_rgba(16,185,129,0.2)]',
+      closeButtonClass:
+        'hover:border-amber-400/50 hover:bg-amber-500/14 focus-visible:ring-emerald-400/75',
+      hookTextClass: 'text-amber-300',
+      highlightCardClass:
+        'border-emerald-300/[0.11] bg-[#0B1917]/86 hover:border-amber-400/42',
+      highlightIconBoxClass: 'border-emerald-400/26 bg-emerald-500/[0.1]',
+      creatorCardClass:
+        'border-emerald-400/22 bg-gradient-to-b from-[#0C1C1A]/95 to-[#050E0D]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(16,185,129,0.34) 0%, rgba(251,191,36,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-emerald-400/50 bg-gradient-to-br from-[#0A3429] to-[#3B2A09] shadow-[0_10px_28px_rgba(16,185,129,0.24)]',
+      metaIconPrimaryClass: 'text-emerald-300',
+      metaIconSecondaryClass: 'text-amber-300',
+      activeTabClass:
+        'border-emerald-400/52 bg-gradient-to-l from-emerald-500/30 via-amber-500/20 to-teal-500/22 shadow-[0_0_22px_rgba(16,185,129,0.24)]',
+      videoEmptyClass:
+        'border-emerald-400/24 bg-gradient-to-b from-[#081715] to-[#030808]',
+      videoIconBoxClass:
+        'border-emerald-400/38 bg-emerald-500/15 text-emerald-200 shadow-[0_0_26px_rgba(16,185,129,0.22)]',
+      videoPathBadgeClass: 'border-amber-400/32 text-amber-200',
+      contactCardClass:
+        'border-emerald-300/[0.12] bg-[#091614]/90 hover:border-emerald-400/52 hover:bg-emerald-500/[0.09]',
+      contactIconBoxClass:
+        'border-amber-400/25 bg-[#030808]/80 text-emerald-300',
+      contactCopyBtnClass:
+        'border-emerald-300/[0.14] bg-[#030808]/80 text-emerald-100/80 hover:border-emerald-400/48 hover:bg-emerald-500/16',
+      contactCopiedBtnClass:
+        'border-emerald-400/60 bg-emerald-500/22 text-emerald-50',
+      scrollbarClass: 'project-scroll-recycled',
+    },
+  },
+  {
+    id: 'canary-life',
+    slug: 'canary-life',
+    title: 'آشنایی با زندگی قناری',
+    subtitle:
+      'آشنایی با پرنده خوش‌آواز طبیعت؛ از رنگ‌های درخشان و آواز دل‌نشین تا تغذیه و مراقبت',
+    category: 'medical-bio',
+    categoryLabel: 'پزشکی و زیست',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'زیست‌شناسی کودکستان',
+    span: '2x2',
+    author: 'الارا هدایت',
+    tags: [
+      'آشنایی با زندگی قناری',
+      'قناری',
+      'زندگی قناری',
+      'الارا هدایت',
+      'کودکستان',
+      'پرندگان',
+      'پزشکی و زیست',
+      'طبیعت',
+    ],
+    detailHeading: 'آشنایی با زندگی قناری',
+    detailHook:
+      'آشنایی با پرنده خوش‌آواز طبیعت؛ از رنگ‌های درخشان و آواز دل‌نشین تا تغذیه و مراقبت',
+    overviewParagraphs: [
+      'در این طرح کودکستانی، نوآموز با پرنده کوچک و خوش‌آواز قناری آشنا می‌شود و در قالب ویدیوی آموزشی ویژگی‌های جالب آن از جمله رنگ‌های زیبا، آوازخوانی دل‌نشین، نحوه لانه‌سازی و تغذیه این پرنده را معرفی می‌کند.',
+      'این ارائه کودکانه با هدف پرورش حس مسئولیت‌پذیری، مهربانی با پرندگان و شناخت بیشتر دنیای جانداران پیرامون آماده شده است.',
+    ],
+    highlights: [
+      {
+        id: 'cn-song',
+        title: 'پرنده خوش‌آواز و پرانرژی',
+        description:
+          'قناری به دلیل صدای لطیف و آوازخوانی دل‌نشین یکی از محبوب‌ترین پرندگان آوازخوان است.',
+        icon: 'audio',
+      },
+      {
+        id: 'cn-colors',
+        title: 'تنوع رنگ پرها',
+        description:
+          'آشنایی با پرهای درخشان زرد، نارنجی و سفید قناری و زیبایی‌های ظاهری این پرنده کوچک.',
+        icon: 'palette',
+      },
+      {
+        id: 'cn-care',
+        title: 'تغذیه سالم و نگهداری',
+        description:
+          'شناخت دانه‌ها، میوه‌ها و آب تمیز به‌عنوان نیازهای روزانه برای سلامت و شادابی قناری.',
+        icon: 'sprout',
+      },
+      {
+        id: 'cn-nature',
+        title: 'دوستی با پرندگان',
+        description:
+          'آموزش رفتار مهربانانه و مراقبت درست از حیوانات و پرندگان خانگی به زبان کودکانه.',
+        icon: 'sparkles',
+      },
+    ],
+    capabilities: [
+      'قناری',
+      'پرندگان آوازخوان',
+      'زیست‌شناسی کودکستان',
+      'مهربانی با حیوانات',
+      'ویدیوی آموزشی',
+    ],
+    creator: {
+      fullName: 'الارا هدایت',
+      monogram: 'ا',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'پزشکی و زیست',
+      role: 'ارائه‌دهنده طرح کودکستان',
+      bio: 'نوآموز کودکستان و علاقه‌مند به دنیای پرندگان، آواز طبیعت و شناخت حیوانات.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'canary-sunlit-gold',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #FACC15 28%, #4ADE80 58%, #FEF08A 84%, transparent 96%)',
+      primaryHex: '#FACC15',
+      secondaryHex: '#4ADE80',
+      modalSurfaceClass:
+        'border-yellow-400/24 bg-[#0E0D06]/97 shadow-[0_32px_95px_rgba(12,11,4,0.94),0_0_54px_rgba(250,204,21,0.16),0_0_32px_rgba(74,222,128,0.12)]',
+      modalHeaderClass: 'bg-[#0E0D06]/94',
+      badgeClass:
+        'border-yellow-400/38 bg-yellow-500/16 text-yellow-100 shadow-[0_0_12px_rgba(250,204,21,0.2)]',
+      closeButtonClass:
+        'hover:border-green-400/50 hover:bg-green-500/14 focus-visible:ring-yellow-400/75',
+      hookTextClass: 'text-green-300',
+      highlightCardClass:
+        'border-yellow-300/[0.11] bg-[#18160A]/86 hover:border-green-400/42',
+      highlightIconBoxClass: 'border-yellow-400/26 bg-yellow-500/[0.1]',
+      creatorCardClass:
+        'border-yellow-400/22 bg-gradient-to-b from-[#1B190C]/95 to-[#0E0D06]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(250,204,21,0.34) 0%, rgba(74,222,128,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-yellow-400/50 bg-gradient-to-br from-[#3D3507] to-[#11331D] shadow-[0_10px_28px_rgba(250,204,21,0.24)]',
+      metaIconPrimaryClass: 'text-yellow-300',
+      metaIconSecondaryClass: 'text-green-300',
+      activeTabClass:
+        'border-yellow-400/52 bg-gradient-to-l from-yellow-500/30 via-green-500/20 to-amber-500/22 shadow-[0_0_22px_rgba(250,204,21,0.24)]',
+      videoEmptyClass:
+        'border-yellow-400/24 bg-gradient-to-b from-[#16150A] to-[#080804]',
+      videoIconBoxClass:
+        'border-yellow-400/38 bg-yellow-500/15 text-yellow-200 shadow-[0_0_26px_rgba(250,204,21,0.22)]',
+      videoPathBadgeClass: 'border-green-400/32 text-green-200',
+      contactCardClass:
+        'border-yellow-300/[0.12] bg-[#16140A]/90 hover:border-yellow-400/52 hover:bg-yellow-500/[0.09]',
+      contactIconBoxClass:
+        'border-green-400/25 bg-[#080804]/80 text-yellow-300',
+      contactCopyBtnClass:
+        'border-yellow-300/[0.14] bg-[#080804]/80 text-yellow-100/80 hover:border-yellow-400/48 hover:bg-yellow-500/16',
+      contactCopiedBtnClass:
+        'border-yellow-400/60 bg-yellow-500/22 text-yellow-50',
+      scrollbarClass: 'project-scroll-canary',
+    },
+  },
+  {
+    id: 'pneumatic-crane-kids',
+    slug: 'pneumatic-crane-kids',
+    title: 'دست‌ساخته علمی — جرثقیل بادی',
+    subtitle:
+      'ساخت جرثقیل با سرنگ، کارتن و مواد بازیافتی که با فشار هوای داخل سرنگ بالا و پایین می‌شود',
+    category: 'engineering',
+    categoryLabel: 'فنی و مهندسی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'دست‌ساخته علمی کودکستان',
+    span: '2x2',
+    author: 'آبتین بهروزی',
+    tags: [
+      'دست‌ساخته علمی',
+      'دست ساخته علمی',
+      'جرثقیل',
+      'جرثقیل بادی',
+      'آبتین بهروزی',
+      'سرنگ',
+      'فشار هوا',
+      'کارتن',
+      'مواد بازیافتی',
+      'پنوماتیک',
+      'کودکستان',
+      'فنی و مهندسی',
+    ],
+    detailHeading: 'دست‌ساخته علمی — جرثقیل بادی با فشار هوا',
+    detailHook:
+      'جرثقیل بازیافتی ساخته‌شده با سرنگ و کارتن؛ بالا و پایین رفتن بازو با نیروی فشار هوا',
+    overviewParagraphs: [
+      'نوآموز در این پروژه خلاقانه با استفاده از سرنگ، کارتن و مواد بازیافتی یک جرثقیل کاربردی ساخته است که با فشار هوای داخل سرنگ، بازوی آن به نرمی بالا و پایین می‌شود.',
+      'این دست‌سازه علمی به‌زبان ساده و از طریق بازی و تجربه مستقیم، مفهوم فشار هوا، انتقال نیرو در سامانه‌های پنوماتیک و کاربرد بازیافت در ساخت وسایل مهندسی را نشان می‌دهد.',
+    ],
+    highlights: [
+      {
+        id: 'pck-air-pressure',
+        title: 'حرکت با فشار هوای داخل سرنگ',
+        description:
+          'با فشردن و کشیدن پیستون سرنگ، هوا جابه‌جا شده و بازوی جرثقیل را بالا و پایین می‌برد.',
+        icon: 'wind',
+      },
+      {
+        id: 'pck-recycle',
+        title: 'ساخته‌شده با کارتن و مواد بازیافتی',
+        description:
+          'بهره‌گیری خلاقانه از کارتن و وسایل بازیافتی ساده برای ساخت بدنه مقاوم و سبک جرثقیل.',
+        icon: 'wrench',
+      },
+      {
+        id: 'pck-mechanics',
+        title: 'آشنایی عملی با مکانیک و نیرو',
+        description:
+          'نمایش عینی چگونگی بلند کردن بار و انتقال نیرو در ماشین‌های مهندسی برای کودکان.',
+        icon: 'cog',
+      },
+      {
+        id: 'pck-demo',
+        title: 'نمایش عملی در ویدیو',
+        description:
+          'ارائه عملکرد واقعی جرثقیل بادی و توضیح مراحل کارکرد آن توسط نوآموز.',
+        icon: 'video',
+      },
+    ],
+    capabilities: [
+      'جرثقیل بادی',
+      'فشار هوا',
+      'سرنگ و کارتن',
+      'مواد بازیافتی',
+      'دست‌ساخته علمی',
+      'کودکستان',
+    ],
+    creator: {
+      fullName: 'آبتین بهروزی',
+      monogram: 'آ',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'فنی و مهندسی',
+      role: 'سازنده دست‌ساخته علمی',
+      bio: 'نوآموز کودکستان و علاقه‌مند به ساخت سازه‌های مهندسی و آزمایش‌های علمی با مواد بازیافتی.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'crane-industrial-amber',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #F59E0B 26%, #38BDF8 56%, #FDE68A 82%, transparent 96%)',
+      primaryHex: '#F59E0B',
+      secondaryHex: '#38BDF8',
+      modalSurfaceClass:
+        'border-amber-400/24 bg-[#0B0D14]/97 shadow-[0_32px_95px_rgba(4,6,12,0.94),0_0_54px_rgba(245,158,11,0.16),0_0_32px_rgba(56,189,248,0.12)]',
+      modalHeaderClass: 'bg-[#0B0D14]/94',
+      badgeClass:
+        'border-amber-400/38 bg-amber-500/16 text-amber-100 shadow-[0_0_12px_rgba(245,158,11,0.2)]',
+      closeButtonClass:
+        'hover:border-sky-400/50 hover:bg-sky-500/14 focus-visible:ring-amber-400/75',
+      hookTextClass: 'text-sky-300',
+      highlightCardClass:
+        'border-amber-300/[0.11] bg-[#131622]/86 hover:border-sky-400/42',
+      highlightIconBoxClass: 'border-amber-400/26 bg-amber-500/[0.1]',
+      creatorCardClass:
+        'border-amber-400/22 bg-gradient-to-b from-[#151826]/95 to-[#0B0D14]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(245,158,11,0.34) 0%, rgba(56,189,248,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-amber-400/50 bg-gradient-to-br from-[#3D2708] to-[#0B2A42] shadow-[0_10px_28px_rgba(245,158,11,0.24)]',
+      metaIconPrimaryClass: 'text-amber-300',
+      metaIconSecondaryClass: 'text-sky-300',
+      activeTabClass:
+        'border-amber-400/52 bg-gradient-to-l from-amber-500/30 via-sky-500/20 to-blue-500/22 shadow-[0_0_22px_rgba(245,158,11,0.24)]',
+      videoEmptyClass:
+        'border-amber-400/24 bg-gradient-to-b from-[#121521] to-[#06070B]',
+      videoIconBoxClass:
+        'border-amber-400/38 bg-amber-500/15 text-amber-200 shadow-[0_0_26px_rgba(245,158,11,0.22)]',
+      videoPathBadgeClass: 'border-sky-400/32 text-sky-200',
+      contactCardClass:
+        'border-amber-300/[0.12] bg-[#111420]/90 hover:border-amber-400/52 hover:bg-amber-500/[0.09]',
+      contactIconBoxClass:
+        'border-sky-400/25 bg-[#06070B]/80 text-amber-300',
+      contactCopyBtnClass:
+        'border-amber-300/[0.14] bg-[#06070B]/80 text-amber-100/80 hover:border-amber-400/48 hover:bg-amber-500/16',
+      contactCopiedBtnClass:
+        'border-amber-400/60 bg-amber-500/22 text-amber-50',
+      scrollbarClass: 'project-scroll-crane',
+    },
+  },
+  {
+    id: 'recycled-fan-kids',
+    slug: 'recycled-fan-kids',
+    title: 'دست‌ساخته علمی — پنکه بازیافتی',
+    subtitle:
+      'ساخت پنکه خلاقانه با استفاده از مواد بازیافتی، بطری پلاستیکی و چوب آبسلانگ',
+    category: 'engineering',
+    categoryLabel: 'فنی و مهندسی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'دست‌ساخته علمی کودکستان',
+    span: '2x2',
+    author: 'نیلا رحیمی‌کیا',
+    tags: [
+      'دست‌ساخته علمی',
+      'دست ساخته علمی',
+      'پنکه',
+      'پنکه بازیافتی',
+      'نیلا رحیمی‌کیا',
+      'نیلا رحیمی کیا',
+      'بطری',
+      'چوب آبسلانگ',
+      'چوب ابسلانگ',
+      'مواد بازیافتی',
+      'کودکستان',
+      'فنی و مهندسی',
+    ],
+    detailHeading: 'دست‌ساخته علمی — ساخت پنکه با بطری و چوب آبسلانگ',
+    detailHook:
+      'خلاقیت در بازیافت؛ ساخت پنکه کاربردی با بطری پلاستیکی و چوب آبسلانگ',
+    overviewParagraphs: [
+      'در این دست‌ساخته علمی، نوآموز با استفاده از مواد بازیافتی ساده شامل بطری و چوب آبسلانگ یک پنکه خلاقانه ساخته و چگونگی چرخش پره‌ها و ایجاد جریان هوا را نمایش می‌دهد.',
+      'این طرح کودکستانی ضمن تقویت مهارت‌های دستی و خلاقیت، نشان می‌دهد که می‌توان با وسایل دورریختنی و ساده ابزارهای جالب و علمی ساخت.',
+    ],
+    highlights: [
+      {
+        id: 'rfk-materials',
+        title: 'استفاده خلاقانه از بطری و چوب آبسلانگ',
+        description:
+          'تبدیل بطری بازیافتی به پره‌های سبک پنکه و ساخت پایه مستحکم با چوب آبسلانگ.',
+        icon: 'wrench',
+      },
+      {
+        id: 'rfk-airflow',
+        title: 'آشنایی با چرخش و جریان هوا',
+        description:
+          'تجربه ملموس چگونگی تولید نسیم و حرکت هوا با چرخیدن پره‌های زاویه‌دار پنکه.',
+        icon: 'wind',
+      },
+      {
+        id: 'rfk-eco',
+        title: 'فرهنگ بازیافت و صرفه‌جویی',
+        description:
+          'آموزش استفاده دوباره از وسایل ساده پیرامون و حفظ محیط‌زیست از سنین کودکستان.',
+        icon: 'leaf',
+      },
+      {
+        id: 'rfk-craft',
+        title: 'تقویت مهارت دستی و خلاقیت',
+        description:
+          'پرورش هماهنگی دست و ذهن و اعتمادبه‌نفس کودکان در ساخت و ارائه یک سازه واقعی.',
+        icon: 'sparkles',
+      },
+    ],
+    capabilities: [
+      'پنکه بازیافتی',
+      'بطری و چوب آبسلانگ',
+      'جریان هوا',
+      'مواد بازیافتی',
+      'دست‌ساخته علمی',
+      'کودکستان',
+    ],
+    creator: {
+      fullName: 'نیلا رحیمی‌کیا',
+      monogram: 'ن',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'فنی و مهندسی',
+      role: 'سازنده دست‌ساخته علمی',
+      bio: 'نوآموز کودکستان و علاقه‌مند به کاردستی‌های علمی و ساخت وسایل کاربردی با مواد بازیافتی.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'fan-breeze-cyan',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #22D3EE 28%, #FDBA74 58%, #38BDF8 84%, transparent 96%)',
+      primaryHex: '#22D3EE',
+      secondaryHex: '#FDBA74',
+      modalSurfaceClass:
+        'border-cyan-400/24 bg-[#050C11]/97 shadow-[0_32px_95px_rgba(2,9,14,0.94),0_0_54px_rgba(34,211,238,0.16),0_0_32px_rgba(253,186,116,0.12)]',
+      modalHeaderClass: 'bg-[#050C11]/94',
+      badgeClass:
+        'border-cyan-400/38 bg-cyan-500/16 text-cyan-100 shadow-[0_0_12px_rgba(34,211,238,0.2)]',
+      closeButtonClass:
+        'hover:border-orange-300/50 hover:bg-orange-400/14 focus-visible:ring-cyan-400/75',
+      hookTextClass: 'text-orange-200',
+      highlightCardClass:
+        'border-cyan-300/[0.11] bg-[#0A161E]/86 hover:border-orange-300/42',
+      highlightIconBoxClass: 'border-cyan-400/26 bg-cyan-500/[0.1]',
+      creatorCardClass:
+        'border-cyan-400/22 bg-gradient-to-b from-[#0C1922]/95 to-[#050C11]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(34,211,238,0.34) 0%, rgba(253,186,116,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-cyan-400/50 bg-gradient-to-br from-[#0B3240] to-[#3B2512] shadow-[0_10px_28px_rgba(34,211,238,0.24)]',
+      metaIconPrimaryClass: 'text-cyan-300',
+      metaIconSecondaryClass: 'text-orange-200',
+      activeTabClass:
+        'border-cyan-400/52 bg-gradient-to-l from-cyan-500/30 via-orange-400/20 to-sky-500/22 shadow-[0_0_22px_rgba(34,211,238,0.24)]',
+      videoEmptyClass:
+        'border-cyan-400/24 bg-gradient-to-b from-[#08151D] to-[#03070A]',
+      videoIconBoxClass:
+        'border-cyan-400/38 bg-cyan-500/15 text-cyan-200 shadow-[0_0_26px_rgba(34,211,238,0.22)]',
+      videoPathBadgeClass: 'border-orange-300/32 text-orange-200',
+      contactCardClass:
+        'border-cyan-300/[0.12] bg-[#09151C]/90 hover:border-cyan-400/52 hover:bg-cyan-500/[0.09]',
+      contactIconBoxClass:
+        'border-orange-300/25 bg-[#03070A]/80 text-cyan-300',
+      contactCopyBtnClass:
+        'border-cyan-300/[0.14] bg-[#03070A]/80 text-cyan-100/80 hover:border-cyan-400/48 hover:bg-cyan-500/16',
+      contactCopiedBtnClass:
+        'border-cyan-400/60 bg-cyan-500/22 text-cyan-50',
+      scrollbarClass: 'project-scroll-fan',
+    },
+  },
+  {
+    id: 'recycled-elevator-kids',
+    slug: 'recycled-elevator-kids',
+    title: 'دست‌ساخته علمی — آسانسور و بالابر',
+    subtitle:
+      'ساخت مدل آسانسور و بالابر با مواد بازیافتی برای آشنایی با حرکت عمودی و جابه‌جایی بار',
+    category: 'engineering',
+    categoryLabel: 'فنی و مهندسی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'دست‌ساخته علمی کودکستان',
+    span: '2x2',
+    author: 'هلما هوشمند',
+    tags: [
+      'دست‌ساخته علمی',
+      'دست ساخته علمی',
+      'آسانسور',
+      'بالابر',
+      'بالا بر',
+      'هلما هوشمند',
+      'مواد بازیافتی',
+      'قرقره',
+      'کودکستان',
+      'فنی و مهندسی',
+    ],
+    detailHeading: 'دست‌ساخته علمی — آسانسور و بالابر بازیافتی',
+    detailHook:
+      'ساخت آسانسور و بالابر با مواد بازیافتی؛ آشنایی عملی با حرکت عمودی و ماشین‌های ساده',
+    overviewParagraphs: [
+      'نوآموز در این پروژه با استفاده از مواد بازیافتی یک مدل آسانسور یا بالابر ساخته است که با حرکت منظم کابین به سمت بالا و پایین، شیوه جابه‌جایی اجسام میان طبقات را نمایش می‌دهد.',
+      'این دست‌ساخته علمی به‌صورت ساده و دیداری کودکان را با مفهوم بالابر، قرقره و نقش مهندسی در آسان‌تر کردن زندگی روزمره آشنا می‌کند.',
+    ],
+    highlights: [
+      {
+        id: 'rek-lift',
+        title: 'مدل کاربردی آسانسور و بالابر',
+        description:
+          'طراحی کابین و مسیر حرکت عمودی برای بالا و پایین بردن اجسام سبک به‌صورت روان.',
+        icon: 'arrowUpDown',
+      },
+      {
+        id: 'rek-recycle',
+        title: 'بهره‌گیری از مواد بازیافتی',
+        description:
+          'ساخت سازه با وسایل بازیافتی ساده و تشویق کودکان به استفاده خلاقانه از مواد در دسترس.',
+        icon: 'wrench',
+      },
+      {
+        id: 'rek-simple-machine',
+        title: 'آشنایی با ماشین‌های ساده',
+        description:
+          'درک مقدماتی نحوه کارکرد بالابرها و قرقره‌ها در ساختمان‌ها و زندگی روزمره.',
+        icon: 'cog',
+      },
+      {
+        id: 'rek-video',
+        title: 'نمایش عملی در ویدیوی معرفی',
+        description:
+          'ارائه زنده حرکت آسانسور بازیافتی و توضیح نحوه کار آن توسط نوآموز.',
+        icon: 'video',
+      },
+    ],
+    capabilities: [
+      'آسانسور و بالابر',
+      'حرکت عمودی',
+      'مواد بازیافتی',
+      'ماشین‌های ساده',
+      'دست‌ساخته علمی',
+      'کودکستان',
+    ],
+    creator: {
+      fullName: 'هلما هوشمند',
+      monogram: 'ه',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'فنی و مهندسی',
+      role: 'سازنده دست‌ساخته علمی',
+      bio: 'نوآموز کودکستان و علاقه‌مند به ساخت سازه‌های خلاقانه و آزمایش‌های عملی با مواد بازیافتی.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'elevator-indigo-coral',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #818CF8 28%, #FB7185 58%, #C4B5FD 84%, transparent 96%)',
+      primaryHex: '#818CF8',
+      secondaryHex: '#FB7185',
+      modalSurfaceClass:
+        'border-indigo-400/24 bg-[#090813]/97 shadow-[0_32px_95px_rgba(6,5,16,0.94),0_0_54px_rgba(129,140,248,0.16),0_0_32px_rgba(251,113,133,0.12)]',
+      modalHeaderClass: 'bg-[#090813]/94',
+      badgeClass:
+        'border-indigo-400/38 bg-indigo-500/16 text-indigo-100 shadow-[0_0_12px_rgba(129,140,248,0.2)]',
+      closeButtonClass:
+        'hover:border-rose-400/50 hover:bg-rose-500/14 focus-visible:ring-indigo-400/75',
+      hookTextClass: 'text-rose-300',
+      highlightCardClass:
+        'border-indigo-300/[0.11] bg-[#131124]/86 hover:border-rose-400/42',
+      highlightIconBoxClass: 'border-indigo-400/26 bg-indigo-500/[0.1]',
+      creatorCardClass:
+        'border-indigo-400/22 bg-gradient-to-b from-[#151328]/95 to-[#090813]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(129,140,248,0.34) 0%, rgba(251,113,133,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-indigo-400/50 bg-gradient-to-br from-[#231E54] to-[#451324] shadow-[0_10px_28px_rgba(129,140,248,0.24)]',
+      metaIconPrimaryClass: 'text-indigo-300',
+      metaIconSecondaryClass: 'text-rose-300',
+      activeTabClass:
+        'border-indigo-400/52 bg-gradient-to-l from-indigo-500/30 via-rose-500/20 to-purple-500/22 shadow-[0_0_22px_rgba(129,140,248,0.24)]',
+      videoEmptyClass:
+        'border-indigo-400/24 bg-gradient-to-b from-[#110F22] to-[#05050B]',
+      videoIconBoxClass:
+        'border-indigo-400/38 bg-indigo-500/15 text-indigo-200 shadow-[0_0_26px_rgba(129,140,248,0.22)]',
+      videoPathBadgeClass: 'border-rose-400/32 text-rose-200',
+      contactCardClass:
+        'border-indigo-300/[0.12] bg-[#100E20]/90 hover:border-indigo-400/52 hover:bg-indigo-500/[0.09]',
+      contactIconBoxClass:
+        'border-rose-400/25 bg-[#05050B]/80 text-indigo-300',
+      contactCopyBtnClass:
+        'border-indigo-300/[0.14] bg-[#05050B]/80 text-indigo-100/80 hover:border-indigo-400/48 hover:bg-indigo-500/16',
+      contactCopiedBtnClass:
+        'border-indigo-400/60 bg-indigo-500/22 text-indigo-50',
+      scrollbarClass: 'project-scroll-elevator',
+    },
+  },
+  {
+    id: 'soluble-insoluble-sofia',
+    slug: 'soluble-insoluble-sofia',
+    title: 'آزمایش حل‌شونده‌ها و غیرحل‌شونده‌ها',
+    subtitle:
+      'آزمایش نمک، شکر، روغن و شکلات سنگی در آب؛ کشف تفاوت مواد حل‌شونده و غیرحل‌شونده',
+    category: 'science-research',
+    categoryLabel: 'علمی و پژوهشی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'آزمایش علمی کودکستان',
+    span: '2x2',
+    author: 'سوفیا مرادی',
+    tags: [
+      'آزمایش حل‌شونده‌ها و غیرحل‌شونده‌ها',
+      'حل شونده ها و غیر حل شونده ها',
+      'سوفیا مرادی',
+      'نمک',
+      'شکر',
+      'روغن',
+      'شکلات سنگی',
+      'حلال',
+      'کودکستان',
+      'علمی و پژوهشی',
+    ],
+    detailHeading: 'آزمایش حل‌شونده‌ها و غیرحل‌شونده‌ها — حلال بودن آب',
+    detailHook:
+      'آزمایش عملی با نمک، شکر، روغن و شکلات سنگی برای شناخت رفتار مواد در آب',
+    overviewParagraphs: [
+      'در این آزمایش علمی، نوآموز در چند لیوان آب می‌ریزد و موادی مانند نمک، شکر، روغن و شکلات سنگی را در کنار آن‌ها آماده می‌کند؛ سپس هر ماده را درون لیوان آب ریخته و با قاشق به‌خوبی هم می‌زند.',
+      'با مشاهده دقیق نتیجه پس از هم زدن، تفاوت مواد حل‌شونده در آب (به‌عنوان حلال) و مواد غیرحل‌شونده که در آب حل نمی‌شوند، جدا می‌مانند یا ته‌نشین می‌شوند، به‌صورت ملموس و کودکانه آموزش داده می‌شود.',
+    ],
+    highlights: [
+      {
+        id: 'sis-materials',
+        title: 'آزمون مواد متنوع روزمره',
+        description:
+          'بررسی عملی نمک، شکر، روغن و شکلات سنگی در لیوان‌های جداگانه آب.',
+        icon: 'flask',
+      },
+      {
+        id: 'sis-solvent',
+        title: 'آشنایی با مفهوم حلال و حل‌شونده',
+        description:
+          'درک ساده نقش آب به‌عنوان حلال و تشخیص موادی که در آب حل می‌شوند یا حل‌نشده باقی می‌مانند.',
+        icon: 'droplet',
+      },
+      {
+        id: 'sis-observation',
+        title: 'تقویت مهارت مشاهده و هم‌زدن علمی',
+        description:
+          'مقایسه ظاهری لیوان‌ها پیش و پس از هم زدن با قاشق برای نتیجه‌گیری تجربی.',
+        icon: 'sparkles',
+      },
+      {
+        id: 'sis-video',
+        title: 'نمایش زنده آزمایش در ویدیو',
+        description:
+          'اجرای کامل مراحل آزمایش و بیان توضیحات علمی توسط نوآموز در فیلم معرفی.',
+        icon: 'video',
+      },
+    ],
+    capabilities: [
+      'حل‌شونده و غیرحل‌شونده',
+      'نمک و شکر',
+      'روغن و شکلات سنگی',
+      'آب حلال',
+      'آزمایش علمی',
+      'کودکستان',
+    ],
+    creator: {
+      fullName: 'سوفیا مرادی',
+      monogram: 'س',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'علمی و پژوهشی',
+      role: 'اجراکننده آزمایش علمی',
+      bio: 'نوآموز کودکستان و علاقه‌مند به کشف دنیای علم از طریق آزمایش‌های ساده و جذاب.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'soluble-sofia-aqua',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #38BDF8 28%, #FBBF24 58%, #7DD3FC 84%, transparent 96%)',
+      primaryHex: '#38BDF8',
+      secondaryHex: '#FBBF24',
+      modalSurfaceClass:
+        'border-sky-400/24 bg-[#061019]/97 shadow-[0_32px_95px_rgba(3,9,16,0.94),0_0_54px_rgba(56,189,248,0.16),0_0_32px_rgba(251,191,36,0.12)]',
+      modalHeaderClass: 'bg-[#061019]/94',
+      badgeClass:
+        'border-sky-400/38 bg-sky-500/16 text-sky-100 shadow-[0_0_12px_rgba(56,189,248,0.2)]',
+      closeButtonClass:
+        'hover:border-amber-400/50 hover:bg-amber-500/14 focus-visible:ring-sky-400/75',
+      hookTextClass: 'text-amber-200',
+      highlightCardClass:
+        'border-sky-300/[0.11] bg-[#0A1824]/86 hover:border-amber-400/42',
+      highlightIconBoxClass: 'border-sky-400/26 bg-sky-500/[0.1]',
+      creatorCardClass:
+        'border-sky-400/22 bg-gradient-to-b from-[#0C1B28]/95 to-[#061019]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(56,189,248,0.34) 0%, rgba(251,191,36,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-sky-400/50 bg-gradient-to-br from-[#0C354A] to-[#422E0A] shadow-[0_10px_28px_rgba(56,189,248,0.24)]',
+      metaIconPrimaryClass: 'text-sky-300',
+      metaIconSecondaryClass: 'text-amber-300',
+      activeTabClass:
+        'border-sky-400/52 bg-gradient-to-l from-sky-500/30 via-amber-500/20 to-cyan-500/22 shadow-[0_0_22px_rgba(56,189,248,0.24)]',
+      videoEmptyClass:
+        'border-sky-400/24 bg-gradient-to-b from-[#091824] to-[#040A10]',
+      videoIconBoxClass:
+        'border-sky-400/38 bg-sky-500/15 text-sky-200 shadow-[0_0_26px_rgba(56,189,248,0.22)]',
+      videoPathBadgeClass: 'border-amber-400/32 text-amber-200',
+      contactCardClass:
+        'border-sky-300/[0.12] bg-[#081622]/90 hover:border-sky-400/52 hover:bg-sky-500/[0.09]',
+      contactIconBoxClass:
+        'border-amber-400/25 bg-[#040A10]/80 text-sky-300',
+      contactCopyBtnClass:
+        'border-sky-300/[0.14] bg-[#040A10]/80 text-sky-100/80 hover:border-sky-400/48 hover:bg-sky-500/16',
+      contactCopiedBtnClass:
+        'border-sky-400/60 bg-sky-500/22 text-sky-50',
+      scrollbarClass: 'project-scroll-sofia',
+    },
+  },
+  {
+    id: 'birds-of-prey-ali',
+    slug: 'birds-of-prey-ali',
+    title: 'آشنایی با پرندگان شکاری',
+    subtitle:
+      'آشنایی با زندگی پرندگان شکاری؛ بال‌های قدرتمند، بینایی تیز و شکار در آسمان',
+    category: 'medical-bio',
+    categoryLabel: 'پزشکی و زیست',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'جانورشناسی کودکستان',
+    span: '2x2',
+    author: 'علی عبدالهی',
+    tags: [
+      'آشنایی با پرندگان',
+      'پرندگان شکاری',
+      'زندگی پرندگان شکاری',
+      'علی عبدالهی',
+      'جانورشناسی',
+      'کودکستان',
+      'پزشکی و زیست',
+    ],
+    detailHeading: 'آشنایی با پرندگان — زندگی پرندگان شکاری',
+    detailHook:
+      'نگاهی جذاب به دنیای پرندگان شکاری، ویژگی‌های بدنی و نقش آن‌ها در تعادل طبیعت',
+    overviewParagraphs: [
+      'در این پروژه، نوآموز به معرفی زندگی پرندگان شکاری و ویژگی‌های منحصربه‌فرد آن‌ها در طبیعت می‌پردازد و نحوه پرواز، دید دقیق و شکار این پرندگان شگفت‌انگیز را به زبان ساده شرح می‌دهد.',
+      'آشنایی با پرندگان شکاری به کودکان کمک می‌کند اهمیت حیات‌وحش، تنوع زیستی و نقش هر جاندار در حفظ تعادل اکوسیستم را بهتر بشناسند.',
+    ],
+    highlights: [
+      {
+        id: 'bop-vision',
+        title: 'بینایی تیز و پرواز بلند',
+        description:
+          'معرفی قدرت دید فوق‌العاده و بال‌های توانمند پرندگان شکاری هنگام اوج‌گیری در آسمان.',
+        icon: 'eye',
+      },
+      {
+        id: 'bop-habitat',
+        title: 'زیستگاه و شیوه زندگی',
+        description:
+          'آشنایی با محل لانه‌سازی، تغذیه و رفتارهای طبیعی پرندگان شکاری.',
+        icon: 'compass',
+      },
+      {
+        id: 'bop-nature',
+        title: 'نقش در تعادل طبیعت',
+        description:
+          'شناخت اهمیت پرندگان شکاری در حفظ سلامت محیط زیست و چرخه طبیعت.',
+        icon: 'wind',
+      },
+      {
+        id: 'bop-video',
+        title: 'ارائه ویدیویی نوآموز',
+        description:
+          'بیان ویژگی‌ها و نکات جالب درباره پرندگان شکاری در قالب ویدیوی معرفی.',
+        icon: 'video',
+      },
+    ],
+    capabilities: [
+      'پرندگان شکاری',
+      'آشنایی با پرندگان',
+      'حیات‌وحش',
+      'جانورشناسی کودکستان',
+      'ارائه ویدیویی',
+    ],
+    creator: {
+      fullName: 'علی عبدالهی',
+      monogram: 'ع',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'پزشکی و زیست',
+      role: 'پژوهشگر و ارائه‌دهنده کودکستان',
+      bio: 'نوآموز کودکستان و علاقه‌مند به دنیای جانوران، طبیعت و ساخت دست‌ساخته‌های علمی.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'raptor-bronze-gold',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #EA580C 24%, #F59E0B 54%, #FDE68A 82%, transparent 96%)',
+      primaryHex: '#F59E0B',
+      secondaryHex: '#FB923C',
+      modalSurfaceClass:
+        'border-amber-500/24 bg-[#100C07]/97 shadow-[0_32px_95px_rgba(10,6,3,0.94),0_0_54px_rgba(245,158,11,0.16),0_0_32px_rgba(234,88,12,0.12)]',
+      modalHeaderClass: 'bg-[#100C07]/94',
+      badgeClass:
+        'border-amber-400/38 bg-amber-500/16 text-amber-100 shadow-[0_0_12px_rgba(245,158,11,0.2)]',
+      closeButtonClass:
+        'hover:border-orange-400/50 hover:bg-orange-500/14 focus-visible:ring-amber-400/75',
+      hookTextClass: 'text-orange-200',
+      highlightCardClass:
+        'border-amber-300/[0.11] bg-[#1B140C]/86 hover:border-orange-400/42',
+      highlightIconBoxClass: 'border-amber-400/26 bg-amber-500/[0.1]',
+      creatorCardClass:
+        'border-amber-400/22 bg-gradient-to-b from-[#1D160D]/95 to-[#100C07]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(245,158,11,0.34) 0%, rgba(234,88,12,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-amber-400/50 bg-gradient-to-br from-[#4A2E0B] to-[#3B170A] shadow-[0_10px_28px_rgba(245,158,11,0.24)]',
+      metaIconPrimaryClass: 'text-amber-300',
+      metaIconSecondaryClass: 'text-orange-300',
+      activeTabClass:
+        'border-amber-400/52 bg-gradient-to-l from-amber-500/30 via-orange-500/20 to-yellow-500/22 shadow-[0_0_22px_rgba(245,158,11,0.24)]',
+      videoEmptyClass:
+        'border-amber-400/24 bg-gradient-to-b from-[#18120B] to-[#090704]',
+      videoIconBoxClass:
+        'border-amber-400/38 bg-amber-500/15 text-amber-200 shadow-[0_0_26px_rgba(245,158,11,0.22)]',
+      videoPathBadgeClass: 'border-orange-400/32 text-orange-200',
+      contactCardClass:
+        'border-amber-300/[0.12] bg-[#161009]/90 hover:border-amber-400/52 hover:bg-amber-500/[0.09]',
+      contactIconBoxClass:
+        'border-orange-400/25 bg-[#090704]/80 text-amber-300',
+      contactCopyBtnClass:
+        'border-amber-300/[0.14] bg-[#090704]/80 text-amber-100/80 hover:border-amber-400/48 hover:bg-amber-500/16',
+      contactCopiedBtnClass:
+        'border-amber-400/60 bg-amber-500/22 text-amber-50',
+      scrollbarClass: 'project-scroll-raptor',
+    },
+  },
+  {
+    id: 'motorboat-craft-ali',
+    slug: 'motorboat-craft-ali',
+    title: 'دست‌ساخته علمی — قایق موتوری بازیافتی',
+    subtitle:
+      'ساخت قایق موتوری خلاقانه با استفاده از بطری پلاستیکی و مواد بازیافتی',
+    category: 'engineering',
+    categoryLabel: 'فنی و مهندسی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'دست‌ساخته علمی کودکستان',
+    span: '2x2',
+    author: 'علی عبدالهی',
+    tags: [
+      'قایق موتوری',
+      'قایق بازیافتی',
+      'بطری پلاستیکی',
+      'مواد بازیافتی',
+      'علی عبدالهی',
+      'دست‌ساخته علمی',
+      'کودکستان',
+      'فنی و مهندسی',
+    ],
+    detailHeading: 'دست‌ساخته علمی — قایق موتوری با بطری بازیافتی',
+    detailHook:
+      'تبدیل بطری پلاستیکی و مواد بازیافتی به قایق موتوری متحرک روی آب',
+    overviewParagraphs: [
+      'در این دست‌ساخته علمی، نوآموز با استفاده از مواد بازیافتی و بطری پلاستیکی یک قایق موتوری خلاقانه ساخته است که می‌تواند روی سطح آب شناور بماند و با نیروی محرکه حرکت کند.',
+      'این پروژه به‌صورت عملی و سرگرم‌کننده، کودکان را با مفاهیم اولیه شناوری، نیروی پیشرانش روی آب و استفاده هوشمندانه از وسایل بازیافتی آشنا می‌کند.',
+    ],
+    highlights: [
+      {
+        id: 'mca-bottle',
+        title: 'بدنه شناور از بطری بازیافتی',
+        description:
+          'بهره‌گیری از بطری پلاستیکی سبک برای ایجاد شناوری پایدار روی سطح آب.',
+        icon: 'waves',
+      },
+      {
+        id: 'mca-propulsion',
+        title: 'مکانیزم حرکت و پیشرانش',
+        description:
+          'طراحی ساده موتور و پروانه برای به حرکت درآوردن قایق در آب.',
+        icon: 'cog',
+      },
+      {
+        id: 'mca-eco',
+        title: 'بازیافت خلاقانه و مهندسی کودکانه',
+        description:
+          'تبدیل وسایل دورریختنی به یک وسیله علمی متحرک و کاربردی.',
+        icon: 'wrench',
+      },
+      {
+        id: 'mca-video',
+        title: 'آزمایش حرکت قایق در ویدیو',
+        description:
+          'نمایش عملکرد قایق موتوری بازیافتی در ویدیوی معرفی پروژه.',
+        icon: 'video',
+      },
+    ],
+    capabilities: [
+      'قایق موتوری',
+      'بطری بازیافتی',
+      'شناوری و حرکت',
+      'دست‌ساخته علمی',
+      'کودکستان',
+    ],
+    creator: {
+      fullName: 'علی عبدالهی',
+      monogram: 'ع',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'فنی و مهندسی',
+      role: 'سازنده دست‌ساخته علمی',
+      bio: 'نوآموز کودکستان و علاقه‌مند به دنیای جانوران، طبیعت و ساخت دست‌ساخته‌های علمی.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'motorboat-navy-coral',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #38BDF8 28%, #FB7185 58%, #7DD3FC 84%, transparent 96%)',
+      primaryHex: '#38BDF8',
+      secondaryHex: '#FB7185',
+      modalSurfaceClass:
+        'border-sky-400/24 bg-[#06101D]/97 shadow-[0_32px_95px_rgba(3,8,18,0.94),0_0_54px_rgba(56,189,248,0.16),0_0_32px_rgba(251,113,133,0.12)]',
+      modalHeaderClass: 'bg-[#06101D]/94',
+      badgeClass:
+        'border-sky-400/38 bg-sky-500/16 text-sky-100 shadow-[0_0_12px_rgba(56,189,248,0.2)]',
+      closeButtonClass:
+        'hover:border-rose-400/50 hover:bg-rose-500/14 focus-visible:ring-sky-400/75',
+      hookTextClass: 'text-rose-200',
+      highlightCardClass:
+        'border-sky-300/[0.11] bg-[#0B192B]/86 hover:border-rose-400/42',
+      highlightIconBoxClass: 'border-sky-400/26 bg-sky-500/[0.1]',
+      creatorCardClass:
+        'border-sky-400/22 bg-gradient-to-b from-[#0D1D31]/95 to-[#06101D]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(56,189,248,0.34) 0%, rgba(251,113,133,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-sky-400/50 bg-gradient-to-br from-[#0B3252] to-[#4A1424] shadow-[0_10px_28px_rgba(56,189,248,0.24)]',
+      metaIconPrimaryClass: 'text-sky-300',
+      metaIconSecondaryClass: 'text-rose-300',
+      activeTabClass:
+        'border-sky-400/52 bg-gradient-to-l from-sky-500/30 via-rose-500/20 to-blue-500/22 shadow-[0_0_22px_rgba(56,189,248,0.24)]',
+      videoEmptyClass:
+        'border-sky-400/24 bg-gradient-to-b from-[#0A1829] to-[#040912]',
+      videoIconBoxClass:
+        'border-sky-400/38 bg-sky-500/15 text-sky-200 shadow-[0_0_26px_rgba(56,189,248,0.22)]',
+      videoPathBadgeClass: 'border-rose-400/32 text-rose-200',
+      contactCardClass:
+        'border-sky-300/[0.12] bg-[#091627]/90 hover:border-sky-400/52 hover:bg-sky-500/[0.09]',
+      contactIconBoxClass:
+        'border-rose-400/25 bg-[#040912]/80 text-sky-300',
+      contactCopyBtnClass:
+        'border-sky-300/[0.14] bg-[#040912]/80 text-sky-100/80 hover:border-sky-400/48 hover:bg-sky-500/16',
+      contactCopiedBtnClass:
+        'border-sky-400/60 bg-sky-500/22 text-sky-50',
+      scrollbarClass: 'project-scroll-motorboat',
+    },
+  },
+  {
+    id: 'fishing-focus-game-rayan',
+    slug: 'fishing-focus-game-rayan',
+    title: 'دست‌ساخته علمی — بازی ماهیگیری دقت و تمرکز',
+    subtitle:
+      'طراحی بازی مهارتی و تمرکزی ماهیگیری با مواد بازیافتی برای تقویت دقت کودکان',
+    category: 'engineering',
+    categoryLabel: 'فنی و مهندسی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'دست‌ساخته علمی کودکستان',
+    span: '2x2',
+    author: 'رایان افراسیابی',
+    tags: [
+      'دست‌ساخته علمی',
+      'بازی ماهیگیری',
+      'دقت و تمرکز',
+      'بازی دقت و تمرکز',
+      'مواد بازیافتی',
+      'رایان افراسیابی',
+      'کودکستان',
+      'فنی و مهندسی',
+    ],
+    detailHeading: 'دست‌ساخته علمی — بازی دقت و تمرکز «ماهیگیری»',
+    detailHook:
+      'بازی خلاقانه با مواد بازیافتی برای تقویت هماهنگی چشم و دست، صبر و تمرکز',
+    overviewParagraphs: [
+      'در این پروژه، نوآموز با استفاده از مواد بازیافتی یک بازی جذاب دقت و تمرکز به نام «ماهیگیری» طراحی و ساخته است که بازیکن باید با تمرکز و کنترل دقیق قلاب، ماهی‌ها را صید کند.',
+      'این دست‌ساخته علمی علاوه بر تشویق کودکان به استفاده خلاقانه از وسایل بازیافتی، به تقویت مهارت‌های حرکتی ظریف، هماهنگی چشم و دست و افزایش تمرکز کمک می‌کند.',
+    ],
+    highlights: [
+      {
+        id: 'ffg-focus',
+        title: 'تقویت دقت و تمرکز کودکان',
+        description:
+          'طراحی چالش هدف‌گیری با قلاب برای تمرین تمرکز، صبر و کنترل حرکت دست.',
+        icon: 'crosshair',
+      },
+      {
+        id: 'ffg-recycle',
+        title: 'ساخت کامل با مواد بازیافتی',
+        description:
+          'بهره‌گیری خلاقانه از مواد در دسترس و بازیافتی برای ساخت بدنه و اجزای بازی.',
+        icon: 'wrench',
+      },
+      {
+        id: 'ffg-play',
+        title: 'یادگیری همراه با بازی و سرگرمی',
+        description:
+          'تبدیل تمرین مهارت‌های شناختی و حرکتی به یک بازی پرهیجان و دوستانه.',
+        icon: 'trophy',
+      },
+      {
+        id: 'ffg-video',
+        title: 'معرفی و اجرای بازی در ویدیو',
+        description:
+          'نمایش نحوه بازی کردن و ساختار دست‌ساخته ماهیگیری توسط نوآموز.',
+        icon: 'video',
+      },
+    ],
+    capabilities: [
+      'بازی ماهیگیری',
+      'دقت و تمرکز',
+      'هماهنگی چشم و دست',
+      'مواد بازیافتی',
+      'دست‌ساخته علمی',
+      'کودکستان',
+    ],
+    creator: {
+      fullName: 'رایان افراسیابی',
+      monogram: 'ر',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'فنی و مهندسی',
+      role: 'طراح و سازنده بازی علمی',
+      bio: 'نوآموز کودکستان و علاقه‌مند به طراحی بازی‌های فکری، دقت و تمرکز و دست‌ساخته‌های خلاقانه.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'fishing-lagoon-teal',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #2DD4BF 28%, #FB923C 58%, #5EEAD4 84%, transparent 96%)',
+      primaryHex: '#2DD4BF',
+      secondaryHex: '#FB923C',
+      modalSurfaceClass:
+        'border-teal-400/24 bg-[#061217]/97 shadow-[0_32px_95px_rgba(3,10,13,0.94),0_0_54px_rgba(45,212,191,0.16),0_0_32px_rgba(251,146,60,0.12)]',
+      modalHeaderClass: 'bg-[#061217]/94',
+      badgeClass:
+        'border-teal-400/38 bg-teal-500/16 text-teal-100 shadow-[0_0_12px_rgba(45,212,191,0.2)]',
+      closeButtonClass:
+        'hover:border-orange-400/50 hover:bg-orange-500/14 focus-visible:ring-teal-400/75',
+      hookTextClass: 'text-orange-200',
+      highlightCardClass:
+        'border-teal-300/[0.11] bg-[#0B1D24]/86 hover:border-orange-400/42',
+      highlightIconBoxClass: 'border-teal-400/26 bg-teal-500/[0.1]',
+      creatorCardClass:
+        'border-teal-400/22 bg-gradient-to-b from-[#0D2129]/95 to-[#061217]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(45,212,191,0.34) 0%, rgba(251,146,60,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-teal-400/50 bg-gradient-to-br from-[#0B3C3A] to-[#4A250E] shadow-[0_10px_28px_rgba(45,212,191,0.24)]',
+      metaIconPrimaryClass: 'text-teal-300',
+      metaIconSecondaryClass: 'text-orange-300',
+      activeTabClass:
+        'border-teal-400/52 bg-gradient-to-l from-teal-500/30 via-orange-500/20 to-emerald-500/22 shadow-[0_0_22px_rgba(45,212,191,0.24)]',
+      videoEmptyClass:
+        'border-teal-400/24 bg-gradient-to-b from-[#091A21] to-[#040B0E]',
+      videoIconBoxClass:
+        'border-teal-400/38 bg-teal-500/15 text-teal-200 shadow-[0_0_26px_rgba(45,212,191,0.22)]',
+      videoPathBadgeClass: 'border-orange-400/32 text-orange-200',
+      contactCardClass:
+        'border-teal-300/[0.12] bg-[#081920]/90 hover:border-teal-400/52 hover:bg-teal-500/[0.09]',
+      contactIconBoxClass:
+        'border-orange-400/25 bg-[#040B0E]/80 text-teal-300',
+      contactCopyBtnClass:
+        'border-teal-300/[0.14] bg-[#040B0E]/80 text-teal-100/80 hover:border-teal-400/48 hover:bg-teal-500/16',
+      contactCopiedBtnClass:
+        'border-teal-400/60 bg-teal-500/22 text-teal-50',
+      scrollbarClass: 'project-scroll-fishing',
+    },
+  },
+  {
+    id: 'magic-feather-rastin',
+    slug: 'magic-feather-rastin',
+    title: 'آزمایش پر جادویی',
+    subtitle:
+      'راز خشک ماندن پر پرندگان آبی؛ مقایسه پر چرب‌شده با وازلین و پر معمولی در آب',
+    category: 'medical-bio',
+    categoryLabel: 'پزشکی و زیست',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'آزمایش زیست کودکستان',
+    span: '2x2',
+    author: 'راستین رهاور',
+    tags: [
+      'پر جادویی',
+      'آزمایش پر جادویی',
+      'راستین رهاور',
+      'پرندگان آبی',
+      'غدد چربی',
+      'وازلین',
+      'آب‌گریزی',
+      'کودکستان',
+      'پزشکی و زیست',
+    ],
+    detailHeading: 'آزمایش پر جادویی — شگفتی آفرینش پر پرندگان آبی',
+    detailHook:
+      'چرا پرندگان آبی هنگام شنا خیس نمی‌شوند و به زیر آب فرو نمی‌روند؟',
+    overviewParagraphs: [
+      'پرندگانی که در آب یا روی آب زندگی می‌کنند، به لطف آفرینش خداوند دارای غدد چربی در بدن خود هستند؛ لایه چربی روی پرهای آن‌ها باعث می‌شود آب به درون پر نفوذ نکند، پرهایشان سنگین و خیس نشود و به زیر آب نروند.',
+      'نوآموز در این آزمایش جذاب با کمک وازلین این پدیده طبیعی را شبیه‌سازی می‌کند و نشان می‌دهد پری که با وازلین چرب شده است در ظرف آب خیس نمی‌شود، اما پری که چرب نشده به‌طور کامل خیس می‌شود.',
+    ],
+    highlights: [
+      {
+        id: 'mfr-gland',
+        title: 'شناخت غدد چربی پرندگان آبی',
+        description:
+          'آشنایی با سازوکار طبیعی بدن پرندگان آبزی برای خشک ماندن و شناوری روی سطح آب.',
+        icon: 'shield',
+      },
+      {
+        id: 'mfr-vaseline',
+        title: 'شبیه‌سازی عملی با وازلین',
+        description:
+          'آغشته کردن یک پر به وازلین به‌عنوان لایه محافظ چربی و مقایسه مستقیم آن با پر معمولی.',
+        icon: 'droplet',
+      },
+      {
+        id: 'mfr-contrast',
+        title: 'مشاهده آشکار خاصیت آب‌گریزی',
+        description:
+          'لغزیدن قطره‌های آب از روی پر چرب‌شده در برابر خیس شدن کامل پر بدون چربی در ظرف آب.',
+        icon: 'sparkles',
+      },
+      {
+        id: 'mfr-video',
+        title: 'اجرای آزمایش در ویدیوی معرفی',
+        description:
+          'نمایش مرحله‌به‌مرحله آزمایش پر جادویی و بیان توضیحات علمی توسط نوآموز.',
+        icon: 'video',
+      },
+    ],
+    capabilities: [
+      'پر جادویی',
+      'پرندگان آبی',
+      'غدد چربی',
+      'خاصیت آب‌گریزی',
+      'آزمایش زیست‌شناسی',
+      'کودکستان',
+    ],
+    creator: {
+      fullName: 'راستین رهاور',
+      monogram: 'ر',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'پزشکی و زیست',
+      role: 'اجراکننده آزمایش زیست‌شناسی',
+      bio: 'نوآموز کودکستان و علاقه‌مند به کشف شگفتی‌های طبیعت و آفرینش جانداران.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'feather-sapphire-ice',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #67E8F9 28%, #A78BFA 58%, #CFFAFE 84%, transparent 96%)',
+      primaryHex: '#67E8F9',
+      secondaryHex: '#A78BFA',
+      modalSurfaceClass:
+        'border-cyan-300/24 bg-[#090E1E]/97 shadow-[0_32px_95px_rgba(4,7,18,0.94),0_0_54px_rgba(103,232,249,0.16),0_0_32px_rgba(167,139,250,0.14)]',
+      modalHeaderClass: 'bg-[#090E1E]/94',
+      badgeClass:
+        'border-cyan-300/38 bg-cyan-400/16 text-cyan-100 shadow-[0_0_12px_rgba(103,232,249,0.2)]',
+      closeButtonClass:
+        'hover:border-violet-400/50 hover:bg-violet-500/14 focus-visible:ring-cyan-300/75',
+      hookTextClass: 'text-violet-200',
+      highlightCardClass:
+        'border-cyan-300/[0.11] bg-[#101830]/86 hover:border-violet-400/42',
+      highlightIconBoxClass: 'border-cyan-300/26 bg-cyan-400/[0.1]',
+      creatorCardClass:
+        'border-cyan-300/22 bg-gradient-to-b from-[#121B36]/95 to-[#090E1E]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(103,232,249,0.34) 0%, rgba(167,139,250,0.2) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-cyan-300/50 bg-gradient-to-br from-[#0F354C] to-[#2E1E59] shadow-[0_10px_28px_rgba(103,232,249,0.24)]',
+      metaIconPrimaryClass: 'text-cyan-200',
+      metaIconSecondaryClass: 'text-violet-300',
+      activeTabClass:
+        'border-cyan-300/52 bg-gradient-to-l from-cyan-400/30 via-violet-500/20 to-sky-500/22 shadow-[0_0_22px_rgba(103,232,249,0.24)]',
+      videoEmptyClass:
+        'border-cyan-300/24 bg-gradient-to-b from-[#0E162B] to-[#050812]',
+      videoIconBoxClass:
+        'border-cyan-300/38 bg-cyan-400/15 text-cyan-100 shadow-[0_0_26px_rgba(103,232,249,0.22)]',
+      videoPathBadgeClass: 'border-violet-400/32 text-violet-200',
+      contactCardClass:
+        'border-cyan-300/[0.12] bg-[#0D1429]/90 hover:border-cyan-300/52 hover:bg-cyan-400/[0.09]',
+      contactIconBoxClass:
+        'border-violet-400/25 bg-[#050812]/80 text-cyan-200',
+      contactCopyBtnClass:
+        'border-cyan-300/[0.14] bg-[#050812]/80 text-cyan-100/80 hover:border-cyan-300/48 hover:bg-cyan-400/16',
+      contactCopiedBtnClass:
+        'border-cyan-300/60 bg-cyan-400/22 text-cyan-50',
+      scrollbarClass: 'project-scroll-feather',
+    },
+  },
+  {
+    id: 'soluble-insoluble-delara',
+    slug: 'soluble-insoluble-delara',
+    title: 'آزمایش حل‌شونده‌ها و غیرحل‌شونده‌ها',
+    subtitle:
+      'آزمایش نمک، شکر و روغن در لیوان‌های آب؛ شناخت حلال و تفاوت مواد حل‌شونده و غیرحل‌شونده',
+    category: 'science-research',
+    categoryLabel: 'علمی و پژوهشی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'آزمایش علمی کودکستان',
+    span: '2x2',
+    author: 'دلارا پوریامهر',
+    tags: [
+      'آزمایش حل‌شونده‌ها و غیرحل‌شونده‌ها',
+      'حل شونده ها و غیر حل شونده ها',
+      'دلارا پوریامهر',
+      'نمک',
+      'شکر',
+      'روغن',
+      'حلال',
+      'کودکستان',
+      'علمی و پژوهشی',
+    ],
+    detailHeading: 'آزمایش حل‌شونده‌ها و غیرحل‌شونده‌ها — تجربه عملی در آب',
+    detailHook:
+      'بررسی حل شدن نمک و شکر در برابر جدا ماندن روغن در لیوان‌های آب',
+    overviewParagraphs: [
+      'در این آزمایش علمی، نوآموز در چند لیوان آب می‌ریزد و موادی مانند نمک، شکر و روغن را در کنار آن‌ها آماده می‌کند؛ سپس هر ماده را درون آب ریخته و با قاشق هم می‌زند.',
+      'با بررسی نتیجه پس از هم زدن، نشان داده می‌شود که آب به‌عنوان حلال، مواد حل‌شونده مانند نمک و شکر را در خود حل می‌کند، اما ماده غیرحل‌شونده‌ای مانند روغن در آب حل نشده و جدا باقی می‌ماند.',
+    ],
+    highlights: [
+      {
+        id: 'sid-materials',
+        title: 'آزمایش با نمک، شکر و روغن',
+        description:
+          'مقایسه هم‌زمان سه ماده پرکاربرد آشپزخانه در لیوان‌های آب شفاف.',
+        icon: 'flask',
+      },
+      {
+        id: 'sid-solvent',
+        title: 'آشنایی با آب به‌عنوان حلال',
+        description:
+          'درک کودکانه مفهوم حلال، ماده حل‌شونده و ماده غیرحل‌شونده در آزمایش عملی.',
+        icon: 'droplet',
+      },
+      {
+        id: 'sid-compare',
+        title: 'مشاهده و مقایسه‌گری علمی',
+        description:
+          'تقویت کنجکاوی و ثبت تفاوت ظاهری محلول شفاف و مخلوط جداشده روغن و آب.',
+        icon: 'sparkles',
+      },
+      {
+        id: 'sid-video',
+        title: 'ویدیوی کامل اجرای آزمایش',
+        description:
+          'نمایش مرحله‌به‌مرحله ریختن مواد، هم زدن با قاشق و نتیجه‌گیری توسط نوآموز.',
+        icon: 'video',
+      },
+    ],
+    capabilities: [
+      'حل‌شونده و غیرحل‌شونده',
+      'نمک و شکر',
+      'روغن و آب',
+      'آزمایش علمی',
+      'کودکستان',
+    ],
+    creator: {
+      fullName: 'دلارا پوریامهر',
+      monogram: 'د',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'علمی و پژوهشی',
+      role: 'اجراکننده آزمایش علمی',
+      bio: 'نوآموز کودکستان و علاقه‌مند به انجام آزمایش‌های علمی و شناخت ویژگی مواد اطراف.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'soluble-delara-rose',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #F472B6 28%, #34D399 58%, #F9A8D4 84%, transparent 96%)',
+      primaryHex: '#F472B6',
+      secondaryHex: '#34D399',
+      modalSurfaceClass:
+        'border-pink-400/24 bg-[#110918]/97 shadow-[0_32px_95px_rgba(12,4,18,0.94),0_0_54px_rgba(244,114,182,0.16),0_0_32px_rgba(52,211,153,0.12)]',
+      modalHeaderClass: 'bg-[#110918]/94',
+      badgeClass:
+        'border-pink-400/38 bg-pink-500/16 text-pink-100 shadow-[0_0_12px_rgba(244,114,182,0.2)]',
+      closeButtonClass:
+        'hover:border-emerald-400/50 hover:bg-emerald-500/14 focus-visible:ring-pink-400/75',
+      hookTextClass: 'text-emerald-200',
+      highlightCardClass:
+        'border-pink-300/[0.11] bg-[#1C1028]/86 hover:border-emerald-400/42',
+      highlightIconBoxClass: 'border-pink-400/26 bg-pink-500/[0.1]',
+      creatorCardClass:
+        'border-pink-400/22 bg-gradient-to-b from-[#20122E]/95 to-[#110918]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(244,114,182,0.34) 0%, rgba(52,211,153,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-pink-400/50 bg-gradient-to-br from-[#4D1434] to-[#0B3B2B] shadow-[0_10px_28px_rgba(244,114,182,0.24)]',
+      metaIconPrimaryClass: 'text-pink-300',
+      metaIconSecondaryClass: 'text-emerald-300',
+      activeTabClass:
+        'border-pink-400/52 bg-gradient-to-l from-pink-500/30 via-emerald-500/20 to-fuchsia-500/22 shadow-[0_0_22px_rgba(244,114,182,0.24)]',
+      videoEmptyClass:
+        'border-pink-400/24 bg-gradient-to-b from-[#190E24] to-[#08040C]',
+      videoIconBoxClass:
+        'border-pink-400/38 bg-pink-500/15 text-pink-200 shadow-[0_0_26px_rgba(244,114,182,0.22)]',
+      videoPathBadgeClass: 'border-emerald-400/32 text-emerald-200',
+      contactCardClass:
+        'border-pink-300/[0.12] bg-[#180D22]/90 hover:border-pink-400/52 hover:bg-pink-500/[0.09]',
+      contactIconBoxClass:
+        'border-emerald-400/25 bg-[#08040C]/80 text-pink-300',
+      contactCopyBtnClass:
+        'border-pink-300/[0.14] bg-[#08040C]/80 text-pink-100/80 hover:border-pink-400/48 hover:bg-pink-500/16',
+      contactCopiedBtnClass:
+        'border-pink-400/60 bg-pink-500/22 text-pink-50',
+      scrollbarClass: 'project-scroll-delara',
+    },
+  },
+  {
+    id: 'playful-fruits-parham',
+    slug: 'playful-fruits-parham',
+    title: 'میوه‌های بازیگوش',
+    subtitle:
+      'آزمایش سه نارنگی در آب؛ کشف نقش کیسه‌های هوای پوست نارنگی در چگالی و شناوری',
+    category: 'science-research',
+    categoryLabel: 'علمی و پژوهشی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'آزمایش فیزیک کودکستان',
+    span: '2x2',
+    author: 'پرهام حسینی فهندژسعدی',
+    tags: [
+      'میوه‌های بازیگوش',
+      'میوه های بازیگوش',
+      'پرهام حسینی فهندژسعدی',
+      'نارنگی',
+      'پوست نارنگی',
+      'چگالی',
+      'شناوری',
+      'کیسه‌های هوا',
+      'کودکستان',
+      'علمی و پژوهشی',
+    ],
+    detailHeading: 'میوه‌های بازیگوش — آزمایش چگالی و شناوری نارنگی در آب',
+    detailHook:
+      'چرا نارنگی با پوست روی آب می‌ماند، نیمه‌پوست‌کنده در میانه و بدون پوست در کف ظرف قرار می‌گیرد؟',
+    overviewParagraphs: [
+      'در این آزمایش جذاب، نوآموز در ظرفی آب می‌ریزد و سه نارنگی را در سه حالت متفاوت درون آن قرار می‌دهد: یکی کاملاً با پوست، دومی با پوست جداشده از قسمت سر و سومی کاملاً پوست‌کنده.',
+      'مشاهده می‌شود که پوست نارنگی به‌دلیل داشتن کیسه‌های هوای فراوان باعث می‌شود چگالی نارنگی از آب کمتر شود و روی آب باقی بماند؛ نارنگی‌ای که بخشی از پوست آن جدا شده در وسط آب قرار می‌گیرد و نارنگی بدون پوست به پایین آب می‌رود.',
+    ],
+    highlights: [
+      {
+        id: 'pfp-three-states',
+        title: 'مقایسه سه حالت مختلف نارنگی',
+        description:
+          'قرار دادن هم‌زمان نارنگی با پوست، نیمه‌پوست‌کنده و بدون پوست درون ظرف آب.',
+        icon: 'scale',
+      },
+      {
+        id: 'pfp-air-pockets',
+        title: 'نقش کیسه‌های هوای پوست میوه',
+        description:
+          'پوست نارنگی مانند جلیقه نجات طبیعی با کیسه‌های هوای ریز، چگالی کلی آن را کاهش می‌دهد.',
+        icon: 'wind',
+      },
+      {
+        id: 'pfp-density',
+        title: 'درک ملموس مفهوم چگالی و شناوری',
+        description:
+          'مشاهده آشکار سه سطح شناوری (رو، وسط و کف آب) به زبانی ساده برای کودکان.',
+        icon: 'lightbulb',
+      },
+      {
+        id: 'pfp-video',
+        title: 'نمایش عملی در ویدیوی آزمایش',
+        description:
+          'اجرای زنده آزمایش میوه‌های بازیگوش و توضیح علمی نتایج توسط نوآموز.',
+        icon: 'video',
+      },
+    ],
+    capabilities: [
+      'میوه‌های بازیگوش',
+      'چگالی و شناوری',
+      'آزمایش نارنگی',
+      'کیسه‌های هوا',
+      'آزمایش فیزیک',
+      'کودکستان',
+    ],
+    creator: {
+      fullName: 'پرهام حسینی فهندژسعدی',
+      monogram: 'پ',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'علمی و پژوهشی',
+      role: 'اجراکننده آزمایش فیزیک',
+      bio: 'نوآموز کودکستان و علاقه‌مند به کشف قوانین شگفت‌انگیز فیزیک و شناوری با وسایل روزمره.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'tangerine-buoyancy-amber',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #FB923C 28%, #38BDF8 58%, #FDBA74 84%, transparent 96%)',
+      primaryHex: '#FB923C',
+      secondaryHex: '#38BDF8',
+      modalSurfaceClass:
+        'border-orange-400/24 bg-[#100D08]/97 shadow-[0_32px_95px_rgba(12,7,3,0.94),0_0_54px_rgba(251,146,60,0.16),0_0_32px_rgba(56,189,248,0.12)]',
+      modalHeaderClass: 'bg-[#100D08]/94',
+      badgeClass:
+        'border-orange-400/38 bg-orange-500/16 text-orange-100 shadow-[0_0_12px_rgba(251,146,60,0.2)]',
+      closeButtonClass:
+        'hover:border-sky-400/50 hover:bg-sky-500/14 focus-visible:ring-orange-400/75',
+      hookTextClass: 'text-sky-200',
+      highlightCardClass:
+        'border-orange-300/[0.11] bg-[#1C150C]/86 hover:border-sky-400/42',
+      highlightIconBoxClass: 'border-orange-400/26 bg-orange-500/[0.1]',
+      creatorCardClass:
+        'border-orange-400/22 bg-gradient-to-b from-[#20170D]/95 to-[#100D08]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(251,146,60,0.34) 0%, rgba(56,189,248,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-orange-400/50 bg-gradient-to-br from-[#4D240B] to-[#0D3048] shadow-[0_10px_28px_rgba(251,146,60,0.24)]',
+      metaIconPrimaryClass: 'text-orange-300',
+      metaIconSecondaryClass: 'text-sky-300',
+      activeTabClass:
+        'border-orange-400/52 bg-gradient-to-l from-orange-500/30 via-sky-500/20 to-amber-500/22 shadow-[0_0_22px_rgba(251,146,60,0.24)]',
+      videoEmptyClass:
+        'border-orange-400/24 bg-gradient-to-b from-[#1A130B] to-[#080604]',
+      videoIconBoxClass:
+        'border-orange-400/38 bg-orange-500/15 text-orange-200 shadow-[0_0_26px_rgba(251,146,60,0.22)]',
+      videoPathBadgeClass: 'border-sky-400/32 text-sky-200',
+      contactCardClass:
+        'border-orange-300/[0.12] bg-[#18120A]/90 hover:border-orange-400/52 hover:bg-orange-500/[0.09]',
+      contactIconBoxClass:
+        'border-sky-400/25 bg-[#080604]/80 text-orange-300',
+      contactCopyBtnClass:
+        'border-orange-300/[0.14] bg-[#080604]/80 text-orange-100/80 hover:border-orange-400/48 hover:bg-orange-500/16',
+      contactCopiedBtnClass:
+        'border-orange-400/60 bg-orange-500/22 text-orange-50',
+      scrollbarClass: 'project-scroll-tangerine',
+    },
+  },
+  {
+    id: 'soluble-insoluble-parnian',
+    slug: 'soluble-insoluble-parnian',
+    title: 'آزمایش حل‌شونده‌ها و غیرحل‌شونده‌ها',
+    subtitle:
+      'آزمایش نمک، شکر، آبلیمو، لوبیا و عدس در آب؛ مقایسه مواد حل‌شونده و ته‌نشین‌شونده',
+    category: 'science-research',
+    categoryLabel: 'علمی و پژوهشی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'آزمایش علمی کودکستان',
+    span: '2x2',
+    author: 'پرنیان زارع مهذبیه',
+    tags: [
+      'آزمایش حل‌شونده‌ها و غیرحل‌شونده‌ها',
+      'حل شونده ها و غیر حل شونده ها',
+      'پرنیان زارع مهذبیه',
+      'نمک',
+      'شکر',
+      'آبلیمو',
+      'لوبیا',
+      'عدس',
+      'حلال',
+      'کودکستان',
+      'علمی و پژوهشی',
+    ],
+    detailHeading: 'آزمایش حل‌شونده‌ها و غیرحل‌شونده‌ها — نمک، آبلیمو و حبوبات',
+    detailHook:
+      'مقایسه مواد حل‌شونده (نمک، شکر و آبلیمو) با مواد غیرحل‌شونده (لوبیا و عدس) در آب',
+    overviewParagraphs: [
+      'در این آزمایش علمی، نوآموز در چند لیوان آب می‌ریزد و موادی مانند نمک، شکر، آبلیمو، لوبیا و عدس را در کنار آن‌ها قرار می‌دهد؛ سپس هر ماده را درون آب ریخته و با قاشق هم می‌زند.',
+      'پس از هم زدن مشاهده می‌شود که نمک، شکر و آبلیمو به‌خوبی در آب (به‌عنوان حلال) حل می‌شوند و مواد حل‌شونده هستند، اما دانه‌های لوبیا و عدس در آب حل نمی‌شوند و ته‌نشین باقی می‌مانند.',
+    ],
+    highlights: [
+      {
+        id: 'sip-materials',
+        title: 'آزمون ۵ ماده متنوع در آب',
+        description:
+          'بررسی علمی نمک، شکر، آبلیمو، لوبیا و عدس در لیوان‌های جداگانه آب.',
+        icon: 'flask',
+      },
+      {
+        id: 'sip-solvent',
+        title: 'شناخت حلال و مواد حل‌شونده',
+        description:
+          'مشاهده آمیخته شدن کامل آبلیمو و حل شدن نمک و شکر در آب به‌عنوان حلال.',
+        icon: 'droplet',
+      },
+      {
+        id: 'sip-sediment',
+        title: 'تشخیص مواد غیرحل‌شونده و ته‌نشینی',
+        description:
+          'مشاهده ته‌نشین ماندن لوبیا و عدس در کف لیوان حتی پس از هم زدن با قاشق.',
+        icon: 'sparkles',
+      },
+      {
+        id: 'sip-video',
+        title: 'اجرای آزمایش در فیلم معرفی',
+        description:
+          'ارائه کامل مراحل آزمایش و نتیجه‌گیری علمی به زبان کودکانه در ویدیو.',
+        icon: 'video',
+      },
+    ],
+    capabilities: [
+      'حل‌شونده و غیرحل‌شونده',
+      'نمک و شکر',
+      'آبلیمو',
+      'لوبیا و عدس',
+      'آزمایش علمی',
+      'کودکستان',
+    ],
+    creator: {
+      fullName: 'پرنیان زارع مهذبیه',
+      monogram: 'پ',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'علمی و پژوهشی',
+      role: 'اجراکننده آزمایش علمی',
+      bio: 'نوآموز کودکستان و علاقه‌مند به آزمایش‌های علمی و مقایسه رفتار مواد طبیعی در آب.',
+    },
+    contactLinks: [],
+    mediaTabs: ['video'],
+    theme: {
+      id: 'soluble-parnian-lemon',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #FACC15 28%, #34D399 58%, #FEF08A 84%, transparent 96%)',
+      primaryHex: '#FACC15',
+      secondaryHex: '#34D399',
+      modalSurfaceClass:
+        'border-yellow-400/24 bg-[#07120E]/97 shadow-[0_32px_95px_rgba(3,11,7,0.94),0_0_54px_rgba(250,204,21,0.16),0_0_32px_rgba(52,211,153,0.12)]',
+      modalHeaderClass: 'bg-[#07120E]/94',
+      badgeClass:
+        'border-yellow-400/38 bg-yellow-500/16 text-yellow-100 shadow-[0_0_12px_rgba(250,204,21,0.2)]',
+      closeButtonClass:
+        'hover:border-emerald-400/50 hover:bg-emerald-500/14 focus-visible:ring-yellow-400/75',
+      hookTextClass: 'text-emerald-200',
+      highlightCardClass:
+        'border-yellow-300/[0.11] bg-[#0D1E17]/86 hover:border-emerald-400/42',
+      highlightIconBoxClass: 'border-yellow-400/26 bg-yellow-500/[0.1]',
+      creatorCardClass:
+        'border-yellow-400/22 bg-gradient-to-b from-[#0F221A]/95 to-[#07120E]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(250,204,21,0.34) 0%, rgba(52,211,153,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-yellow-400/50 bg-gradient-to-br from-[#453B0A] to-[#0B3B28] shadow-[0_10px_28px_rgba(250,204,21,0.24)]',
+      metaIconPrimaryClass: 'text-yellow-300',
+      metaIconSecondaryClass: 'text-emerald-300',
+      activeTabClass:
+        'border-yellow-400/52 bg-gradient-to-l from-yellow-500/30 via-emerald-500/20 to-lime-500/22 shadow-[0_0_22px_rgba(250,204,21,0.24)]',
+      videoEmptyClass:
+        'border-yellow-400/24 bg-gradient-to-b from-[#0C1C15] to-[#040A07]',
+      videoIconBoxClass:
+        'border-yellow-400/38 bg-yellow-500/15 text-yellow-200 shadow-[0_0_26px_rgba(250,204,21,0.22)]',
+      videoPathBadgeClass: 'border-emerald-400/32 text-emerald-200',
+      contactCardClass:
+        'border-yellow-300/[0.12] bg-[#0B1A14]/90 hover:border-yellow-400/52 hover:bg-yellow-500/[0.09]',
+      contactIconBoxClass:
+        'border-emerald-400/25 bg-[#040A07]/80 text-yellow-300',
+      contactCopyBtnClass:
+        'border-yellow-300/[0.14] bg-[#040A07]/80 text-yellow-100/80 hover:border-yellow-400/48 hover:bg-yellow-500/16',
+      contactCopiedBtnClass:
+        'border-yellow-400/60 bg-yellow-500/22 text-yellow-50',
+      scrollbarClass: 'project-scroll-parnian',
+    },
+  },
+  {
+    id: 'peacock-birds-iliya',
+    slug: 'peacock-birds-iliya',
+    title: 'آشنایی با پرندگان — دنیای طاووس',
+    subtitle:
+      'ارائه پاورپوینت درباره طاووس؛ شناخت پرهای رنگین‌کمانی، زیبایی و زندگی این پرنده شگفت‌انگیز',
+    category: 'medical-bio',
+    categoryLabel: 'پزشکی و زیست',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'جانورشناسی کودکستان',
+    span: '2x2',
+    author: 'ایلیا نجفی',
+    tags: [
+      'آشنایی با پرندگان',
+      'طاووس',
+      'دنیای طاووس',
+      'ایلیا نجفی',
+      'پاورپوینت',
+      'پرندگان',
+      'کودکستان',
+      'پزشکی و زیست',
+    ],
+    detailHeading: 'آشنایی با پرندگان — معرفی زندگی و زیبایی طاووس',
+    detailHook:
+      'سفری رنگارنگ در قالب پاورپوینت برای شناخت ویژگی‌ها، پرهای چشم‌نواز و زیستگاه طاووس',
+    overviewParagraphs: [
+      'این پروژه در قالب یک فایل پاورپوینت آموزشی، کودکان را با یکی از زیباترین پرندگان طبیعت یعنی طاووس آشنا می‌کند و ویژگی‌های ظاهری، پرهای رنگین‌کمانی و چتر زیبای آن را به زبان ساده معرفی می‌نماید.',
+      'در اسلایدهای این ارائه به شناخت زیستگاه، تغذیه و نکات جالب درباره زندگی طاووس پرداخته شده است تا علاقه کودکان به طبیعت و دنیای پرندگان بیشتر شود.',
+    ],
+    highlights: [
+      {
+        id: 'pbi-plumage',
+        title: 'پرهای رنگین‌کمانی و چتر طاووس',
+        description:
+          'آشنایی با رنگ‌های درخشان فیروزه‌ای، آبی و طلایی و نقش چتر پرهای طاووس.',
+        icon: 'palette',
+      },
+      {
+        id: 'pbi-habitat',
+        title: 'زیستگاه و شیوه تغذیه',
+        description:
+          'معرفی محیط زندگی، غذای مورد علاقه و رفتارهای روزمره طاووس در طبیعت.',
+        icon: 'compass',
+      },
+      {
+        id: 'pbi-learning',
+        title: 'یادگیری دیداری برای کودکان',
+        description:
+          'طراحی محتوای ساده و تصویرمحور برای آشنایی آسان‌تر نوآموزان با پرندگان.',
+        icon: 'bookOpen',
+      },
+      {
+        id: 'pbi-pptx',
+        title: 'ارائه در قالب پاورپوینت (PPTX)',
+        description:
+          'قابل مشاهده مستقیم در نمایشگر اسلاید داخلی نمایشگاه بدون نیاز به نرم‌افزار جانبی.',
+        icon: 'fileText',
+      },
+    ],
+    capabilities: [
+      'طاووس',
+      'آشنایی با پرندگان',
+      'جانورشناسی کودکستان',
+      'پاورپوینت آموزشی',
+      'کودکستان',
+    ],
+    creator: {
+      fullName: 'ایلیا نجفی',
+      monogram: 'ا',
+      gradeAndMajor: 'کودکستان',
+      festivalSection: 'پزشکی و زیست',
+      role: 'پژوهشگر و ارائه‌دهنده کودکستان',
+      bio: 'نوآموز کودکستان و علاقه‌مند به دنیای رنگارنگ پرندگان و شناخت شگفتی‌های طبیعت.',
+    },
+    contactLinks: [],
+    mediaTabs: ['presentation'],
+    presentationFormat: 'pptx',
+    theme: {
+      id: 'peacock-iridescent-teal',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #14B8A6 24%, #60A5FA 52%, #FBBF24 80%, transparent 96%)',
+      primaryHex: '#14B8A6',
+      secondaryHex: '#FBBF24',
+      modalSurfaceClass:
+        'border-teal-400/24 bg-[#051217]/97 shadow-[0_32px_95px_rgba(2,10,13,0.94),0_0_54px_rgba(20,184,166,0.18),0_0_32px_rgba(96,165,250,0.14)]',
+      modalHeaderClass: 'bg-[#051217]/94',
+      badgeClass:
+        'border-teal-400/38 bg-teal-500/16 text-teal-100 shadow-[0_0_12px_rgba(20,184,166,0.2)]',
+      closeButtonClass:
+        'hover:border-amber-400/50 hover:bg-amber-500/14 focus-visible:ring-teal-400/75',
+      hookTextClass: 'text-amber-200',
+      highlightCardClass:
+        'border-teal-300/[0.11] bg-[#0A1E26]/86 hover:border-amber-400/42',
+      highlightIconBoxClass: 'border-teal-400/26 bg-teal-500/[0.1]',
+      creatorCardClass:
+        'border-teal-400/22 bg-gradient-to-b from-[#0C222B]/95 to-[#051217]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(20,184,166,0.34) 0%, rgba(251,191,36,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-teal-400/50 bg-gradient-to-br from-[#0B3D3E] to-[#1E3A8A] shadow-[0_10px_28px_rgba(20,184,166,0.24)]',
+      metaIconPrimaryClass: 'text-teal-300',
+      metaIconSecondaryClass: 'text-amber-300',
+      activeTabClass:
+        'border-teal-400/52 bg-gradient-to-l from-teal-500/30 via-blue-500/22 to-amber-500/22 shadow-[0_0_22px_rgba(20,184,166,0.24)]',
+      videoEmptyClass:
+        'border-teal-400/24 bg-gradient-to-b from-[#081A22] to-[#030A0D]',
+      videoIconBoxClass:
+        'border-teal-400/38 bg-teal-500/15 text-teal-200 shadow-[0_0_26px_rgba(20,184,166,0.22)]',
+      videoPathBadgeClass: 'border-amber-400/32 text-amber-200',
+      contactCardClass:
+        'border-teal-300/[0.12] bg-[#071920]/90 hover:border-teal-400/52 hover:bg-teal-500/[0.09]',
+      contactIconBoxClass:
+        'border-amber-400/25 bg-[#030A0D]/80 text-teal-300',
+      contactCopyBtnClass:
+        'border-teal-300/[0.14] bg-[#030A0D]/80 text-teal-100/80 hover:border-teal-400/48 hover:bg-teal-500/16',
+      contactCopiedBtnClass:
+        'border-teal-400/60 bg-teal-500/22 text-teal-50',
+      scrollbarClass: 'project-scroll-peacock',
+    },
+  },
+  {
+    id: 'alefbatec-school-platform',
+    slug: 'alefbatec-school-platform',
+    title: 'الفباتک؛ پلتفرم مدیریت مدارس',
+    subtitle:
+      'سامانه یکپارچه مدیریت آموزشی، آزمون‌ساز و کارنامه‌ساز هوشمند، کلاس آنلاین و حضور و غیاب',
+    category: 'coding',
+    categoryLabel: 'کدنویسی',
+    gradeLevel: 'secondary',
+    badgeLabel: 'پلتفرم هوشمند مدارس',
+    span: '2x2',
+    author: 'امیر زارع',
+    tags: [
+      'الفباتک',
+      'پلتفرم مدیریت مدارس',
+      'امیر زارع',
+      'یازدهم تجربی',
+      'مدیریت مدرسه',
+      'آزمون‌ساز هوشمند',
+      'کارنامه‌ساز هوشمند',
+      'کلاس آنلاین',
+      'بازپخش کلاس',
+      'حضور و غیاب هوشمند',
+      'نمره‌دهی هوشمند',
+      'فنی و مهندسی',
+      'هوش مصنوعی',
+      'کدنویسی',
+    ],
+    detailHeading: 'الفباتک؛ پلتفرم یکپارچه و هوشمند مدیریت مدارس',
+    detailHook:
+      'تحول دیجیتال مدرسه با یکپارچه‌سازی منابع آموزشی، آزمون‌سازی هوشمند، کلاس آنلاین و ارزشیابی دقیق',
+    overviewParagraphs: [
+      '«الفباتک» یک پلتفرم مدرن و یکپارچه برای مدیریت هوشمند مدارس است که تمامی نیازهای روزمره مدیران، معلمان، دانش‌آموزان و اولیا را در یک بستر منسجم گرد هم می‌آورد. این سامانه با حذف پراکندگی ابزارهای سنتی، مدیریت منابع آموزشی، برگزاری آزمون‌ها و کلاس‌های آنلاین را به‌صورت هماهنگ و سریع در دسترس مدرسه قرار می‌دهد.',
+      'بهره‌گیری از ابزارهای هوشمند در طراحی آزمون، صدور خودکار کارنامه تحلیلی، پشتیبانی هم‌زمان از کلاس‌های حضوری، آنلاین و آرشیو بازپخش جلسات در کنار سیستم حضور و غیاب و نمره‌دهی هوشمند، موجب صرفه‌جویی چشمگیر در زمان کادر آموزشی و ارتقای شفافیت و کیفیت یادگیری دانش‌آموزان می‌شود.',
+    ],
+    highlights: [
+      {
+        id: 'alf-unified-lms',
+        title: 'مدیریت یکپارچه منابع، آزمون و کلاس آنلاین',
+        description:
+          'متمرکزسازی جزوه‌ها، محتوای درسی، آزمون‌ها و کلاس‌های آنلاین در یک پنل واحد و بدون نیاز به ابزارهای پراکنده.',
+        icon: 'layers',
+      },
+      {
+        id: 'alf-smart-exam',
+        title: 'آزمون‌ساز و کارنامه‌ساز هوشمند',
+        description:
+          'طراحی سریع آزمون‌های تستی و تشریحی، تصحیح هوشمند و تولید کارنامه‌های دقیق و تحلیلی برای پیگیری پیشرفت تحصیلی.',
+        icon: 'brainCircuit',
+      },
+      {
+        id: 'alf-live-replay',
+        title: 'کلاس آنلاین، حضوری و بازپخش',
+        description:
+          'پشتیبانی کامل از آموزش ترکیبی شامل برگزاری کلاس آنلاین، مدیریت جلسات حضوری و دسترسی دانش‌آموزان به بازپخش درس‌ها.',
+        icon: 'video',
+      },
+      {
+        id: 'alf-attendance-grading',
+        title: 'سیستم حضور و غیاب و نمره‌دهی هوشمند',
+        description:
+          'ثبت سریع و دقیق حضور و غیاب کلاس‌ها همراه با ثبت، محاسبه و گزارش‌گیری هوشمند نمرات در طول سال تحصیلی.',
+        icon: 'listChecks',
+      },
+    ],
+    capabilities: [
+      'پلتفرم مدیریت مدارس',
+      'آزمون‌ساز هوشمند',
+      'کارنامه‌ساز تحلیلی',
+      'کلاس آنلاین و بازپخش',
+      'حضور و غیاب هوشمند',
+      'نمره‌دهی هوشمند',
+    ],
+    creator: {
+      fullName: 'امیر زارع',
+      monogram: 'ا',
+      gradeAndMajor: 'یازدهم تجربی',
+      festivalSection: 'کدنویسی و فناوری آموزشی',
+      role: 'طراح و توسعه‌دهنده پلتفرم',
+      bio: 'دانش‌آموز پایه یازدهم تجربی و علاقه‌مند به توسعه نرم‌افزارهای هوشمند و تحول دیجیتال در نظام آموزشی مدارس.',
+    },
+    contactLinks: [],
+    mediaTabs: [],
+    theme: {
+      id: 'alefbatec-royal-edtech',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #6366F1 24%, #38BDF8 54%, #34D399 82%, transparent 96%)',
+      primaryHex: '#818CF8',
+      secondaryHex: '#38BDF8',
+      modalSurfaceClass:
+        'border-indigo-400/24 bg-[#080B1A]/97 shadow-[0_32px_95px_rgba(4,6,18,0.94),0_0_54px_rgba(129,140,248,0.18),0_0_32px_rgba(56,189,248,0.14)]',
+      modalHeaderClass: 'bg-[#080B1A]/94',
+      badgeClass:
+        'border-indigo-400/38 bg-indigo-500/16 text-indigo-100 shadow-[0_0_12px_rgba(129,140,248,0.22)]',
+      closeButtonClass:
+        'hover:border-sky-400/50 hover:bg-sky-500/14 focus-visible:ring-indigo-400/75',
+      hookTextClass: 'text-sky-300',
+      highlightCardClass:
+        'border-indigo-300/[0.11] bg-[#0F142C]/86 hover:border-sky-400/42',
+      highlightIconBoxClass: 'border-indigo-400/26 bg-indigo-500/[0.1]',
+      creatorCardClass:
+        'border-indigo-400/22 bg-gradient-to-b from-[#111733]/95 to-[#080B1A]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(129,140,248,0.36) 0%, rgba(56,189,248,0.18) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-indigo-400/50 bg-gradient-to-br from-[#23296B] to-[#0B3252] shadow-[0_10px_28px_rgba(129,140,248,0.26)]',
+      metaIconPrimaryClass: 'text-indigo-300',
+      metaIconSecondaryClass: 'text-sky-300',
+      activeTabClass:
+        'border-indigo-400/52 bg-gradient-to-l from-indigo-500/30 via-sky-500/22 to-emerald-500/20 shadow-[0_0_22px_rgba(129,140,248,0.26)]',
+      videoEmptyClass:
+        'border-indigo-400/24 bg-gradient-to-b from-[#0E1329] to-[#05060F]',
+      videoIconBoxClass:
+        'border-indigo-400/38 bg-indigo-500/15 text-indigo-200 shadow-[0_0_26px_rgba(129,140,248,0.22)]',
+      videoPathBadgeClass: 'border-sky-400/32 text-sky-200',
+      contactCardClass:
+        'border-indigo-300/[0.12] bg-[#0D1226]/90 hover:border-indigo-400/52 hover:bg-indigo-500/[0.09]',
+      contactIconBoxClass:
+        'border-sky-400/25 bg-[#05060F]/80 text-indigo-300',
+      contactCopyBtnClass:
+        'border-indigo-300/[0.14] bg-[#05060F]/80 text-indigo-100/80 hover:border-indigo-400/48 hover:bg-indigo-500/16',
+      contactCopiedBtnClass:
+        'border-indigo-400/60 bg-indigo-500/22 text-indigo-50',
+      scrollbarClass: 'project-scroll-alefbatec',
+    },
+  },
+  {
+    id: 'morabbi-koochooloo',
+    slug: 'morabbi-koochooloo',
+    title: 'مربی کوچولو — Morabbi Koochooloo',
+    subtitle: 'همیار هوشمند درس، استراحت و خواب برای دانش‌آموزان',
+    category: 'engineering',
+    categoryLabel: 'فنی و مهندسی',
+    gradeLevel: 'kindergarten-elementary',
+    badgeLabel: 'پایتون و بینایی ماشین',
+    span: '2x2',
+    author: 'شهراد بشارتی',
+    tags: [
+      'مربی کوچولو',
+      'Morabbi Koochooloo',
+      'شهراد بشارتی',
+      'برنامه‌نویسی پایتون',
+      'برنامه نویسی پایتون',
+      'همیار مطالعه',
+      'سلامت دانش‌آموز',
+      'تشخیص حرکت با وبکم',
+      'اپلیکیشن دسکتاپ',
+      'طراحی مینیمال',
+      'پومودورو',
+      'تایمر مطالعه',
+      'گیاه مجازی',
+      'فیجت آرامش',
+      'پایه چهارم ابتدایی',
+      'فنی و مهندسی',
+    ],
+    detailHeading: 'مربی کوچولو (Morabbi Koochooloo) — همیار هوشمند درس، استراحت و خواب',
+    detailHook: 'همیار هوشمند درس، استراحت و خواب برای دانش‌آموزان',
+    overviewParagraphs: [
+      'بسیاری از دانش‌آموزان هنگام درس خواندن یا کار با کامپیوتر گذر زمان را فراموش می‌کنند، به چشم‌های خود استراحت نمی‌دهند، مدت طولانی بی‌تحرک می‌نشینند و شب‌ها به‌سختی برای خواب آماده می‌شوند. پروژه «مربی کوچولو» یک اپلیکیشن دسکتاپ کاملاً آفلاین و مینیمال است که با زبان پایتون و رابط کاربری مدرن ساخته شده تا مانند یک مربی همراه، چرخه مطالعه، تحرک و استراحت دانش‌آموزان را به‌صورت هوشمند و جذاب مدیریت کند.',
+      'در این برنامه، دانش‌آموز زمان مطالعه خود را تنظیم می‌کند و پس از پایان هر بازه، برنامه او را وارد یک استراحت فعال با وبکم می‌کند تا با حرکت دادن دست‌ها جلوی دوربین، نورهای خورشید و قطره‌های آب را شکار کند. هر مطالعه و استراحت موفق باعث آبیاری و رشد یک گیاه مجازی در ۶ مرحله می‌شود. همچنین بخش استراحت و خواب برنامه با فیجت‌های آرامش‌بخش، تمرین تنفس و صدای باران، به آرامش ذهن دانش‌آموز کمک می‌کند.',
+    ],
+    highlights: [
+      {
+        id: 'mk-pomodoro-timer',
+        title: 'تایمر هوشمند مطالعه و حالت تست داور',
+        description:
+          'تایمر دایره‌ای دقیق با زمان‌های استاندارد دانش‌آموزی (۱۵، ۲۰ و ۲۵ دقیقه) همراه با حالت تست سریع برای ارزیابی آسان کل چرخه برنامه توسط داوران.',
+        icon: 'hourglass',
+      },
+      {
+        id: 'mk-webcam-motion-game',
+        title: 'بازی حرکتی با وبکم (تشخیص حرکت)',
+        description:
+          'اجرای بازی تعاملی «شکار نور خورشید» در زمان استراحت با وبکم برای ایجاد تحرک بدنی و رفع خستگی چشم، همراه با حالت جایگزین خودکار با ماوس.',
+        icon: 'scanEye',
+      },
+      {
+        id: 'mk-sleep-fidget-studio',
+        title: 'استودیوی فیجت آرامش و آماده شدن برای خواب',
+        description:
+          'شامل بوم تعاملی موج‌های آرامش‌بخش، تمرین تنفس هدایت‌شده ۴-۴-۴، تم شب چشم‌نواز و تولید زنده صدای باران و نسیم.',
+        icon: 'moons',
+      },
+      {
+        id: 'mk-virtual-plant-offline',
+        title: 'پرورش گیاه مجازی و اجرای کاملاً آفلاین',
+        description:
+          'سیستم پاداش‌دهی انگیزشی با ۶ مرحله رشد گیاه و ذخیره خودکار پیشرفت کاربر در یک فایل اجرایی مستقل ویندوز (EXE) بدون نیاز به اینترنت.',
+        icon: 'sprout',
+      },
+    ],
+    capabilities: [
+      'برنامه‌نویسی پایتون',
+      'همیار مطالعه',
+      'سلامت دانش‌آموز',
+      'تشخیص حرکت با وبکم',
+      'اپلیکیشن دسکتاپ',
+      'طراحی مینیمال',
+    ],
+    creator: {
+      fullName: 'شهراد بشارتی',
+      monogram: 'ش',
+      gradeAndMajor: 'پایه چهارم ابتدایی',
+      festivalSection: 'فنی و مهندسی',
+      role: 'ایده‌پرداز، طراح و برنامه‌نویس (پروژه انفرادی)',
+      bio: '«علاقه‌مند به برنامه‌نویسی، طراحی ابزارهای کاربردی و ساخت برنامه‌های خلاقانه برای کمک به یادگیری بهتر و سبک زندگی سالم‌تر هم‌سن‌وسالانم هستم.»',
+    },
+    contactLinks: [
+      {
+        id: 'github',
+        label: 'مخزن گیت‌هاب',
+        subLabel: 'github.com/shahradshab/MorabbiKoochooloo',
+        href: 'https://github.com/shahradshab/MorabbiKoochooloo',
+        copyValue: 'https://github.com/shahradshab/MorabbiKoochooloo',
+      },
+    ],
+    mediaTabs: ['gallery'],
+    staticGalleryImages: [
+      '/assets/aistudio/Gemini_Generated_Image_54c9872e274db152_49f6fe4c.jpeg',
+    ],
+    theme: {
+      id: 'morabbi-obsidian-olive',
+      rimGradient:
+        'linear-gradient(90deg, transparent 4%, #4D6B44 22%, #86A873 50%, #C6D69F 74%, #D99B52 90%, transparent 96%)',
+      primaryHex: '#86A873',
+      secondaryHex: '#D99B52',
+      modalSurfaceClass:
+        'border-[#7C9A6D]/28 bg-[#0A0C0A]/97 shadow-[0_32px_95px_rgba(0,0,0,0.92),0_0_56px_rgba(124,154,109,0.18),0_0_28px_rgba(217,155,82,0.1)]',
+      modalHeaderClass: 'bg-[#0A0C0A]/94',
+      badgeClass:
+        'border-[#86A873]/40 bg-[#4D6B44]/24 text-[#DCE8CD] shadow-[0_0_12px_rgba(124,154,109,0.2)]',
+      closeButtonClass:
+        'hover:border-[#9AB988]/55 hover:bg-[#4D6B44]/25 focus-visible:ring-[#86A873]/75',
+      hookTextClass: 'text-[#B9CC96]',
+      highlightCardClass:
+        'border-[#86A873]/[0.14] bg-[#111511]/88 hover:border-[#9AB988]/42',
+      highlightIconBoxClass: 'border-[#86A873]/28 bg-[#4D6B44]/20',
+      creatorCardClass:
+        'border-[#86A873]/24 bg-gradient-to-b from-[#131812]/95 to-[#0A0C0A]/95',
+      avatarGlowCss:
+        'radial-gradient(circle, rgba(134,168,115,0.36) 0%, rgba(217,155,82,0.16) 55%, transparent 78%)',
+      avatarCircleClass:
+        'border-[#86A873]/55 bg-gradient-to-br from-[#273822] to-[#0D110D] shadow-[0_10px_28px_rgba(124,154,109,0.26)]',
+      metaIconPrimaryClass: 'text-[#A7C08E]',
+      metaIconSecondaryClass: 'text-[#E8BC84]',
+      activeTabClass:
+        'border-[#86A873]/55 bg-gradient-to-l from-[#4D6B44]/55 via-[#5C7A52]/38 to-[#86A873]/28 shadow-[0_0_22px_rgba(124,154,109,0.28)]',
+      videoEmptyClass:
+        'border-[#86A873]/26 bg-gradient-to-b from-[#121611] to-[#080A08]',
+      videoIconBoxClass:
+        'border-[#86A873]/40 bg-[#4D6B44]/22 text-[#C6D69F] shadow-[0_0_26px_rgba(124,154,109,0.22)]',
+      videoPathBadgeClass: 'border-[#D99B52]/32 text-[#DCE8CD]',
+      contactCardClass:
+        'border-[#86A873]/[0.16] bg-[#101410]/90 hover:border-[#9AB988]/55 hover:bg-[#4D6B44]/18 hover:shadow-[0_0_26px_rgba(124,154,109,0.22)]',
+      contactIconBoxClass:
+        'border-[#86A873]/28 bg-[#080A08]/85 text-[#B9CC96]',
+      contactCopyBtnClass:
+        'border-[#86A873]/[0.18] bg-[#080A08]/85 text-[#CBE0B5]/85 hover:border-[#9AB988]/50 hover:bg-[#4D6B44]/25 hover:text-[#E7F0DC] focus-visible:ring-[#86A873]/75',
+      contactCopiedBtnClass:
+        'border-[#86A873]/60 bg-[#4D6B44]/35 text-[#E7F0DC] shadow-[0_0_16px_rgba(124,154,109,0.26)]',
+      scrollbarClass: 'project-scroll-olive-moss',
     },
   },
 ];

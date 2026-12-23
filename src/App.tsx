@@ -25,6 +25,7 @@ import { AndroidTouchTipBanner } from './components/AndroidTouchTipBanner';
 import { Navbar } from './components/Navbar';
 import { HeroHeader } from './components/HeroHeader';
 import { FilterBar } from './components/FilterBar';
+import { KindergartenResearchWeekSpotlight } from './components/KindergartenResearchWeekSpotlight';
 import { BentoGridContainer } from './components/BentoGridContainer';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { MitraxCard } from './components/projects/MitraxCard';
@@ -59,6 +60,24 @@ import { DayAndNightCard } from './components/projects/DayAndNightCard';
 import { SolarSystemKidsCard } from './components/projects/SolarSystemKidsCard';
 import { PersianVoicePodcastCard } from './components/projects/PersianVoicePodcastCard';
 import { CipherLabProCard } from './components/projects/CipherLabProCard';
+import { NasaAsteroidSearchCard } from './components/projects/NasaAsteroidSearchCard';
+import { PangolinLifeCard } from './components/projects/PangolinLifeCard';
+import { RecycledScienceInventionsCard } from './components/projects/RecycledScienceInventionsCard';
+import { CanaryLifeCard } from './components/projects/CanaryLifeCard';
+import { PneumaticCraneKidsCard } from './components/projects/PneumaticCraneKidsCard';
+import { RecycledFanKidsCard } from './components/projects/RecycledFanKidsCard';
+import { RecycledElevatorKidsCard } from './components/projects/RecycledElevatorKidsCard';
+import { SolubleInsolubleSofiaCard } from './components/projects/SolubleInsolubleSofiaCard';
+import { BirdsOfPreyAliCard } from './components/projects/BirdsOfPreyAliCard';
+import { MotorboatCraftAliCard } from './components/projects/MotorboatCraftAliCard';
+import { FishingFocusGameRayanCard } from './components/projects/FishingFocusGameRayanCard';
+import { MagicFeatherRastinCard } from './components/projects/MagicFeatherRastinCard';
+import { SolubleInsolubleDelaraCard } from './components/projects/SolubleInsolubleDelaraCard';
+import { PlayfulFruitsParhamCard } from './components/projects/PlayfulFruitsParhamCard';
+import { SolubleInsolubleParnianCard } from './components/projects/SolubleInsolubleParnianCard';
+import { PeacockBirdsIliyaCard } from './components/projects/PeacockBirdsIliyaCard';
+import { AlefbatecPlatformCard } from './components/projects/AlefbatecPlatformCard';
+import { MorabbiKoochoolooCard } from './components/projects/MorabbiKoochoolooCard';
 import { CustomCursor } from './components/CustomCursor';
 
 function shouldSkipPreloader(): boolean {
@@ -195,6 +214,14 @@ export default function App() {
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
             />
+            <AnimatePresence>
+              {selectedGrade === 'kindergarten-elementary' && (
+                <KindergartenResearchWeekSpotlight
+                  key="kindergarten-research-week-spotlight"
+                  pausedExternal={Boolean(selectedProject)}
+                />
+              )}
+            </AnimatePresence>
             <BentoGridContainer
               projects={filteredProjects}
               ariaLabel={t.showcaseRegionAriaLabel}
@@ -336,6 +363,122 @@ export default function App() {
                 }
                 if (project.slug === 'cipherlab-pro') {
                   return <CipherLabProCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'nasa-asteroid-search') {
+                  return (
+                    <NasaAsteroidSearchCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'pangolin-life') {
+                  return <PangolinLifeCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'recycled-science-inventions') {
+                  return (
+                    <RecycledScienceInventionsCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'canary-life') {
+                  return <CanaryLifeCard project={project} onOpen={onOpen} />;
+                }
+                if (project.slug === 'pneumatic-crane-kids') {
+                  return (
+                    <PneumaticCraneKidsCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'recycled-fan-kids') {
+                  return (
+                    <RecycledFanKidsCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'recycled-elevator-kids') {
+                  return (
+                    <RecycledElevatorKidsCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'soluble-insoluble-sofia') {
+                  return (
+                    <SolubleInsolubleSofiaCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'birds-of-prey-ali') {
+                  return (
+                    <BirdsOfPreyAliCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'motorboat-craft-ali') {
+                  return (
+                    <MotorboatCraftAliCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'fishing-focus-game-rayan') {
+                  return (
+                    <FishingFocusGameRayanCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'magic-feather-rastin') {
+                  return (
+                    <MagicFeatherRastinCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'soluble-insoluble-delara') {
+                  return (
+                    <SolubleInsolubleDelaraCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'playful-fruits-parham') {
+                  return (
+                    <PlayfulFruitsParhamCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'soluble-insoluble-parnian') {
+                  return (
+                    <SolubleInsolubleParnianCard
+                      project={project}
+                      onOpen={onOpen}
+                    />
+                  );
+                }
+                if (project.slug === 'peacock-birds-iliya') {
+                  return (
+                    <PeacockBirdsIliyaCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'alefbatec-school-platform') {
+                  return (
+                    <AlefbatecPlatformCard project={project} onOpen={onOpen} />
+                  );
+                }
+                if (project.slug === 'morabbi-koochooloo') {
+                  return (
+                    <MorabbiKoochoolooCard project={project} onOpen={onOpen} />
+                  );
                 }
                 return null;
               }}

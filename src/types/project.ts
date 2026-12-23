@@ -189,6 +189,8 @@ export interface ProjectItem {
   mediaTabs?: MediaTabId[];
   /** Optional bundled/attached gallery image paths under public/ displayed directly in Gallery */
   staticGalleryImages?: string[];
+  /** Optional target number of photo slots shown in multi-photo gallery guides (e.g., 5) */
+  gallerySlots?: number;
   /** Primary file format when the project uses the presentation stage ('pdf' or 'pptx') */
   presentationFormat?: 'pdf' | 'pptx';
   /** Optional custom Persian label for the interactive preview tab */

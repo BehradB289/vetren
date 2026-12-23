@@ -415,6 +415,7 @@ export function ProjectDetailModal({
                   projectTitle={project.title}
                   tabs={project.mediaTabs}
                   staticGalleryImages={project.staticGalleryImages}
+                  gallerySlots={project.gallerySlots}
                   presentationFormat={project.presentationFormat}
                   previewTabLabel={project.previewTabLabel}
                   theme={activeTheme}

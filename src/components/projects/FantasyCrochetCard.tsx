@@ -322,7 +322,7 @@ export function FantasyCrochetCard({
             Yarn · Stitch · Handmade
           </span>
           <span className="rounded border border-amber-300/38 bg-amber-400/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-amber-200">
-            PHOTO
+            5 PHOTOS
           </span>
         </div>
       </div>

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertTriangle,
+  ChevronLeft,
+  ChevronRight,
   Download,
   FileText,
   Film,
@@ -34,6 +36,7 @@ interface MediaShowcaseStageProps {
   projectTitle: string;
   tabs?: MediaTabId[];
   staticGalleryImages?: string[];
+  gallerySlots?: number;
   presentationFormat?: 'pdf' | 'pptx';
   previewTabLabel?: string;
   theme?: ProjectThemeConfig;
@@ -74,6 +77,7 @@ export function MediaShowcaseStage({
   projectTitle,
   tabs = DEFAULT_TABS,
   staticGalleryImages,
+  gallerySlots,
   presentationFormat = 'pdf',
   previewTabLabel,
   theme,
@@ -91,15 +95,27 @@ export function MediaShowcaseStage({
   );
 
   const [activeTab, setActiveTab] = useState<MediaTabId>(visibleTabs[0].id);
-  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [localPptxFile, setLocalPptxFile] = useState<File | null>(null);
   const [localVideoFile, setLocalVideoFile] = useState<File | null>(null);
+  const [localGalleryUrls, setLocalGalleryUrls] = useState<string[]>([]);
 
   useEffect(() => {
     setActiveTab(visibleTabs[0].id);
+    setLightboxIndex(null);
     setLocalPptxFile(null);
     setLocalVideoFile(null);
+    setLocalGalleryUrls((prev) => {
+      prev.forEach((url) => URL.revokeObjectURL(url));
+      return [];
+    });
   }, [slug, visibleTabs]);
+
+  useEffect(() => {
+    return () => {
+      localGalleryUrls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [localGalleryUrls]);
 
   const resolvedStaticGallery = useMemo(
     () => (staticGalleryImages ?? []).map((src) => resolvePublicAssetUrl(src)),
@@ -193,17 +209,49 @@ export function MediaShowcaseStage({
     };
   }, [manifest, tabs, resolvedStaticGallery]);
 
+  const displayedScreenshots = useMemo(
+    () =>
+      localGalleryUrls.length > 0
+        ? localGalleryUrls
+        : availability.availableScreenshots,
+    [localGalleryUrls, availability.availableScreenshots],
+  );
+
+  const lightboxImage =
+    lightboxIndex !== null ? (displayedScreenshots[lightboxIndex] ?? null) : null;
+
   useEffect(() => {
-    if (!lightboxImage) return;
+    if (lightboxIndex === null) return;
+    const total = displayedScreenshots.length;
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        setLightboxImage(null);
+        setLightboxIndex(null);
+      } else if (total > 1 && event.key === 'ArrowRight') {
+        event.stopPropagation();
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev - 1 + total) % total,
+        );
+      } else if (total > 1 && event.key === 'ArrowLeft') {
+        event.stopPropagation();
+        setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % total));
       }
     };
     window.addEventListener('keydown', handleKey, true);
     return () => window.removeEventListener('keydown', handleKey, true);
-  }, [lightboxImage]);
+  }, [lightboxIndex, displayedScreenshots.length]);
+
+  const handleSelectLocalImages = (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const nextUrls = Array.from(files).map((file) => URL.createObjectURL(file));
+    setLocalGalleryUrls((prev) => {
+      prev.forEach((url) => URL.revokeObjectURL(url));
+      return nextUrls;
+    });
+  };
+
+  const targetGallerySlots = gallerySlots && gallerySlots > 1 ? gallerySlots : 0;
+  const isMultiPhotoGallery = targetGallerySlots > 1 || visibleTabs.length > 1;
 
   const expectedFolder = `public/projects/${slug}`;
   const activeTabClass =
@@ -361,13 +409,12 @@ export function MediaShowcaseStage({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-3"
             >
-              {availability.availableScreenshots.length === 1 ? (
+              {displayedScreenshots.length === 1 ? (
                 <button
                   type="button"
-                  onClick={() =>
-                    setLightboxImage(availability.availableScreenshots[0])
-                  }
+                  onClick={() => setLightboxIndex(0)}
                   aria-label={`بزرگ‌نمایی تصویر ${projectTitle}`}
                   className="group relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border border-white/[0.1] bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/45"
                 >
@@ -377,7 +424,7 @@ export function MediaShowcaseStage({
                     style={{ background: rimGradient }}
                   />
                   <img
-                    src={availability.availableScreenshots[0]}
+                    src={displayedScreenshots[0]}
                     alt={`تصویر ${projectTitle}`}
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
@@ -388,34 +435,65 @@ export function MediaShowcaseStage({
                     </span>
                   </span>
                 </button>
-              ) : availability.availableScreenshots.length > 1 ? (
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 p-1">
-                  {availability.availableScreenshots.map((src, idx) => (
-                    <button
-                      key={src}
-                      type="button"
-                      onClick={() => setLightboxImage(src)}
-                      aria-label={`بزرگ‌نمایی تصویر ${idx + 1} از ${projectTitle}`}
-                      className="group relative aspect-video overflow-hidden rounded-xl border border-white/[0.1] bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/45"
-                    >
-                      <img
-                        src={src}
-                        alt={`نمای ${idx + 1} از ${projectTitle}`}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                      <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/40">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/70 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                          <ZoomIn size={18} />
+              ) : displayedScreenshots.length > 1 ? (
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                    <span className="text-xs font-medium text-slate-300">
+                      {displayedScreenshots.length.toLocaleString('fa-IR')} تصویر در گالری پروژه — برای بزرگ‌نمایی کلیک کنید
+                    </span>
+                    {localGalleryUrls.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLocalGalleryUrls((prev) => {
+                            prev.forEach((url) => URL.revokeObjectURL(url));
+                            return [];
+                          })
+                        }
+                        className="rounded-lg border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-slate-200 transition-colors hover:bg-white/[0.12]"
+                      >
+                        بازگشت به حالت پیش‌فرض
+                      </button>
+                    )}
+                  </div>
+                  <div
+                    className={`grid grid-cols-1 gap-3 p-1 ${
+                      displayedScreenshots.length === 2
+                        ? 'sm:grid-cols-2'
+                        : 'sm:grid-cols-2 md:grid-cols-3'
+                    }`}
+                  >
+                    {displayedScreenshots.map((src, idx) => (
+                      <button
+                        key={src}
+                        type="button"
+                        onClick={() => setLightboxIndex(idx)}
+                        aria-label={`بزرگ‌نمایی تصویر ${idx + 1} از ${projectTitle}`}
+                        className="group relative aspect-video overflow-hidden rounded-xl border border-white/[0.1] bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/45"
+                      >
+                        <img
+                          src={src}
+                          alt={`نمای ${idx + 1} از ${projectTitle}`}
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <span className="absolute top-2 right-2 rounded-lg border border-white/15 bg-black/70 px-2 py-0.5 text-[10px] font-bold text-white/90">
+                          {(idx + 1).toLocaleString('fa-IR')} /{' '}
+                          {displayedScreenshots.length.toLocaleString('fa-IR')}
                         </span>
-                      </span>
-                    </button>
-                  ))}
+                        <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/40">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/70 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                            <ZoomIn size={18} />
+                          </span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               ) : (
                 <div
                   data-testid="gallery-empty-state"
-                  className={`relative flex min-h-[235px] sm:aspect-video w-full flex-col items-center justify-center gap-3.5 sm:gap-4 overflow-hidden rounded-xl border border-dashed px-4 py-6 sm:p-6 text-center ${videoEmptyClass}`}
+                  className={`relative flex min-h-[250px] sm:min-h-[320px] w-full flex-col items-center justify-center gap-3.5 sm:gap-4 overflow-hidden rounded-xl border border-dashed px-4 py-6 sm:p-6 text-center ${videoEmptyClass}`}
                 >
                   <div
                     aria-hidden="true"
@@ -427,26 +505,77 @@ export function MediaShowcaseStage({
                   >
                     <ImageIcon size={22} aria-hidden="true" />
                   </div>
-                  <div className="max-w-md space-y-1.5">
+                  <div className="max-w-lg space-y-1.5">
                     <p className="text-[13px] sm:text-base font-bold text-white">
-                      {visibleTabs.length > 1
-                        ? 'گالری تصاویر پروژه آماده بارگذاری است'
-                        : 'تصویر پروژه آماده بارگذاری است'}
+                      {targetGallerySlots > 1
+                        ? `گالری چندتصویری آماده بارگذاری است (ظرفیت ${targetGallerySlots.toLocaleString('fa-IR')} عکس یا بیشتر)`
+                        : visibleTabs.length > 1
+                          ? 'گالری تصاویر پروژه آماده بارگذاری است'
+                          : 'تصویر پروژه آماده بارگذاری است'}
                     </p>
-                    <p className="text-[11.5px] sm:text-[13px] leading-relaxed text-slate-400">
-                      {visibleTabs.length > 1
-                        ? 'تصاویر پروژه را با نام‌های 1.png تا 3.png (یا photo.jpg) در مسیر زیر قرار دهید تا به‌صورت خودکار نمایش داده شوند:'
-                        : 'فایل تصویر را در مسیر زیر قرار دهید تا به‌صورت خودکار با قابلیت بزرگ‌نمایی نمایش داده شود:'}
+                    <p className="text-[11.5px] sm:text-[13px] leading-relaxed text-slate-300/85">
+                      {isMultiPhotoGallery
+                        ? `عکس‌های پروژه را با نام‌های 1.jpg تا ${(targetGallerySlots || 5).toLocaleString('en-US')}.jpg (یا هر نام دلخواه با فرمت JPG، PNG یا WebP) بدون نیاز به تغییر نام در پوشه زیر قرار دهید تا همه به‌صورت خودکار در گالری نمایش داده شوند:`
+                        : 'فایل تصویر را با هر نام دلخواه (JPG، PNG یا WebP) در پوشه زیر قرار دهید تا به‌صورت خودکار با قابلیت بزرگ‌نمایی نمایش داده شود:'}
                     </p>
                   </div>
+
+                  {targetGallerySlots > 1 && (
+                    <div
+                      data-testid="gallery-multi-slots"
+                      className="grid w-full max-w-2xl grid-cols-2 gap-2 sm:grid-cols-5"
+                    >
+                      {Array.from({ length: targetGallerySlots }, (_, i) => (
+                        <div
+                          key={i}
+                          className="flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-white/[0.14] bg-black/35 px-2.5 py-2.5"
+                        >
+                          <ImageIcon
+                            size={15}
+                            className="text-slate-400"
+                            aria-hidden="true"
+                          />
+                          <span className="text-[11px] font-semibold text-slate-200">
+                            تصویر {(i + 1).toLocaleString('fa-IR')}
+                          </span>
+                          <span
+                            dir="ltr"
+                            className="font-mono text-[10px] text-slate-400"
+                          >
+                            {i + 1}.jpg
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
                   <span
                     dir="ltr"
                     className={`rounded-xl border bg-black/60 px-3.5 py-1.5 font-mono text-[11px] sm:text-xs ${videoPathBadgeClass}`}
                   >
-                    {visibleTabs.length > 1
-                      ? `${expectedFolder}/1.png`
+                    {isMultiPhotoGallery
+                      ? `${expectedFolder}/`
                       : `${expectedFolder}/photo.jpg`}
                   </span>
+
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2 text-[11px] sm:text-xs font-medium text-slate-200 transition-colors hover:border-white/30 hover:bg-white/[0.12] hover:text-white">
+                    <Upload size={14} aria-hidden="true" />
+                    <span>
+                      {isMultiPhotoGallery
+                        ? 'پیش‌نمایش آزمایشی تصاویر از دستگاه'
+                        : 'پیش‌نمایش آزمایشی تصویر از دستگاه'}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*,.jpg,.jpeg,.png,.webp,.avif"
+                      multiple={isMultiPhotoGallery}
+                      className="sr-only"
+                      onChange={(event) => {
+                        handleSelectLocalImages(event.target.files);
+                        event.target.value = '';
+                      }}
+                    />
+                  </label>
                 </div>
               )}
             </motion.div>
@@ -593,30 +722,68 @@ export function MediaShowcaseStage({
         </AnimatePresence>
       </div>
 
-      {/* Lightbox Image Zoom Viewer */}
+      {/* Lightbox Image Zoom Viewer (with multi-photo prev/next navigation) */}
       <AnimatePresence>
-        {lightboxImage && (
+        {lightboxImage && lightboxIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setLightboxImage(null)}
+            onClick={() => setLightboxIndex(null)}
             className="fixed inset-0 z-[120] flex items-center justify-center bg-black/88 p-4 backdrop-blur-md"
           >
             <button
               type="button"
-              onClick={() => setLightboxImage(null)}
+              onClick={() => setLightboxIndex(null)}
               aria-label="بستن بزرگ‌نمایی تصویر"
-              className="absolute top-5 left-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-black/70 text-white transition-colors hover:bg-white/15"
+              className="absolute top-5 left-5 z-20 flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-black/70 text-white transition-colors hover:bg-white/15"
             >
               <X size={20} />
             </button>
+
+            {displayedScreenshots.length > 1 && (
+              <>
+                <span className="absolute top-6 right-6 z-20 rounded-xl border border-white/15 bg-black/70 px-3 py-1.5 text-xs font-bold text-white">
+                  {(lightboxIndex + 1).toLocaleString('fa-IR')} از{' '}
+                  {displayedScreenshots.length.toLocaleString('fa-IR')}
+                </span>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setLightboxIndex(
+                      (lightboxIndex - 1 + displayedScreenshots.length) %
+                        displayedScreenshots.length,
+                    );
+                  }}
+                  aria-label="تصویر قبلی"
+                  className="absolute right-4 sm:right-6 z-20 flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-black/70 text-white transition-colors hover:bg-white/15"
+                >
+                  <ChevronRight size={22} />
+                </button>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setLightboxIndex(
+                      (lightboxIndex + 1) % displayedScreenshots.length,
+                    );
+                  }}
+                  aria-label="تصویر بعدی"
+                  className="absolute left-4 sm:left-6 z-20 flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-black/70 text-white transition-colors hover:bg-white/15"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+              </>
+            )}
+
             <motion.img
+              key={lightboxImage}
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               src={lightboxImage}
-              alt={projectTitle}
+              alt={`${projectTitle} - تصویر ${lightboxIndex + 1}`}
               referrerPolicy="no-referrer"
               onClick={(event) => event.stopPropagation()}
               className="max-h-[86vh] max-w-[92vw] rounded-2xl border border-white/15 object-contain shadow-2xl"

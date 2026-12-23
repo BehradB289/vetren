@@ -1229,6 +1229,292 @@ html::-webkit-scrollbar-corner,
   background: transparent;
 }
 
+.project-scroll-asteroid {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.44) transparent;
+}
+.project-scroll-asteroid::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-asteroid::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-asteroid::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(245, 158, 11, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-asteroid::-webkit-scrollbar-thumb:hover { background-color: rgba(56, 189, 248, 0.82); }
+.project-scroll-asteroid::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-pangolin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 158, 11, 0.44) transparent;
+}
+.project-scroll-pangolin::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-pangolin::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-pangolin::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(132, 204, 22, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-pangolin::-webkit-scrollbar-thumb:hover { background-color: rgba(245, 158, 11, 0.82); }
+.project-scroll-pangolin::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-recycled {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 185, 129, 0.44) transparent;
+}
+.project-scroll-recycled::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-recycled::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-recycled::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(251, 191, 36, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-recycled::-webkit-scrollbar-thumb:hover { background-color: rgba(16, 185, 129, 0.82); }
+.project-scroll-recycled::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-canary {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(250, 204, 21, 0.44) transparent;
+}
+.project-scroll-canary::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-canary::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-canary::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(74, 222, 128, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-canary::-webkit-scrollbar-thumb:hover { background-color: rgba(250, 204, 21, 0.82); }
+.project-scroll-canary::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-crane {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 158, 11, 0.44) transparent;
+}
+.project-scroll-crane::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-crane::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-crane::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(56, 189, 248, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-crane::-webkit-scrollbar-thumb:hover { background-color: rgba(245, 158, 11, 0.82); }
+.project-scroll-crane::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-fan {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.44) transparent;
+}
+.project-scroll-fan::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-fan::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-fan::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(253, 186, 116, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-fan::-webkit-scrollbar-thumb:hover { background-color: rgba(34, 211, 238, 0.82); }
+.project-scroll-fan::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-elevator {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(129, 140, 248, 0.44) transparent;
+}
+.project-scroll-elevator::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-elevator::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-elevator::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(251, 113, 133, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-elevator::-webkit-scrollbar-thumb:hover { background-color: rgba(129, 140, 248, 0.82); }
+.project-scroll-elevator::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-sofia {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.44) transparent;
+}
+.project-scroll-sofia::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-sofia::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-sofia::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(251, 191, 36, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-sofia::-webkit-scrollbar-thumb:hover { background-color: rgba(56, 189, 248, 0.82); }
+.project-scroll-sofia::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-raptor {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 158, 11, 0.44) transparent;
+}
+.project-scroll-raptor::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-raptor::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-raptor::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(234, 88, 12, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-raptor::-webkit-scrollbar-thumb:hover { background-color: rgba(245, 158, 11, 0.82); }
+.project-scroll-raptor::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-motorboat {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.44) transparent;
+}
+.project-scroll-motorboat::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-motorboat::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-motorboat::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(251, 113, 133, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-motorboat::-webkit-scrollbar-thumb:hover { background-color: rgba(56, 189, 248, 0.82); }
+.project-scroll-motorboat::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-fishing {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(45, 212, 191, 0.44) transparent;
+}
+.project-scroll-fishing::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-fishing::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-fishing::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(251, 146, 60, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-fishing::-webkit-scrollbar-thumb:hover { background-color: rgba(45, 212, 191, 0.82); }
+.project-scroll-fishing::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-feather {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(103, 232, 249, 0.44) transparent;
+}
+.project-scroll-feather::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-feather::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-feather::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(167, 139, 250, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-feather::-webkit-scrollbar-thumb:hover { background-color: rgba(103, 232, 249, 0.82); }
+.project-scroll-feather::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-delara {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 114, 182, 0.44) transparent;
+}
+.project-scroll-delara::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-delara::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-delara::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(52, 211, 153, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-delara::-webkit-scrollbar-thumb:hover { background-color: rgba(244, 114, 182, 0.82); }
+.project-scroll-delara::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-tangerine {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 146, 60, 0.44) transparent;
+}
+.project-scroll-tangerine::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-tangerine::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-tangerine::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(56, 189, 248, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-tangerine::-webkit-scrollbar-thumb:hover { background-color: rgba(251, 146, 60, 0.82); }
+.project-scroll-tangerine::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-parnian {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(250, 204, 21, 0.44) transparent;
+}
+.project-scroll-parnian::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-parnian::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-parnian::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(52, 211, 153, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-parnian::-webkit-scrollbar-thumb:hover { background-color: rgba(250, 204, 21, 0.82); }
+.project-scroll-parnian::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-peacock {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 184, 166, 0.44) transparent;
+}
+.project-scroll-peacock::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-peacock::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-peacock::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(251, 191, 36, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-peacock::-webkit-scrollbar-thumb:hover { background-color: rgba(20, 184, 166, 0.82); }
+.project-scroll-peacock::-webkit-scrollbar-corner { background: transparent; }
+
+.project-scroll-alefbatec {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(129, 140, 248, 0.44) transparent;
+}
+.project-scroll-alefbatec::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-alefbatec::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-alefbatec::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(56, 189, 248, 0.36);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-alefbatec::-webkit-scrollbar-thumb:hover { background-color: rgba(129, 140, 248, 0.82); }
+.project-scroll-alefbatec::-webkit-scrollbar-corner { background: transparent; }
+
+/* Isolated Project Modal Scrollbar (Matte Black + Olive/Moss Green — Morabbi Koochooloo) */
+.project-scroll-olive-moss { scrollbar-width: thin; scrollbar-color: rgba(134, 168, 115, 0.48) transparent; }
+.project-scroll-olive-moss::-webkit-scrollbar { width: 7px; height: 7px; }
+.project-scroll-olive-moss::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.project-scroll-olive-moss::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: rgba(124, 154, 109, 0.42);
+  transition: background-color 0.2s ease;
+}
+.project-scroll-olive-moss::-webkit-scrollbar-thumb:hover { background-color: rgba(167, 192, 142, 0.82); }
+.project-scroll-olive-moss::-webkit-scrollbar-corner { background: transparent; }
+
 /* Desktop / Laptop Fine-Pointer Custom Cursor Support (never affects touch or narrow mobile devices) */
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
   html.has-custom-cursor,

@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Sparkles,
   Upload,
+  Volume2,
   X,
 } from 'lucide-react';
 import type { ProjectThemeConfig } from '../../types/project';
@@ -31,6 +32,8 @@ interface UniversalVideoPlayerProps {
   posterUrl?: string | null;
   projectTitle: string;
   theme?: ProjectThemeConfig;
+  autoPlay?: boolean;
+  pausedExternal?: boolean;
   onClearLocalFile?: () => void;
   onSelectLocalFile?: (file: File) => void;
 }
@@ -90,6 +93,8 @@ export function UniversalVideoPlayer({
   posterUrl,
   projectTitle,
   theme,
+  autoPlay = false,
+  pausedExternal = false,
   onClearLocalFile,
   onSelectLocalFile,
 }: UniversalVideoPlayerProps) {
@@ -98,11 +103,13 @@ export function UniversalVideoPlayer({
   const abortRef = useRef<AbortController | null>(null);
   const rawBufferRef = useRef<Uint8Array<ArrayBuffer> | null>(null);
   const transcodeAttemptedRef = useRef<boolean>(false);
+  const autoPlayTriggeredRef = useRef<string>('');
 
   const [candidateIndex, setCandidateIndex] = useState(0);
   const [mode, setMode] = useState<PlayerMode>('direct');
   const [activeSrc, setActiveSrc] = useState<string>('');
   const [isBuffering, setIsBuffering] = useState(true);
+  const [autoMutedFallback, setAutoMutedFallback] = useState(false);
   const [downloadProgress, setDownloadProgress] = useState<number | null>(null);
   const [transcodeStage, setTranscodeStage] =
     useState<TranscodeStage>('loading-engine');
@@ -596,6 +603,46 @@ export function UniversalVideoPlayer({
     }
   };
 
+  useEffect(() => {
+    if (pausedExternal && videoRef.current && !videoRef.current.paused) {
+      videoRef.current.pause();
+    }
+  }, [pausedExternal]);
+
+  const tryAutoPlay = useCallback(() => {
+    if (!autoPlay || pausedExternal) return;
+    const el = videoRef.current;
+    if (!el || !activeSrc) return;
+    const triggerKey = `${activeSrc}-${retryCounter}`;
+    if (autoPlayTriggeredRef.current === triggerKey) return;
+    autoPlayTriggeredRef.current = triggerKey;
+
+    el.play()
+      .then(() => {
+        setAutoMutedFallback(false);
+      })
+      .catch(() => {
+        if (!videoRef.current) return;
+        videoRef.current.muted = true;
+        setAutoMutedFallback(true);
+        videoRef.current.play().catch(() => {
+          // User can press play manually if autoplay is strictly blocked
+        });
+      });
+  }, [autoPlay, pausedExternal, activeSrc, retryCounter]);
+
+  const handleUnmuteAutoPlay = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = false;
+    setAutoMutedFallback(false);
+    if (el.paused) {
+      el.play().catch(() => {
+        // ignore
+      });
+    }
+  };
+
   const handleCyclePlaybackRate = () => {
     const idx = PLAYBACK_RATES.indexOf(
       playbackRate as (typeof PLAYBACK_RATES)[number],
@@ -725,16 +772,35 @@ export function UniversalVideoPlayer({
             src={activeSrc}
             controls
             playsInline
-            preload="metadata"
+            preload={autoPlay ? 'auto' : 'metadata'}
             poster={posterUrl ?? undefined}
-            aria-label={`پخش ویدیوی پروژه ${projectTitle}`}
+            aria-label={`پخش ویدیوی ${projectTitle}`}
             onLoadedMetadata={handleLoadedMetadata}
-            onCanPlay={() => setIsBuffering(false)}
+            onCanPlay={() => {
+              setIsBuffering(false);
+              tryAutoPlay();
+            }}
             onWaiting={() => setIsBuffering(true)}
             onPlaying={() => setIsBuffering(false)}
+            onVolumeChange={() => {
+              if (videoRef.current && !videoRef.current.muted) {
+                setAutoMutedFallback(false);
+              }
+            }}
             onError={handleVideoError}
             className="h-full w-full bg-black object-contain"
           />
+        )}
+
+        {autoMutedFallback && !showOverlay && (
+          <button
+            type="button"
+            onClick={handleUnmuteAutoPlay}
+            className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-xl border border-amber-400/50 bg-black/75 px-3 py-1.5 text-xs font-bold text-amber-200 shadow-[0_8px_24px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all hover:border-amber-300 hover:bg-amber-500/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            <Volume2 size={14} aria-hidden="true" />
+            <span>وصل صدا</span>
+          </button>
         )}
 
         {/* Buffering / Download / Universal In-Browser Transcoding Overlay */}

@@ -16,8 +16,8 @@ import {
 import { computeTransitionRadius, getInitialTheme } from './theme';
 import { isAndroidUserAgent, shouldShowAndroidTouchTip } from './device';
 
-test('PROJECTS registry contains all 32 projects with Behrad’s 5 flagships first and correct media tab order', () => {
-  assert.equal(PROJECTS.length, 32);
+test('PROJECTS registry contains all 50 projects with Behrad’s 5 flagships first and correct media tab order', () => {
+  assert.equal(PROJECTS.length, 50);
   assert.equal(PROJECTS[0].slug, 'mitrax');
   assert.equal(PROJECTS[1].slug, 'ocupilot-pro');
   assert.equal(PROJECTS[2].slug, 'neurospace-omega');
@@ -55,6 +55,24 @@ test('PROJECTS registry contains all 32 projects with Behrad’s 5 flagships fir
   const solarSystemKids = PROJECTS.find((p) => p.slug === 'solar-system-kids');
   const persianPodcast = PROJECTS.find((p) => p.slug === 'persian-voice-podcast');
   const cipherLabPro = PROJECTS.find((p) => p.slug === 'cipherlab-pro');
+  const nasaAsteroid = PROJECTS.find((p) => p.slug === 'nasa-asteroid-search');
+  const pangolinLife = PROJECTS.find((p) => p.slug === 'pangolin-life');
+  const recycledScience = PROJECTS.find((p) => p.slug === 'recycled-science-inventions');
+  const canaryLife = PROJECTS.find((p) => p.slug === 'canary-life');
+  const pneumaticCrane = PROJECTS.find((p) => p.slug === 'pneumatic-crane-kids');
+  const recycledFan = PROJECTS.find((p) => p.slug === 'recycled-fan-kids');
+  const recycledElevator = PROJECTS.find((p) => p.slug === 'recycled-elevator-kids');
+  const solubleSofia = PROJECTS.find((p) => p.slug === 'soluble-insoluble-sofia');
+  const birdsOfPrey = PROJECTS.find((p) => p.slug === 'birds-of-prey-ali');
+  const motorboatCraft = PROJECTS.find((p) => p.slug === 'motorboat-craft-ali');
+  const fishingGame = PROJECTS.find((p) => p.slug === 'fishing-focus-game-rayan');
+  const magicFeather = PROJECTS.find((p) => p.slug === 'magic-feather-rastin');
+  const solubleDelara = PROJECTS.find((p) => p.slug === 'soluble-insoluble-delara');
+  const playfulFruits = PROJECTS.find((p) => p.slug === 'playful-fruits-parham');
+  const solubleParnian = PROJECTS.find((p) => p.slug === 'soluble-insoluble-parnian');
+  const peacockBirds = PROJECTS.find((p) => p.slug === 'peacock-birds-iliya');
+  const alefbatec = PROJECTS.find((p) => p.slug === 'alefbatec-school-platform');
+  const morabbiKoochooloo = PROJECTS.find((p) => p.slug === 'morabbi-koochooloo');
   assert.ok(mitrax, 'Mitrax project must exist');
   assert.ok(ocuPilot, 'OcuPilot Pro project must exist');
   assert.ok(neuroSpace, 'NeuroSpace project must exist');
@@ -87,13 +105,31 @@ test('PROJECTS registry contains all 32 projects with Behrad’s 5 flagships fir
   assert.ok(solarSystemKids, 'Solar System Kids project must exist');
   assert.ok(persianPodcast, 'Persian Voice Podcast project must exist');
   assert.ok(cipherLabPro, 'CipherLab Pro project must exist');
+  assert.ok(nasaAsteroid, 'NASA Asteroid Search project must exist');
+  assert.ok(pangolinLife, 'Pangolin Life project must exist');
+  assert.ok(recycledScience, 'Recycled Science Inventions project must exist');
+  assert.ok(canaryLife, 'Canary Life project must exist');
+  assert.ok(pneumaticCrane, 'Pneumatic Crane Kids project must exist');
+  assert.ok(recycledFan, 'Recycled Fan Kids project must exist');
+  assert.ok(recycledElevator, 'Recycled Elevator Kids project must exist');
+  assert.ok(solubleSofia, 'Soluble Sofia project must exist');
+  assert.ok(birdsOfPrey, 'Birds of Prey Ali project must exist');
+  assert.ok(motorboatCraft, 'Motorboat Craft Ali project must exist');
+  assert.ok(fishingGame, 'Fishing Focus Game Rayan project must exist');
+  assert.ok(magicFeather, 'Magic Feather Rastin project must exist');
+  assert.ok(solubleDelara, 'Soluble Delara project must exist');
+  assert.ok(playfulFruits, 'Playful Fruits Parham project must exist');
+  assert.ok(solubleParnian, 'Soluble Parnian project must exist');
+  assert.ok(peacockBirds, 'Peacock Birds Iliya project must exist');
+  assert.ok(alefbatec, 'Alefbatec Platform project must exist');
+  assert.ok(morabbiKoochooloo, 'Morabbi Koochooloo project must exist');
 
   assert.equal(mitrax.category, 'ai');
   assert.equal(mitrax.categoryLabel, 'هوش مصنوعی');
   assert.equal(mitrax.gradeLevel, 'secondary');
   assert.equal(mitrax.creator.fullName, 'بهراد بشارتی');
   assert.equal(mitrax.creator.gradeAndMajor, '۱۱ تجربی');
-  assert.deepEqual(mitrax.mediaTabs, ['preview', 'video']);
+  assert.deepEqual(mitrax.mediaTabs, ['preview']);
   assert.equal(mitrax.theme?.id, 'mitrax-obsidian-blue');
 
   assert.equal(ocuPilot.title, 'OcuPilot Pro v5.0 — کنترل ماوس با چشم');
@@ -317,6 +353,7 @@ test('PROJECTS registry contains all 32 projects with Behrad’s 5 flagships fir
   assert.equal(fantasyCrochet.creator.fullName, 'رستا معینی');
   assert.equal(fantasyCrochet.creator.gradeAndMajor, 'پایه هفتم');
   assert.deepEqual(fantasyCrochet.mediaTabs, ['gallery']);
+  assert.equal(fantasyCrochet.gallerySlots, 5);
   assert.equal(fantasyCrochet.highlights.length, 5);
   assert.equal(fantasyCrochet.contactLinks.length, 0);
   assert.equal(fantasyCrochet.theme?.id, 'crochet-warm-yarn');
@@ -420,6 +457,107 @@ test('PROJECTS registry contains all 32 projects with Behrad’s 5 flagships fir
   assert.equal(cipherLabPro.contactLinks[3].subLabel, '@tahazo26');
   assert.equal(cipherLabPro.theme?.id, 'cipherlab-matrix-emerald');
 
+  assert.equal(nasaAsteroid.category, 'science-research');
+  assert.equal(nasaAsteroid.gradeLevel, 'secondary');
+  assert.deepEqual(nasaAsteroid.mediaTabs, ['gallery']);
+  assert.equal(nasaAsteroid.gallerySlots, 5);
+  assert.equal(nasaAsteroid.highlights.length, 6);
+  assert.equal(nasaAsteroid.theme?.id, 'nasa-asteroid-cobalt');
+
+  assert.equal(pangolinLife.category, 'medical-bio');
+  assert.equal(pangolinLife.gradeLevel, 'kindergarten-elementary');
+  assert.equal(pangolinLife.creator.fullName, 'دلسا دلدار');
+  assert.deepEqual(pangolinLife.mediaTabs, ['video']);
+
+  assert.equal(recycledScience.category, 'science-research');
+  assert.equal(recycledScience.gradeLevel, 'kindergarten-elementary');
+  assert.equal(recycledScience.creator.fullName, 'آوینا حیدرزاده و ویانا حیدرزاده');
+  assert.deepEqual(recycledScience.mediaTabs, ['video']);
+
+  assert.equal(canaryLife.category, 'medical-bio');
+  assert.equal(canaryLife.gradeLevel, 'kindergarten-elementary');
+  assert.equal(canaryLife.creator.fullName, 'الارا هدایت');
+  assert.deepEqual(canaryLife.mediaTabs, ['video']);
+
+  assert.equal(pneumaticCrane.category, 'engineering');
+  assert.equal(pneumaticCrane.gradeLevel, 'kindergarten-elementary');
+  assert.equal(pneumaticCrane.creator.fullName, 'آبتین بهروزی');
+  assert.deepEqual(pneumaticCrane.mediaTabs, ['video']);
+
+  assert.equal(recycledFan.category, 'engineering');
+  assert.equal(recycledFan.gradeLevel, 'kindergarten-elementary');
+  assert.equal(recycledFan.creator.fullName, 'نیلا رحیمی‌کیا');
+  assert.deepEqual(recycledFan.mediaTabs, ['video']);
+
+  assert.equal(recycledElevator.category, 'engineering');
+  assert.equal(recycledElevator.gradeLevel, 'kindergarten-elementary');
+  assert.equal(recycledElevator.creator.fullName, 'هلما هوشمند');
+  assert.deepEqual(recycledElevator.mediaTabs, ['video']);
+
+  assert.equal(solubleSofia.category, 'science-research');
+  assert.equal(solubleSofia.gradeLevel, 'kindergarten-elementary');
+  assert.equal(solubleSofia.creator.fullName, 'سوفیا مرادی');
+  assert.deepEqual(solubleSofia.mediaTabs, ['video']);
+
+  assert.equal(birdsOfPrey.category, 'medical-bio');
+  assert.equal(birdsOfPrey.gradeLevel, 'kindergarten-elementary');
+  assert.equal(birdsOfPrey.creator.fullName, 'علی عبدالهی');
+  assert.deepEqual(birdsOfPrey.mediaTabs, ['video']);
+
+  assert.equal(motorboatCraft.category, 'engineering');
+  assert.equal(motorboatCraft.gradeLevel, 'kindergarten-elementary');
+  assert.equal(motorboatCraft.creator.fullName, 'علی عبدالهی');
+  assert.deepEqual(motorboatCraft.mediaTabs, ['video']);
+
+  assert.equal(fishingGame.category, 'engineering');
+  assert.equal(fishingGame.gradeLevel, 'kindergarten-elementary');
+  assert.equal(fishingGame.creator.fullName, 'رایان افراسیابی');
+  assert.deepEqual(fishingGame.mediaTabs, ['video']);
+
+  assert.equal(magicFeather.category, 'medical-bio');
+  assert.equal(magicFeather.gradeLevel, 'kindergarten-elementary');
+  assert.equal(magicFeather.creator.fullName, 'راستین رهاور');
+  assert.deepEqual(magicFeather.mediaTabs, ['video']);
+
+  assert.equal(solubleDelara.category, 'science-research');
+  assert.equal(solubleDelara.gradeLevel, 'kindergarten-elementary');
+  assert.equal(solubleDelara.creator.fullName, 'دلارا پوریامهر');
+  assert.deepEqual(solubleDelara.mediaTabs, ['video']);
+
+  assert.equal(playfulFruits.category, 'science-research');
+  assert.equal(playfulFruits.gradeLevel, 'kindergarten-elementary');
+  assert.equal(playfulFruits.creator.fullName, 'پرهام حسینی فهندژسعدی');
+  assert.deepEqual(playfulFruits.mediaTabs, ['video']);
+
+  assert.equal(solubleParnian.category, 'science-research');
+  assert.equal(solubleParnian.gradeLevel, 'kindergarten-elementary');
+  assert.equal(solubleParnian.creator.fullName, 'پرنیان زارع مهذبیه');
+  assert.deepEqual(solubleParnian.mediaTabs, ['video']);
+
+  assert.equal(peacockBirds.category, 'medical-bio');
+  assert.equal(peacockBirds.gradeLevel, 'kindergarten-elementary');
+  assert.equal(peacockBirds.creator.fullName, 'ایلیا نجفی');
+  assert.deepEqual(peacockBirds.mediaTabs, ['presentation']);
+  assert.equal(peacockBirds.presentationFormat, 'pptx');
+
+  assert.equal(alefbatec.category, 'coding');
+  assert.equal(alefbatec.gradeLevel, 'secondary');
+  assert.equal(alefbatec.creator.fullName, 'امیر زارع');
+  assert.equal(alefbatec.creator.gradeAndMajor, 'یازدهم تجربی');
+  assert.deepEqual(alefbatec.mediaTabs, []);
+  assert.equal(alefbatec.highlights.length, 4);
+
+  assert.equal(morabbiKoochooloo.category, 'engineering');
+  assert.equal(morabbiKoochooloo.gradeLevel, 'kindergarten-elementary');
+  assert.equal(morabbiKoochooloo.creator.fullName, 'شهراد بشارتی');
+  assert.equal(morabbiKoochooloo.creator.gradeAndMajor, 'پایه چهارم ابتدایی');
+  assert.deepEqual(morabbiKoochooloo.mediaTabs, ['gallery']);
+  assert.equal(PROJECTS[PROJECTS.length - 1].slug, 'morabbi-koochooloo');
+  assert.equal(morabbiKoochooloo.staticGalleryImages?.length, 1);
+  assert.equal(morabbiKoochooloo.contactLinks[0]?.href, 'https://github.com/shahradshab/MorabbiKoochooloo');
+  assert.equal(morabbiKoochooloo.contactLinks[0]?.copyValue, 'https://github.com/shahradshab/MorabbiKoochooloo');
+  assert.equal(morabbiKoochooloo.theme?.id, 'morabbi-obsidian-olive');
+
   const serialized = JSON.stringify(mitrax);
   const forbidden = [
     'Python',
@@ -461,13 +599,13 @@ test('CATEGORIES contains all 7 Persian categories including separate هوش م�
   assert.equal(CATEGORIES[3].id, 'coding');
 });
 
-test('filterProjects matches all 32 projects by category and Persian/English queries', () => {
-  assert.equal(filterProjects(PROJECTS, 'all', '').length, 32);
+test('filterProjects matches all 50 projects by category and Persian/English queries', () => {
+  assert.equal(filterProjects(PROJECTS, 'all', '').length, 50);
   assert.equal(filterProjects(PROJECTS, 'ai', '').length, 5);
-  assert.equal(filterProjects(PROJECTS, 'coding', '').length, 3);
-  assert.equal(filterProjects(PROJECTS, 'engineering', '').length, 3);
-  assert.equal(filterProjects(PROJECTS, 'science-research', '').length, 13);
-  assert.equal(filterProjects(PROJECTS, 'medical-bio', '').length, 6);
+  assert.equal(filterProjects(PROJECTS, 'coding', '').length, 4);
+  assert.equal(filterProjects(PROJECTS, 'engineering', '').length, 9);
+  assert.equal(filterProjects(PROJECTS, 'science-research', '').length, 19);
+  assert.equal(filterProjects(PROJECTS, 'medical-bio', '').length, 11);
   assert.equal(filterProjects(PROJECTS, 'art-design', '').length, 2);
 
   for (const query of ['میتراکس', 'Mitrax', 'دستیار']) {
@@ -476,11 +614,14 @@ test('filterProjects matches all 32 projects by category and Persian/English que
     assert.equal(results[0].id, 'mitrax');
   }
 
-  for (const query of ['OcuPilot', 'اوکوپایلوت', 'پایتون', 'ردیابی چشم', 'OpenCV']) {
+  for (const query of ['OcuPilot', 'اوکوپایلوت', 'ردیابی چشم', 'OpenCV']) {
     const results = filterProjects(PROJECTS, 'all', query);
     assert.equal(results.length, 1, `Expected query "${query}" to match OcuPilot Pro`);
     assert.equal(results[0].id, 'ocupilot-pro');
   }
+  const pythonMatches = filterProjects(PROJECTS, 'all', 'پایتون').map((p) => p.id);
+  assert.ok(pythonMatches.includes('ocupilot-pro'), 'Expected "پایتون" to include ocupilot-pro');
+  assert.ok(pythonMatches.includes('morabbi-koochooloo'), 'Expected "پایتون" to include morabbi-koochooloo');
 
   for (const query of ['نورواسپیس', 'NeuroSpace', 'Three.js', 'لرزش دست', 'سفالگری']) {
     const results = filterProjects(PROJECTS, 'all', query);
@@ -582,11 +723,14 @@ test('filterProjects matches all 32 projects by category and Persian/English que
     assert.equal(results[0].id, 'plant-doctor');
   }
 
-  for (const query of ['چگالی', 'آب و روغن', 'محمد مرادی حنیفقانی', 'رفتار مایعات', 'جرم و حجم']) {
+  for (const query of ['آب و روغن', 'محمد مرادی حنیفقانی', 'رفتار مایعات', 'جرم و حجم']) {
     const results = filterProjects(PROJECTS, 'all', query);
     assert.equal(results.length, 1, `Expected query "${query}" to match Liquid Density`);
     assert.equal(results[0].id, 'liquid-density');
   }
+  const densityMatches = filterProjects(PROJECTS, 'all', 'چگالی').map((p) => p.id);
+  assert.ok(densityMatches.includes('liquid-density'), 'Expected "چگالی" to include liquid-density');
+  assert.ok(densityMatches.includes('playful-fruits-parham'), 'Expected "چگالی" to include playful-fruits-parham');
 
   for (const query of ['نکسوس', 'Nexus', 'مهراد برزه', 'فلاتر', 'نکسوس میت', 'کلادفلر']) {
     const results = filterProjects(PROJECTS, 'all', query);
@@ -618,11 +762,12 @@ test('filterProjects matches all 32 projects by category and Persian/English que
     assert.equal(results[0].id, 'citadel-of-magic-knowledge');
   }
 
-  for (const query of ['ام آر آی', 'سی تی اسکن', 'رزا فرمانی', 'فاطمه شیبانی', 'پرنا فخرایی', 'PHP']) {
+  for (const query of ['ام آر آی', 'سی تی اسکن', 'فاطمه شیبانی', 'پرنا فخرایی', 'PHP']) {
     const results = filterProjects(PROJECTS, 'all', query);
     assert.equal(results.length, 1, `Expected query "${query}" to match Brain MRI & CT Analyzer`);
     assert.equal(results[0].id, 'brain-mri-ct-analyzer');
   }
+  assert.equal(filterProjects(PROJECTS, 'all', 'رزا فرمانی').length, 2);
 
   for (const query of ['اوین سلطانی', 'ویژگی‌های عقاب', 'عقاب']) {
     const results = filterProjects(PROJECTS, 'all', query);
@@ -668,6 +813,118 @@ test('filterProjects matches all 32 projects by category and Persian/English que
     const results = filterProjects(PROJECTS, 'all', query);
     assert.equal(results.length, 1, `Expected query "${query}" to match CipherLab Pro`);
     assert.equal(results[0].id, 'cipherlab-pro');
+  }
+
+  for (const query of ['پویش سیارکی', 'IASC', 'AsteroidHunter', 'مرسانا اینالو', 'فاطیما صفوی']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match NASA Asteroid Search`);
+    assert.equal(results[0].id, 'nasa-asteroid-search');
+  }
+
+  for (const query of ['پانگولین', 'دلسا دلدار']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Pangolin Life`);
+    assert.equal(results[0].id, 'pangolin-life');
+  }
+
+  for (const query of ['آوینا حیدرزاده', 'ویانا حیدرزاده', 'بادسنج', 'زیبابین', 'دوربین زیردریایی']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Recycled Science Inventions`);
+    assert.equal(results[0].id, 'recycled-science-inventions');
+  }
+
+  for (const query of ['قناری', 'الارا هدایت']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Canary Life`);
+    assert.equal(results[0].id, 'canary-life');
+  }
+
+  for (const query of ['آبتین بهروزی', 'جرثقیل بادی', 'فشار هوا']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Pneumatic Crane Kids`);
+    assert.equal(results[0].id, 'pneumatic-crane-kids');
+  }
+
+  for (const query of ['نیلا رحیمی‌کیا', 'پنکه بازیافتی', 'چوب آبسلانگ']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Recycled Fan Kids`);
+    assert.equal(results[0].id, 'recycled-fan-kids');
+  }
+
+  for (const query of ['هلما هوشمند', 'آسانسور', 'بالابر']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Recycled Elevator Kids`);
+    assert.equal(results[0].id, 'recycled-elevator-kids');
+  }
+
+  for (const query of ['سوفیا مرادی', 'شکلات سنگی']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Soluble Sofia`);
+    assert.equal(results[0].id, 'soluble-insoluble-sofia');
+  }
+
+  assert.equal(filterProjects(PROJECTS, 'all', 'علی عبدالهی').length, 2);
+  assert.ok(
+    filterProjects(PROJECTS, 'all', 'پرندگان شکاری').some((p) => p.id === 'birds-of-prey-ali'),
+    'Expected "پرندگان شکاری" to include birds-of-prey-ali',
+  );
+  for (const query of ['آشنایی با پرندگان شکاری']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Birds of Prey Ali`);
+    assert.equal(results[0].id, 'birds-of-prey-ali');
+  }
+  for (const query of ['قایق موتوری']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Motorboat Craft Ali`);
+    assert.equal(results[0].id, 'motorboat-craft-ali');
+  }
+
+  for (const query of ['رایان افراسیابی', 'بازی ماهیگیری']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Fishing Focus Game`);
+    assert.equal(results[0].id, 'fishing-focus-game-rayan');
+  }
+
+  for (const query of ['راستین رهاور', 'پر جادویی', 'وازلین']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Magic Feather`);
+    assert.equal(results[0].id, 'magic-feather-rastin');
+  }
+
+  for (const query of ['دلارا پوریامهر']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Soluble Delara`);
+    assert.equal(results[0].id, 'soluble-insoluble-delara');
+  }
+
+  for (const query of ['پرهام حسینی فهندژسعدی', 'میوه‌های بازیگوش', 'پوست نارنگی']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Playful Fruits`);
+    assert.equal(results[0].id, 'playful-fruits-parham');
+  }
+
+  for (const query of ['پرنیان زارع مهذبیه', 'آبلیمو', 'لوبیا']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Soluble Parnian`);
+    assert.equal(results[0].id, 'soluble-insoluble-parnian');
+  }
+
+  for (const query of ['ایلیا نجفی', 'طاووس']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Peacock Birds`);
+    assert.equal(results[0].id, 'peacock-birds-iliya');
+  }
+
+  for (const query of ['الفباتک', 'امیر زارع', 'کارنامه‌ساز هوشمند', 'حضور و غیاب هوشمند']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Alefbatec`);
+    assert.equal(results[0].id, 'alefbatec-school-platform');
+  }
+
+  for (const query of ['مربی کوچولو', 'Morabbi Koochooloo', 'شهراد بشارتی', 'پومودورو', 'گیاه مجازی']) {
+    const results = filterProjects(PROJECTS, 'all', query);
+    assert.equal(results.length, 1, `Expected query "${query}" to match Morabbi Koochooloo`);
+    assert.equal(results[0].id, 'morabbi-koochooloo');
   }
 });
 
@@ -770,6 +1027,23 @@ test('getProjectMediaUrl and buildProjectMediaManifest handle local and GitHub P
       '/vetren/projects/plant-doctor/demo.m4v',
     ),
   );
+
+  const crochetManifest = buildProjectMediaManifest(
+    'fantasy-crochet-crafts',
+    '/vetren/',
+    ['5.jpg', '2.jpg', '1.jpg', '4.jpg', '3.jpg'],
+  );
+  assert.deepEqual(crochetManifest.discoveredScreenshots, [
+    '/vetren/projects/fantasy-crochet-crafts/1.jpg',
+    '/vetren/projects/fantasy-crochet-crafts/2.jpg',
+    '/vetren/projects/fantasy-crochet-crafts/3.jpg',
+    '/vetren/projects/fantasy-crochet-crafts/4.jpg',
+    '/vetren/projects/fantasy-crochet-crafts/5.jpg',
+  ]);
+  const nasaManifest = buildProjectMediaManifest('nasa-asteroid-search', '/vetren/');
+  assert.ok(
+    nasaManifest.screenshots.includes('/vetren/projects/nasa-asteroid-search/5.jpg'),
+  );
 });
 
 test('getBentoSpanClass maps responsive 2x2 featured card correctly', () => {
@@ -809,15 +1083,15 @@ test('isAndroidUserAgent and shouldShowAndroidTouchTip target Android devices ac
   assert.equal(shouldShowAndroidTouchTip(desktopChrome, '?android=1'), true);
 });
 
-test('GRADE_LEVELS separates kindergarten-elementary (10) and secondary (22) stages accurately', () => {
+test('GRADE_LEVELS separates kindergarten-elementary (26) and secondary (24) stages accurately', () => {
   assert.deepEqual(
     GRADE_LEVELS.map((g) => g.label.fa),
     ['همه مقاطع', 'کودکستان و ابتدایی', 'متوسطه'],
   );
-  assert.equal(filterProjects(PROJECTS, 'all', '', 'all').length, 32);
+  assert.equal(filterProjects(PROJECTS, 'all', '', 'all').length, 50);
 
   const secondaryResults = filterProjects(PROJECTS, 'all', '', 'secondary');
-  assert.equal(secondaryResults.length, 22);
+  assert.equal(secondaryResults.length, 24);
   assert.deepEqual(
     secondaryResults.map((p) => p.slug),
     [
@@ -843,11 +1117,13 @@ test('GRADE_LEVELS separates kindergarten-elementary (10) and secondary (22) sta
       'brain-mri-ct-analyzer',
       'persian-voice-podcast',
       'cipherlab-pro',
+      'nasa-asteroid-search',
+      'alefbatec-school-platform',
     ],
   );
 
   const elementaryResults = filterProjects(PROJECTS, 'all', '', 'kindergarten-elementary');
-  assert.equal(elementaryResults.length, 10);
+  assert.equal(elementaryResults.length, 26);
   assert.deepEqual(
     elementaryResults.map((p) => p.slug),
     [
@@ -861,6 +1137,22 @@ test('GRADE_LEVELS separates kindergarten-elementary (10) and secondary (22) sta
       'escaping-pepper',
       'day-and-night',
       'solar-system-kids',
+      'pangolin-life',
+      'recycled-science-inventions',
+      'canary-life',
+      'pneumatic-crane-kids',
+      'recycled-fan-kids',
+      'recycled-elevator-kids',
+      'soluble-insoluble-sofia',
+      'birds-of-prey-ali',
+      'motorboat-craft-ali',
+      'fishing-focus-game-rayan',
+      'magic-feather-rastin',
+      'soluble-insoluble-delara',
+      'playful-fruits-parham',
+      'soluble-insoluble-parnian',
+      'peacock-birds-iliya',
+      'morabbi-koochooloo',
     ],
   );
 });

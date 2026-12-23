@@ -75,9 +75,11 @@ export function buildProjectMediaManifest(
   const discoveredPosterNames = discoveredFiles.filter(
     (file) => isImageFilename(file) && /^poster\./i.test(file),
   );
-  const discoveredScreenshotNames = discoveredFiles.filter(
-    (file) => isImageFilename(file) && !/^poster\./i.test(file),
-  );
+  const discoveredScreenshotNames = discoveredFiles
+    .filter((file) => isImageFilename(file) && !/^poster\./i.test(file))
+    .sort((a, b) =>
+      a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }),
+    );
   const discoveredScreenshots = discoveredScreenshotNames.map((file) =>
     getProjectMediaUrl(slug, file, baseUrl),
   );
@@ -87,22 +89,23 @@ export function buildProjectMediaManifest(
   const discoveredPptxName =
     discoveredFiles.find((file) => /\.pptx$/i.test(file)) ?? null;
 
+  const numberedScreenshots = [1, 2, 3, 4, 5].flatMap((num) => [
+    `${num}.png`,
+    `${num}.jpg`,
+    `${num}.jpeg`,
+    `${num}.webp`,
+  ]);
   const defaultScreenshots = [
-    '1.png',
-    '1.jpg',
-    '1.webp',
-    '2.png',
-    '2.jpg',
-    '2.webp',
-    '3.png',
-    '3.jpg',
-    '3.webp',
+    ...numberedScreenshots,
     'photo.jpg',
+    'photo.jpeg',
     'photo.png',
     'photo.webp',
     'screen-1.png',
     'screen-2.png',
     'screen-3.png',
+    'screen-4.png',
+    'screen-5.png',
   ].map((file) => getProjectMediaUrl(slug, file, baseUrl));
 
   return {
